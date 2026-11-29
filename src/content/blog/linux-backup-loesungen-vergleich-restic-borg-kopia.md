@@ -1,136 +1,132 @@
 ---
 title: "Linux-Backup-Lösungen im Vergleich: Restic, BorgBackup, Kopia & Backrest im Praxistest"
-description: "Welches Open-Source-Backup-Tool passt ins Homelab? Wir vergleichen Restic, BorgBackup, Kopia, Backrest und UrBackup ausführlich – inklusive schlüsselfertigem Setup-Skript für den Testsieger."
+description: "Welches Open-Source-Backup-Tool passt auf den Linux-Host? Wir vergleichen Restic, BorgBackup, Kopia, Backrest und UrBackup – inklusive Compose-Stack und Portainer-Setup für Backrest."
 pubDate: 2026-11-24T19:30:00
-updatedDate: 2026-11-28T17:00:00
+updatedDate: 2026-11-29T17:00:00
 heroImage: "/images/linux-backup-loesungen-vergleich-restic-borg-kopia.webp"
 category: "Linux & OS"
-tags: ["Linux", "Backup", "Restic", "BorgBackup", "Kopia", "Backrest", "Homelab", "Self-Hosting"]
+tags: ["Linux", "Backup", "Restic", "BorgBackup", "Kopia", "Backrest", "Portainer", "Docker Compose"]
 ---
 
-Ein RAID-Verbund ersetzt kein Backup – er schützt nur vor Hardware-Ausfällen, nicht vor versehentlichem Löschen, kaputten Updates oder Ransomware. Wer einen Linux-Server oder ein Homelab betreibt, braucht eine zuverlässige **3-2-1-Backup-Strategie** (3 Kopien, 2 unterschiedliche Medien, 1 Offsite-Kopie) mit clientseitiger Verschlüsselung und sauberer Deduplizierung.
+Ein RAID schützt vor dem Ausfall einer Platte, ersetzt aber kein Backup – nicht bei versehentlichem Löschen, kaputten Updates oder Ransomware. Wer einen Linux-Server mit Docker betreibt, braucht eine **3-2-1-Backup-Strategie** (3 Kopien, 2 unterschiedliche Medien, 1 externe/Offsite-Kopie) mit clientseitiger Verschlüsselung und Deduplizierung.
 
-Doch welches Tool hat 2026 im Linux-Umfeld die Nase vorn? Wir vergleichen die **5 besten Open-Source-Backup-Lösungen** für Linux-Server und Docker-Hosts direkt gegeneinander – und zeigen am Ende, wie du den Testsieger in wenigen Minuten produktiv aufsetzt.
+Hier vergleichen wir fünf gängige Open-Source-Backup-Lösungen für Linux und Docker-Hosts – und zeigen anschließend, wie du den Favoriten als Compose-Stack über Portainer oder die Shell einrichtest.
 
 ---
 
 ## Die 5 Kandidaten im Überblick
 
-| Tool | Web-UI | Cloud / S3 nativ | Ideal für |
+| Tool | Web-UI | Cloud / S3 nativ | Passend für |
 | :--- | :--- | :--- | :--- |
-| **Restic** | ❌ Nur CLI | ✅ S3, B2, SFTP, Rclone | Automatisierte Skripte & Offsite-Backups |
-| **Backrest** | ✅ Modern (Go) | ✅ Via Restic / Rclone | **Homelab-Allrounder mit Web-Oberfläche** |
-| **BorgBackup** | ❌ Nur CLI (Desktop: Vorta) | ❌ Nur Lokal / SSH | Reine Linux-zu-Linux / Storage-Box-Setups |
-| **Kopia** | ✅ Web & Desktop | ✅ S3, B2, WebDAV, SFTP | Gemischte Umgebungen (Linux, Win, macOS) |
-| **UrBackup** | ✅ Klassisch | ❌ Nur lokaler Server | Zentrale Sicherung vieler Clients im LAN |
+| **Restic** | Nein (nur CLI) | Ja (S3, B2, SFTP, Rclone) | Skripte, Cronjobs & Offsite-Backups |
+| **Backrest** | Ja (modern, Go) | Ja (über Restic / Rclone) | Docker-Hosts mit Weboberfläche |
+| **BorgBackup** | Nein (nur CLI / Vorta) | Nein (lokal / SSH) | Linux-zu-Linux & SSH-/Storage-Box-Ziele |
+| **Kopia** | Ja (Web & Desktop) | Ja (S3, B2, WebDAV, SFTP) | Gemischte Clients (Linux, Windows, macOS) |
+| **UrBackup** | Ja (klassisch) | Nein (lokaler Server) | Viele Clients im lokalen Netz |
 
 ---
 
-## Die 3-2-1-Strategie: Deduplizierung & clientseitige Verschlüsselung
+## 3-2-1-Strategie: Deduplizierung & clientseitige Verschlüsselung
 
-Unabhängig vom gewählten Werkzeug sorgt erst das Zusammenspiel aus Block-Deduplizierung, clientseitiger AES-256-Verschlüsselung und getrennten Speicherzielen für echten Schutz vor Hardware-Defekten und Ransomware:
+Unabhängig vom Tool braucht ein verlässliches Backup Block-Deduplizierung, clientseitige Verschlüsselung und getrennte Speicherziele:
 
 ![3-2-1 Backup-Strategie und clientseitige Verschlüsselung](/images/linux-backup-loesungen-vergleich-restic-borg-kopia-2.webp)
 
 ---
 
-## 1. Restic: Der unverwüstliche Industriestandard
+## 1. Restic: Statische Binary mit breiter Ziel-Unterstützung
 
 <img src="/images/logos/restic.svg" alt="Restic Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**Restic** ist eine einzelne, statisch kompilierte Go-Binary ohne externe Abhängigkeiten. Das Tool zerlegt Dateien in variable Blöcke (Content-Defined Chunking), dedupliziert sie über alle Snapshots hinweg und verschlüsselt jedes Repository zwingend clientseitig.
+**Restic** arbeitet als einzelne Go-Binary ohne externe Abhängigkeiten, zerlegt Daten in Blöcke, dedupliziert über Snapshots hinweg und verschlüsselt Repositories clientseitig.
 
-- **Pro:** Extrem ausgereift, riesige Community, plattformübergreifend (Linux, BSD, macOS, Windows) und native Unterstützung für praktisch jedes Ziel – von der lokalen USB-Platte über SFTP/Hetzner Storage Box bis hin zu S3-Buckets und über 70 Backends via `rclone`. Snapshots lassen sich per `restic mount` direkt als Dateisystem einhängen.
-- **Contra:** Reines Kommandozeilen-Werkzeug. Wer Zeitpläne, Retention-Policies und Benachrichtigungen ohne eigene Systemd-Timer oder Bash-Skripte verwalten möchte, muss selbst Hand anlegen.
+- **Vorteile:** Ausgereift, plattformübergreifend und unterstützt viele Ziele – darunter lokale Laufwerke, SFTP/Storage-Boxen, S3 sowie über `rclone` weitere Speicheranbieter. Snapshots lassen sich per `restic mount` einhängen.
+- **Nachteile:** Nur Kommandozeile. Zeitpläne, Aufbewahrungsregeln (`forget --prune`) und Benachrichtigungen musst du selbst über Systemd-Timer, Cron oder Skripte bauen.
 
-**Fazit:** Unter der Haube der zuverlässigste Motor auf dem Markt – ideal, wenn du maximale Stabilität suchst und keine Angst vor der Kommandozeile hast.
+**Einordnung:** Zuverlässiger Unterbau, wenn du lieber skriptest als eine Weboberfläche zu nutzen.
 
 ---
 
-## 2. Backrest: Restic endlich mit modernem Web-UI
+## 2. Backrest: Web-Oberfläche auf Basis von Restic
 
 <img src="/images/logos/backrest.svg" alt="Backrest Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-Genau hier setzt **Backrest** an. Backrest ist kein eigenes Backup-Format, sondern eine extrem schlanke, moderne Web-Oberfläche (ebenfalls in Go geschrieben), die direkt auf der offiziellen Restic-Binary aufsetzt.
+**Backrest** bringt eine schlanke Web-Oberfläche für Restic mit und nutzt das reguläre Restic-Repository-Format.
 
-- **Pro:** Alle Vorteile von Restic (kompatible Repositories, maximale Stabilität, kein Vendor-Lock-in) kombiniert mit einem aufgeräumten Browser-Dashboard. Zeitpläne (Cron), Aufbewahrungsregeln (z. B. 7 tägliche, 4 wöchentliche, 6 monatliche Snapshots), Integritätsprüfungen (`check`), Hooks vor/nach dem Backup und Webhooks (Discord, Gotify, Ntfy, E-Mail) sind in Sekunden konfiguriert. Dateien lassen sich direkt im Browser durchsuchen und wiederherstellen.
-- **Contra:** Da Restic die Arbeit erledigt, erbt Backrest auch dessen Verhalten bei `prune`-Läufen (hoher RAM-Verbrauch bei riesigen Repositories mit Millionen kleiner Dateien).
+- **Vorteile:** Behält das offene Restic-Format bei und ergänzt Zeitpläne, Retention-Regeln, Integritätsprüfungen (`check`), Hooks und Webhooks direkt im Browser. Snapshots und einzelne Dateien lassen sich dort durchsuchen und wiederherstellen.
+- **Nachteile:** Wie bei Restic selbst kann `prune` bei sehr großen Repositories mit vielen Kleindateien spürbar Arbeitsspeicher beanspruchen.
 
-**Fazit:** Der Sweetspot zwischen maximaler Sicherheit und minimalem Wartungsaufwand – mein klarer Favorit für Homelab- und Docker-Hosts.
+**Einordnung:** Passt gut zu einem Docker-Host mit Portainer, weil du den gesamten Stack als `docker-compose.yml` verwaltest und über die Weboberfläche konfigurierst.
 
 ---
 
-## 3. BorgBackup: Maximaler Speichereffizienz-Champion
+## 3. BorgBackup: Hohe Kompression & Append-Only über SSH
 
 <img src="/images/logos/borg.svg" alt="BorgBackup Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**BorgBackup** (kurz *Borg*) ist seit Jahren der Favorit vieler Linux-Admins. Besonders in Kombination mit Zstandard-Kompression (`zstd`) und Chunk-basierter Deduplizierung holt Borg oft noch einmal spürbar mehr Speicherplatzersparnis heraus als die Konkurrenz.
+**BorgBackup** (Borg) setzt ebenfalls auf Block-Deduplizierung und Verschlüsselung und erzielt mit Zstandard (`zstd`) oft kompakte Archive.
 
-- **Pro:** Hervorragende Kompressionsraten, extrem schnelle inkrementelle Läufe und ein echter **Append-Only-Modus** auf Serverseite (`borg serve --append-only`). Damit kann ein kompromittierter Client zwar neue Backups schreiben, bestehende Archive aber weder verändern noch löschen – ideal als Ransomware-Schutz.
-- **Contra:** Borg unterstützt nativ **nur lokale Pfade und SSH**. Wer direkt in einen S3-Bucket sichern will, braucht umständliche Workarounds. Zudem existiert kein offizielles Web-UI für Headless-Server (Vorta ist eine reine Desktop-App).
+- **Vorteile:** Schnelle inkrementelle Läufe, gute Kompression und `borg serve --append-only` auf dem Zielserver: Neue Backups lassen sich anhängen, bestehende Archive aber nicht nachträglich überschreiben oder löschen.
+- **Nachteile:** Unterstützt nativ nur lokale Pfade und SSH (kein direktes S3 ohne Zusatztools) und bringt kein eigenes Server-Web-UI mit.
 
-**Fazit:** Unschlagbar für reine Linux-Setups mit SSH-Zielspeicher (z. B. eigener Backup-Server oder Hetzner Storage Box), aber weniger flexibel bei Cloud-Zielen.
+**Einordnung:** Stark für Linux-Hosts mit SSH-Zielspeicher, weniger flexibel bei S3- oder Cloud-Zielen.
 
 ---
 
-## 4. Kopia: Moderne Architektur mit Server-Modus
+## 4. Kopia: Schnelle Verarbeitung & zentraler Server-Modus
 
 <img src="/images/logos/kopia.svg" alt="Kopia Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**Kopia** tritt als moderner Herausforderer an und bringt sowohl ein CLI, eine Desktop-App als auch einen integrierten Web-Server samt Repository-Server-Modus mit.
+**Kopia** bietet CLI, Desktop-App und Web-Oberfläche und kann als zentraler Repository-Server für mehrere Clients laufen.
 
-- **Pro:** Sehr hohe Geschwindigkeit durch parallele Verarbeitung, flexible Auswahl bei Verschlüsselungs- und Kompressionsalgorithmen und die Möglichkeit, einen zentralen Kopia-Repository-Server zu betreiben, an den mehrere Clients ihre Backups schicken – ohne dass die Clients direkten Zugriff auf die zugrundeliegenden Cloud-Credentials benötigen.
-- **Contra:** Die Community und das Ökosystem rund um Recovery-Tools sind kleiner als bei Restic oder Borg. Das Web-UI wirkt stellenweise funktional, aber weniger poliert als Backrest.
+- **Vorteile:** Parallele Verarbeitung, wählbare Verschlüsselungs- und Kompressionsverfahren sowie zentraler Serverbetrieb, bei dem Clients nicht direkt die Zugangsdaten zum eigentlichen Speicherziel kennen müssen.
+- **Nachteile:** Kleinere Verbreitung und weniger eingespielte Recovery-Routinen als Restic oder Borg.
 
-**Fazit:** Starke Alternative, wenn du viele verschiedene Clients (Linux-Server plus Windows-/macOS-Rechner) über eine einheitliche Oberfläche sichern willst.
+**Einordnung:** Sinnvoll, wenn du mehrere unterschiedliche Clients (Linux, Windows, macOS) zentral anbinden willst.
 
 ---
 
-## 5. UrBackup: Der Spezialist für lokale Client-Flotten
+## 5. UrBackup: Zentrale Sicherung für Client-Rechner im LAN
 
 <img src="/images/logos/urbackup.png" alt="UrBackup Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**UrBackup** verfolgt einen klassischen Client/Server-Ansatz: Auf dem Backup-Server läuft die zentrale Instanz mit Web-Oberfläche, auf den zu sichernden Systemen ein kleiner Hintergrund-Agent.
+**UrBackup** arbeitet mit einem zentralen Server und Agenten auf den zu sichernden Rechnern.
 
-- **Pro:** Deduplizierung über **alle Clients hinweg** (identische Systemdateien auf fünf Linux-VMs werden nur einmal gespeichert). Zudem beherrscht UrBackup neben Datei-Backups auch vollständige Image-Backups für Bare-Metal-Wiederherstellungen.
-- **Contra:** Stark auf lokale Netzwerke (LAN) und direkte Server-Festplatten ausgelegt; keine native S3-/Cloud-Integration und keine clientseitige Ende-zu-Ende-Verschlüsselung wie bei Restic oder Borg.
+- **Vorteile:** Clientübergreifende Deduplizierung und Unterstützung für System-Images zusätzlich zu Datei-Backups.
+- **Nachteile:** Auf lokale Netzwerke und direkte Server-Laufwerke ausgelegt; keine native S3-Unterstützung und keine clientseitige Verschlüsselung wie bei Restic oder Borg.
 
-**Fazit:** Ideal für das Heimnetz mit mehreren PCs und VMs, aber nicht als modernes Offsite-Tool für einen einzelnen Linux-Host.
+**Einordnung:** Eher für Client-Rechner und VMs im lokalen Netz als für einzelne Docker-Server.
 
 ---
 
-## Testsieger & Praxis-Empfehlung: Backrest (Restic + Web-UI)
+## Empfehlung für den Docker-Host: Backrest als Compose-Stack
 
-Für den typischen Linux-Server oder Docker-Host (wie wir ihn im Artikel [Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab](/blog/ubuntu-server-docker-portainer-setup) aufgebaut haben) ist **Backrest** der klare Testsieger:
+Auf einem Linux-Host mit [Ubuntu Server, Docker & Portainer](/blog/ubuntu-server-docker-portainer-setup) lässt sich **Backrest** direkt als Compose-Stack unter `/opt/stacks/backrest` betreiben:
 
-1. **Kein Lock-in:** Deine Daten liegen in einem offenen Standard-Restic-Repository. Selbst wenn Backrest irgendwann nicht mehr existieren sollte, kannst du deine Backups jederzeit auf jedem beliebigen System mit dem normalen `restic`-Befehl wiederherstellen.
-2. **Sofort einsatzbereit:** Keine komplexen Bash-Skripte für Cronjobs, Rotation (`forget --prune`) und Fehler-Alerts nötig – alles läuft übersichtlich im Browser (abgesichert über dein lokales Netz oder deinen Router-VPN-Tunnel).
-3. **Host- und Docker-ready:** Wenn du Backrest als Docker-Container startest und die gewünschten Host-Verzeichnisse (z. B. `/opt/stacks` und `/etc`) read-only (`:ro`) hineinmountest, sicherst du deinen gesamten Server sauber weg:
+1. **Kein Lock-in:** Gesichert wird in ein Standard-Restic-Repository – du kannst Stände jederzeit auch direkt mit `restic` wiederherstellen.
+2. **Compose- und Portainer-fähig:** Die `docker-compose.yml` liegt sauber im Stack-Ordner, lässt sich in Portainer unter **Stacks** pflegen und über *Update the stack* (mit *Re-pull image*) bzw. `docker compose pull && docker compose up -d` aktualisieren.
+3. **Gezielte Host-Mounts:** Über read-only Bind-Mounts (`:ro`) sicherst du deine Stack-Verzeichnisse und Konfigurationsdateien, ohne schreibend in die Quellordner einzugreifen:
 
 ![Backrest und Restic Docker-Architektur](/images/linux-backup-loesungen-vergleich-restic-borg-kopia-3.webp)
 
-*(Tipp: Kombiniere deine Backup-Jobs am besten direkt mit deinem [Linux-Server-Monitoring (Beszel, Netdata & Prometheus)](/blog/linux-server-monitoring-beszel-netdata-prometheus), damit du sofort siehst, wenn ein Snapshot ausbleibt oder der Speicherplatz knapp wird.)*
+*(Kombiniere deine Backups mit deinem [Linux-Server-Monitoring](/blog/linux-server-monitoring-beszel-netdata-prometheus), damit fehlgeschlagene Jobs oder voller Speicher auffallen.)*
 
 ---
 
-## Praxis-Anleitung: Testsieger Backrest Schritt für Schritt einrichten
+## Backrest mit Docker Compose und Portainer einrichten
 
-Damit du Backrest ohne Umwege auf deinem Linux-Server in Betrieb nehmen kannst, gehen wir den Aufbau in drei kurzen Schritten durch – vom Anpassen deines Speicherziels bis zum ersten automatischen Backup-Plan im Browser.
+### Schritt 1: Stack-Ordner anlegen & Compose-Stack starten
 
-### Schritt 1: Speicherziel festlegen & Container starten
+Lege das Ziel fest:
+- **Lokales Laufwerk / NAS:** Mounte das Ziel auf dem Host (z. B. `/mnt/backup`) und entferne in der `docker-compose.yml` das `#` vor `- /mnt/backup:/repos`.
+- **SFTP / Storage Box / S3:** Dann brauchst du keinen lokalen Mount und trägst die Zugangsdaten direkt in der Weboberfläche ein.
 
-Überlege dir zuerst, **wohin** deine Backups gesichert werden sollen:
-- **Auf eine externe USB-Festplatte oder ein NAS:** Hänge das Laufwerk auf deinem Linux-Server ein (z. B. unter `/mnt/backup`) und entferne unten in der Vorlage das `#`-Zeichen vor `- /mnt/backup:/repos`.
-- **In die Cloud oder auf eine Hetzner Storage Box (SFTP / S3):** Dann brauchst du keinen lokalen Mount-Pfad – du trägst die Zugangsdaten gleich direkt bequem in der Weboberfläche ein.
-
-Melde dich per SSH auf deinem Server an und starte Backrest mit diesen Befehlen (alternativ kannst du den `services:`-Block auch direkt in **Portainer unter Stacks → + Add stack** einfügen):
+Du kannst den Stack per SSH anlegen oder den `services:`-Teil direkt in **Portainer unter Stacks → + Add stack** einfügen:
 
 ```bash
-# 1. Ordner für Backrest anlegen
 sudo mkdir -p /opt/stacks/backrest/{data,config,cache}
 sudo chown -R $USER:$USER /opt/stacks/backrest
 
-# 2. Konfigurationsdatei erstellen
 cat << 'STACK' > /opt/stacks/backrest/docker-compose.yml
 services:
   backrest:
@@ -146,10 +142,9 @@ services:
       - /opt/stacks/backrest/data:/data
       - /opt/stacks/backrest/config:/config
       - /opt/stacks/backrest/cache:/cache
-      # Zu sichernde Ordner auf deinem Server (Read-Only = geschützt vor Änderungen!)
       - /opt/stacks:/host/stacks:ro
       - /etc:/host/etc:ro
-      # Falls du auf eine lokale Platte / NAS sicherst, entferne das # in der nächsten Zeile:
+      # Optional für lokales Laufwerk / NAS:
       # - /mnt/backup:/repos
     environment:
       - BACKREST_DATA=/data
@@ -158,27 +153,28 @@ services:
       - TZ=Europe/Berlin
 STACK
 
-# 3. Container starten und Server-IP anzeigen
 cd /opt/stacks/backrest && docker compose up -d
-echo "=== Backrest erreichst du jetzt im Browser unter: http://$(hostname -I | awk '{print $1}'):9898 ==="
+echo "=== Backrest erreichbar unter: http://$(hostname -I | awk '{print $1}'):9898 ==="
 ```
 
----
-
-### Schritt 2: Speicherort („Repo“) im Browser anlegen
-
-1. Öffne im Browser `http://<DEINE-SERVER-IP>:9898` und vergib beim ersten Aufruf einen Benutzernamen und ein Passwort für die Weboberfläche.
-2. Klicke oben auf **Add Repo** (Speicherort hinzufügen):
-   - **Name:** z. B. `lokales-backup` oder `hetzner-storagebox`
-   - **Repository URI:** Für deine lokale USB-Platte trägst du `/repos` ein; für eine Hetzner Storage Box z. B. `sftp:<DEIN-USER>@<DEIN-USER>.your-storagebox.de:/home/backup`
-   - **Password:** Vergib ein **starkes Verschlüsselungs-Passwort** und speichere es unbedingt in deinem Passwort-Manager (z. B. Vaultwarden) – ohne dieses Passwort lassen sich Backups im Notfall nicht entschlüsseln.
-3. Klicke auf **Test Configuration** und anschließend auf **Submit**.
+*(Wenn du den Stack über Portainer angelegt hast, laufen Updates künftig einfach über **Stacks → backrest → Editor → Update the stack** mit aktivierter Option zum Neu-Ziehen des Images.)*
 
 ---
 
-### Schritt 3: Automatischen Zeitplan („Plan“) erstellen
+### Schritt 2: Repository in der Weboberfläche anlegen
 
-1. Klicke im Menü auf **Add Plan** und wähle dein gerade erstelltes Repo aus.
-2. Unter **Paths** trägst du die Ordner ein, die Backrest im Container sieht: `/host/stacks` (deine Docker-Dienste) und `/host/etc` (deine System-Konfigurationen).
-3. Wähle unter **Schedule** einen Zeitplan (z. B. *Daily* um 03:00 Uhr nachts) und lege unter **Retention Policy** fest, wie viele Stände aufgehoben werden sollen (empfohlen: *7 tägliche, 4 wöchentliche, 6 monatliche Snapshots*).
-4. Speichere den Plan und klicke einmal auf **Backup Now**, um deine erste Sicherung sofort anzustoßen.
+1. Rufe `http://<DEINE-SERVER-IP>:9898` auf und lege Benutzername sowie Passwort für die Weboberfläche fest.
+2. Klicke auf **Add Repo**:
+   - **Name:** z. B. `lokales-backup` oder `storagebox`
+   - **Repository URI:** z. B. `/repos` (lokal/NAS) oder `sftp:<USER>@<USER>.your-storagebox.de:/home/backup`
+   - **Password:** Vergib ein starkes Verschlüsselungs-Passwort und bewahre es sicher auf (ohne Passwort keine Wiederherstellung).
+3. Klicke auf **Test Configuration** und danach auf **Submit**.
+
+---
+
+### Schritt 3: Backup-Plan anlegen und testen
+
+1. Klicke auf **Add Plan** und wähle dein Repository aus.
+2. Trage unter **Paths** die gewünschten Pfade ein, z. B. `/host/stacks` und `/host/etc`.
+3. Lege unter **Schedule** den Zeitplan fest (z. B. täglich nachts) und definiere unter **Retention Policy** deine Aufbewahrungsregeln (z. B. 7 tägliche, 4 wöchentliche, 6 monatliche Snapshots).
+4. Speichere den Plan und starte mit **Backup Now** den ersten Durchlauf.
