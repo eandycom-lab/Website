@@ -2,6 +2,7 @@
 title: "Home Assistant: Bare-Metal (HAOS) oder Docker? Vor- und Nachteile im Praxisvergleich"
 description: "Soll Home Assistant auf einem eigenen Mini-PC (Bare-Metal) oder als Docker-Container auf dem Homeserver laufen? Alle Unterschiede bei Add-ons, USB-Sticks, Updates und Wartung verständlich erklärt."
 pubDate: 2026-11-24T21:00:00
+updatedDate: 2026-11-28T18:00:00
 heroImage: "/images/home-assistant-bare-metal-vs-docker-vergleich.webp"
 category: "Home Automation"
 tags: ["Home Assistant", "Docker", "Bare-Metal", "HAOS", "Self-Hosting", "Smart Home", "Vergleich"]

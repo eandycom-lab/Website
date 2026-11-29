@@ -2,6 +2,7 @@
 title: "Linux-Backup-Lösungen im Vergleich: Restic, BorgBackup, Kopia & Backrest im Praxistest"
 description: "Welches Open-Source-Backup-Tool passt ins Homelab? Wir vergleichen Restic, BorgBackup, Kopia, Backrest und UrBackup ausführlich – inklusive schlüsselfertigem Setup-Skript für den Testsieger."
 pubDate: 2026-11-24T19:30:00
+updatedDate: 2026-11-28T17:00:00
 heroImage: "/images/linux-backup-loesungen-vergleich-restic-borg-kopia.webp"
 category: "Linux & OS"
 tags: ["Linux", "Backup", "Restic", "BorgBackup", "Kopia", "Backrest", "Homelab", "Self-Hosting"]

@@ -2,6 +2,7 @@
 title: "Linux-Server Monitoring: Beszel, Netdata oder Prometheus?"
 description: "Die 3 besten Self-Hosted Monitoring-Tools für Linux-Server und Docker im Praxistest – inklusive Quick-Start-Anleitung für Beszel."
 pubDate: 2026-11-20T12:00:00
+updatedDate: 2026-11-28T15:00:00
 heroImage: "/images/linux-server-monitoring-beszel-netdata-prometheus.webp"
 category: "Self-Hosting"
 tags: ["Linux", "Docker", "Monitoring", "Beszel", "Self-Hosting", "Homelab"]
