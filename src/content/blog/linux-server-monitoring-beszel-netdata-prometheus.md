@@ -1,98 +1,112 @@
 ---
-title: "Linux-Server Monitoring: Beszel, Netdata oder Prometheus?"
-description: "Die 3 besten Self-Hosted Monitoring-Tools für Linux-Server und Docker im Praxistest – inklusive Quick-Start-Anleitung für Beszel."
+title: "Linux-Server Monitoring im Vergleich: Monitorix, Beszel, Netdata und Prometheus"
+description: "Welches Monitoring passt ins Homelab? Ein detaillierter Vergleich von Monitorix, Beszel, Netdata und Prometheus + Grafana aus der Praxis – inklusive Portainer-Compose-Stack."
 pubDate: 2026-11-20T12:00:00
-updatedDate: 2026-11-28T15:00:00
+updatedDate: 2026-11-29T18:30:00
 heroImage: "/images/linux-server-monitoring-beszel-netdata-prometheus.webp"
 category: "Self-Hosting"
-tags: ["Linux", "Docker", "Monitoring", "Beszel", "Self-Hosting", "Homelab"]
+tags: ["Linux", "Docker", "Monitoring", "Monitorix", "Beszel", "Netdata", "Prometheus", "Portainer"]
 ---
 
-Wer mehrere Linux-Server oder Docker-Hosts betreibt, kennt das Problem: Läuft ein Container heimlich voll, klettert die CPU-Last durch einen hängenden Prozess oder meldet eine NVMe erste S.M.A.R.T.-Warnungen, merkt man es ohne Monitoring oft erst, wenn ein Dienst ausfällt.
+Auf einem Linux-Server fallen Probleme oft schleichend auf: Ein Container schreibt heimlich das Log-Volume voll, ein Prozess hängt auf einem Kern fest oder die SSD-Temperaturen steigen im Serverschrank langsam an. Ohne Monitoring merkst du das meist erst, wenn ein Dienst nicht mehr reagiert.
 
-Klassische Enterprise-Systeme wie Zabbix oder Checkmk sind im Homelab oder auf kompakten Produktiv-Servern meist überdimensioniert. Drei moderne Open-Source-Lösungen haben sich stattdessen als praxistaugliche Favoriten etabliert: **Beszel**, **Netdata** und der Stack aus **Prometheus + Grafana**.
-
----
-
-## Die 3 Kandidaten im direkten Vergleich
-
-| Kriterium | Beszel | Netdata | Prometheus + Grafana |
-| :--- | :--- | :--- | :--- |
-| **RAM-Verbrauch (Agent)** | **~15–25 MB** | ~150–300 MB | ~40–80 MB (+ ~250 MB Stack) |
-| **Setup-Zeit** | **Unter 5 Minuten** | ca. 5 Minuten | 30–60 Minuten |
-| **Docker-Stats & S.M.A.R.T.** | ✅ Integriert | ✅ Sehr detailliert | ⚠️ Über Exporter |
-| **Ideal für …** | **Schlanke Homelabs & 2–10 Nodes** | Echtzeit-Fehlersuche & Deep-Dive | Große Setups & eigene Dashboards |
+Ich nutze auf meinem eigenen Linux-Host seit Langem **Monitorix** – weil es extrem schlank ist und ohne Ballast läuft. Sobald aber mehrere Docker-Container oder ein zweiter Server dazukommen, stößt ein reines Host-Tool an Grenzen. Deshalb lohnt sich ein genauer Blick auf vier unterschiedliche Ansätze: **Monitorix**, **Beszel**, **Netdata** und **Prometheus + Grafana**.
 
 ---
 
-## Architektur & Ressourcen im Überblick
+## Die 4 Lösungen im direkten Vergleich
 
-Die drei Werkzeuge unterscheiden sich vor allem darin, wie viel Speicher und Rechenzeit sie dauerhaft auf den überwachten Hosts beanspruchen und wie die Daten eingesammelt werden:
-
-![Architektur- und Ressourcen-Vergleich Beszel, Netdata und Prometheus](/images/linux-server-monitoring-beszel-netdata-prometheus-2.webp)
+| Kriterium | Monitorix | Beszel | Netdata | Prometheus + Grafana |
+| :--- | :--- | :--- | :--- | :--- |
+| **Architektur** | Perl-Daemon + RRDtool + eigener Mini-Webserver | Go-Hub (Web-UI + SQLite) + schlanker Go-Agent | C-Daemon mit integriertem Web-Server | Pull-Zeitreihendatenbank + Exporter + Grafana |
+| **RAM-Bedarf** | **~15–30 MB** | **~15–25 MB** (Agent) | ~150–300 MB | ~300–500 MB (Gesamt-Stack) |
+| **Docker-Container-Stats** | Nur indirekt über Host-Last | **Ja, nativ pro Container** | **Ja, sehr detailliert** | Ja, über cAdvisor |
+| **Multi-Server-Übersicht** | Nur rudimentär (Multihost-Links) | **Ja, zentral im Hub** | Ja (lokal einzeln oder Netdata Cloud) | Ja, zentral über Scrape-Targets |
+| **Datenhaltung** | Feste RRD-Dateien (kein Wachstum) | SQLite im Hub | Ringbuffer / DBEngine | TSDB auf der Platte |
+| **Setup & Pflege** | Sehr gering (`apt install`) | Sehr gering (Compose-Stack) | Gering bis mittel | Hoch (`prometheus.yml`, Dashboards) |
+| **Passend für** | Einzelne Linux-Hosts ohne Container-Fokus | Docker-Hosts & 1–10 Server | Echtzeit-Fehlersuche im Sekundentakt | Große Setups & eigene Dashboards |
 
 ---
 
-## 1. Beszel – Der schlanke Preis-Leistungs-Sieger
+## 1. Monitorix: Der extrem schlanke Klassiker für Einzel-Hosts
+
+**Monitorix** ist ein klassisches System-Monitoring in Perl, das seine Messwerte in **RRD-Datenbanken (Round Robin Database)** speichert und über einen eigenen eingebauten HTTP-Server als statische Grafiken ausliefert.
+
+**Wie es in der Praxis läuft:**
+- **Minimaler Fußabdruck:** Einmal über die Paketquellen installiert (`sudo apt install monitorix`), braucht Monitorix weder Docker noch eine externe Datenbank und belegt dauerhaft kaum Arbeitsspeicher.
+- **Konstante Dateigröße:** Durch das RRD-Prinzip wachsen die Datenbankdateien auf der SSD nicht unkontrolliert an – du hast trotzdem Tages-, Wochen-, Monats- und Jahresverläufe für CPU-Last, Temperaturen (`lm-sensors`), Festplatten-I/O, Netzwerkverkehr und Systemdienste.
+- **Kein Wartungsaufwand:** Es gibt keine Container-Updates mit Breaking Changes und keine komplexe Konfiguration – `/etc/monitorix/monitorix.conf` anpassen, Dienst neu starten, fertig.
+
+**Wo die Grenzen liegen:**
+Monitorix stammt aus der klassischen Linux-Welt vor dem Docker-Boom. Es zeigt dir zuverlässig, wie es dem Host geht, kennt aber keine einzelnen Docker-Container (welcher Stack zieht gerade RAM oder CPU?) und bietet kein modernes zentrales Dashboard über mehrere Server hinweg. Auch Benachrichtigungen bei Schwellwerten sind deutlich schlichter als bei neueren Tools.
+
+---
+
+## 2. Beszel: Schlank wie Monitorix, aber für Docker & Multi-Host gebaut
 
 <img src="/images/logos/beszel.svg" alt="Beszel Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**Beszel** verfolgt einen radikal einfachen Ansatz: Ein zentraler **Hub** (Web-UI + SQLite-Datenbank) sammelt über einen extrem leichtgewichtigen **Agenten** die Metriken beliebig vieler Linux-Server ein – abgesichert über SSH-Keys, ohne dass auf den Zielsystemen offene HTTP-Ports ins Netzwerk freigegeben werden müssen.
+**Beszel** überträgt genau diese Sparsamkeit in die Docker-Welt. Die Architektur besteht aus zwei kleinen Go-Programmen: einem zentralen **Hub** (Web-Oberfläche + SQLite-Datenbank) und einem **Agenten**, der auf jedem überwachten Linux-Rechner läuft.
 
-- **Pro:** Minimaler Ressourcenverbrauch (~15–25 MB RAM), sofort einsatzbereite Übersichten für CPU, RAM, Disk-I/O, Docker-Container und S.M.A.R.T.-Werte sowie integrierte Benachrichtigungen (E-Mail, Discord, Telegram, Gotify, ntfy).
-- **Contra:** Keine frei zusammenklickbaren Custom-Panels wie in Grafana; der Fokus liegt bewusst auf System- und Container-Metriken.
+**Was technisch überzeugt:**
+- **Sichere Kommunikation per SSH-Key:** Der Hub verbindet sich über einen eigenen SSH-Key mit den Agenten. Du musst auf den Zielservern keine ungeschützten HTTP-Dashboards ins Netz stellen.
+- **Container-Metriken ohne Zusatz-Exporter:** Beszel liest über `/var/run/docker.sock` (read-only) sofort CPU-, RAM- und Netzwerkwerte jedes einzelnen Containers aus – inklusive S.M.A.R.T.-Status der SSDs/Festplatten.
+- **Eingebaute Warnmeldungen:** Schwellwerte für CPU, RAM, Festplattenplatz, Temperaturen oder offline gegangene Server lassen sich direkt in der Oberfläche an E-Mail, Telegram, Discord, Gotify oder ntfy schicken.
 
-**Fazit:** Für 90 % aller Homelabs und Multi-Node-Setups der klare Testsieger – in unter 5 Minuten produktiv und extrem sparsam.
+**Wo die Grenzen liegen:**
+Beszel setzt auf feste, aufgeräumte Ansichten. Wenn du eigene SQL-ähnliche Abfragen bauen oder Smart-Home- und Netzwerkgeräte mit in dieselben Graphen mischen willst, reicht Beszel nicht aus.
 
 ---
 
-## 2. Netdata – Maximaler Tiefgang in Echtzeit
+## 3. Netdata: Sekundengenaue Diagnose bis tief in den Kernel
 
 <img src="/images/logos/netdata.svg" alt="Netdata Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-**Netdata** liefert direkt nach dem Start hunderte Metriken im Sekundentakt – vom Kernel-Interrupt über Festplatten-Latenzen bis zu einzelnen Systemd-Services.
+**Netdata** verfolgt einen völlig anderen Ansatz: Statt alle 15 oder 60 Sekunden einen Messpunkt zu sammeln, erfasst Netdata Tausende Metriken **im Sekundentakt** und erkennt laufende Dienste (Webserver, Datenbanken, Docker, ZFS, Systemd-Units) automatisch.
 
-- **Pro:** Zero-Config-Erkennung fast aller Dienste und extreme Granularität bei akuten Performance-Engpässen („Warum ist der Server gerade träge?“).
-- **Contra:** Deutlich höherer RAM- und CPU-Bedarf auf kleinen Mini-PCs; für Multi-Server-Ansichten oft auf Netdata Cloud angewiesen.
+**Was technisch überzeugt:**
+- **Unschlagbar bei akuten Problemen:** Wenn ein Server plötzlich träge reagiert, siehst du in Netdata sofort auf die Sekunde genau, ob I/O-Wait, ein einzelner Container, Speicher-Swapping oder Netzwerk-Drops dahinterstecken.
+- **Zero-Config-Erkennung:** Nach dem Start stehen ohne manuelle Dashboard-Pflege sofort Hunderte vorgefertigte Diagramme bereit.
 
-**Fazit:** Das perfekte Diagnose-Werkzeug für gezielte Live-Fehlersuche auf stark belasteten Maschinen, für Dauer-Monitoring kleiner Nodes aber oft zu schwergewichtig.
+**Wo die Grenzen liegen:**
+Der Sekundentakt kostet dauerhaft spürbar mehr CPU-Zeit und RAM (oft 150–300 MB auf dem Host). Außerdem drängt Netdata bei mehreren Servern stark in Richtung *Netdata Cloud*, wenn man nicht selbst einen Parent-Child-Stream aufbaut. Für Dauer-Monitoring kleiner Mini-PCs ist das oft zu viel Last.
 
 ---
 
-## 3. Prometheus + Grafana – Der maximale Baukasten
+## 4. Prometheus + Grafana: Der maximale Baukasten
 
 <img src="/images/logos/prometheus.svg" alt="Prometheus Logo" style="height: 44px; width: auto; margin-bottom: 0.75rem;" />
 
-Die Kombination aus **Prometheus** (Zeitreihendatenbank), **Node Exporter / cAdvisor** und **Grafana** ist der Industriestandard – ideal, wenn neben Linux-Servern auch Router oder Smart-Home-Systeme in einem Dashboard zusammenlaufen sollen.
+Die Kombination aus **Prometheus** (Zeitreihendatenbank), **Node Exporter** (Host-Metriken), **cAdvisor** (Container-Metriken) und **Grafana** (Visualisierung) ist der Standard in größeren Infrastruktur-Umgebungen.
 
-- **Pro:** Unbegrenzte Anpassbarkeit, riesige Auswahl an Community-Dashboards und beliebig lange Datenhistorie.
-- **Contra:** Höherer Wartungsaufwand (`prometheus.yml`, Scrape-Targets, Exporter) und spürbar mehr Speicher- sowie Einarbeitungsbedarf.
+**Was technisch überzeugt:**
+- **Beliebige Datenquellen kombinieren:** Neben Linux-Hosts lassen sich auch Switches, Router (SNMP), Proxmox, Home Assistant oder eigene Skripte in gemeinsamen Dashboards auswerten.
+- **Volle Kontrolle:** Eigene PromQL-Abfragen, flexible Aufbewahrungszeiten und komplexe Alert-Regeln.
 
-**Fazit:** Spielt seine Stärke erst bei komplexen, systemübergreifenden Dashboards aus, in denen viele verschiedene Datenquellen zusammenlaufen.
+**Wo die Grenzen liegen:**
+Du betreibst mindestens drei bis vier Container parallel, pflegst Scrape-Configs in `prometheus.yml` und importierst oder baust Grafana-Dashboards. Für ein bis drei Homelab-Server steht der Wartungsaufwand in keinem guten Verhältnis zum Nutzen.
 
 ---
 
-## Quick-Start: Beszel in 5 Minuten per Docker installieren
+## Einordnung aus der Praxis: Wann welches Tool?
 
-Beszel besteht aus zwei schlanken Komponenten, die im Hintergrund als Docker-Container laufen:
-- **Beszel Hub:** Die zentrale Weboberfläche, in der du alle Messwerte im Browser anschaust und Warnmeldungen einrichtest.
-- **Beszel Agent:** Ein winziger Datensammler, der auf jedem Linux-Rechner läuft, den du überwachen möchtest (auch auf demselben Server, auf dem schon der Hub liegt).
+- **Bleib bei Monitorix**, wenn du einen einzelnen Linux-Server ohne viele Docker-Container betreibst, Wert auf minimale Systemlast legst und dir klassische Langzeit-Graphen direkt auf dem Host reichen.
+- **Nimm Beszel**, wenn du Docker-Stacks einsetzt, Container-Verbrauch und S.M.A.R.T.-Werte sehen willst, Warnmeldungen auf dein Smartphone brauchst oder mehrere Linux-Rechner in einer Oberfläche bündeln möchtest.
+- **Nutze Netdata** gezielt als Diagnose-Werkzeug auf Maschinen mit Lastproblemen.
+- **Setze auf Prometheus + Grafana**, wenn du ohnehin eine zentrale Metrik-Plattform für Netzwerk, Server und weitere Systeme aufbauen willst.
+
+---
+
+## Beszel als Portainer-Stack aufsetzen
+
+Beszel lässt sich als kombinierter **Docker-Compose-Stack** unter `/opt/stacks/beszel` betreiben – der Hub und der lokale Agent für denselben Server laufen dabei gemeinsam in einer Datei:
 
 ![Beszel Hub und Agent Multi-Node-Architektur](/images/linux-server-monitoring-beszel-netdata-prometheus-3.webp)
 
-### Vorbereitung: Server-IP herausfinden & Einbauort wählen
+### Schritt 1: Hub in Portainer starten & Public Key kopieren
 
-Bevor du startest, brauchst du die lokale IP-Adresse deines Linux-Servers. Falls du sie nicht auswendig kennst, melde dich per SSH am Server an und gib `hostname -I` ein – die erste angezeigte Zahl ist deine IP.
-
-Die folgenden YAML-Vorlagen kannst du auf zwei Arten starten:
-- **Bequem per Browser in Portainer:** Öffne Portainer → **Stacks → + Add stack**, vergib einen Namen (z. B. `beszel`), füge den Text in das große Editor-Feld ein und klicke unten auf **Deploy the stack**.
-- **Direkt im Terminal:** Lege einen Ordner an (z. B. `mkdir -p /opt/stacks/beszel && cd /opt/stacks/beszel`), speichere den Text in einer Datei namens `docker-compose.yml` und starte ihn mit `docker compose up -d`.
-
----
-
-### Schritt 1: Den Beszel Hub (die Weboberfläche) starten
-
-Starte zuerst den zentralen Hub auf deinem Hauptserver mit dieser Vorlage:
+1. Öffne Portainer (`https://<DEINE-SERVER-IP>:9443`) und gehe zu **Stacks → + Add stack**.
+2. Vergib als Namen **`beszel`** und füge zunächst diesen Stack ein (der Agent folgt direkt im zweiten Schritt, sobald wir den Schlüssel vom Hub haben):
 
 ```yaml
 services:
@@ -103,25 +117,33 @@ services:
     ports:
       - "8090:8090"
     volumes:
-      - ./beszel_data:/beszel_data
+      - /opt/stacks/beszel/data:/beszel_data
 ```
 
-*Erfolgskontrolle:* Öffne deinen Browser und rufe `http://<DEINE-SERVER-IP>:8090` auf. Es erscheint die Willkommensseite von Beszel, auf der du beim ersten Besuch deine E-Mail-Adresse und ein Admin-Passwort festlegst.
+3. Klicke auf **Deploy the stack** und öffne im Browser `http://<DEINE-SERVER-IP>:8090`.
+4. Lege deinen Admin-Account an und klicke oben rechts auf **System hinzufügen** (*Add System*):
+   - **Name:** z. B. `userv`
+   - **Host / IP:** `127.0.0.1` (da der Agent gleich auf demselben Host läuft)
+   - **Port:** `45876`
+5. Kopiere den angezeigten **Public Key** (`ssh-ed25519 ...`) in die Zwischenablage.
 
 ---
 
-### Schritt 2: Deinen ersten Server (Agent) verbinden
+### Schritt 2: Lokalen Agenten im selben Portainer-Stack ergänzen
 
-Damit im Dashboard Zahlen erscheinen, verknüpfst du jetzt deinen ersten Linux-Server mit dem Hub:
-
-1. Klicke im Beszel-Dashboard oben rechts auf **System hinzufügen** (*Add System*).
-2. Trage einen beliebigen **Namen** ein (z. B. `Mein-Server`), darunter die **IP-Adresse** des zu überwachenden Servers (läuft der Agent auf demselben Rechner wie der Hub, trage `127.0.0.1` ein) und belasse den Port auf **`45876`**.
-3. Klicke auf **Öffentlichen Schlüssel kopieren** (*Copy Public Key*) – dieser Schlüssel sorgt dafür, dass nur dein Hub die Daten abrufen darf.
-
-Starte nun auf dem zu überwachenden Server den **Agenten** (wieder über Portainer *Stacks* oder als `docker-compose.yml`) und füge deinen kopierten Schlüssel zwischen den Anführungszeichen hinter `KEY:` ein:
+1. Gehe in Portainer zurück zu **Stacks → beszel → Editor** und ergänze den `beszel-agent` unterhalb von `beszel` (ersetze dabei den Platzhalter hinter `KEY:` mit deinem kopierten Schlüssel):
 
 ```yaml
 services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel-hub
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - /opt/stacks/beszel/data:/beszel_data
+
   beszel-agent:
     image: henrygd/beszel-agent:latest
     container_name: beszel-agent
@@ -134,4 +156,7 @@ services:
       KEY: "ssh-ed25519 HIER_DEINEN_KOPIERTEN_SCHLUESSEL_EINFUEGEN"
 ```
 
-*Erfolgskontrolle:* Wechsle zurück in deinen Browser-Tab mit Beszel. Nach etwa 10 Sekunden springt der Statuspunkt neben deinem Server von Grau auf **Grün** – und CPU-Auslastung, Arbeitsspeicher, Festplatten-Belegung sowie alle laufenden Docker-Container erscheinen live im Dashboard.
+2. Klicke unten auf **Update the stack**.
+3. Wechsle zurück ins Beszel-Dashboard (`http://<DEINE-SERVER-IP>:8090`) und bestätige im Dialog **System hinzufügen**: Nach wenigen Sekunden wechselt der Statuspunkt neben deinem Server von Grau auf **Grün** und zeigt Host-Last, Festplatten, S.M.A.R.T.-Werte und alle laufenden Docker-Container an.
+
+*(Weitere Linux-Server bindest du nach demselben Prinzip an: Im Hub ein neues System mit dessen IP anlegen und auf dem Zielrechner nur den `beszel-agent`-Teil als eigenen Portainer-Stack starten.)*
