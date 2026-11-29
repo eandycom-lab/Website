@@ -1,8 +1,8 @@
 ---
-title: "Ubuntu Server, Docker & Portainer: Das Fundament für dein Homelab"
+title: "Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab"
 description: "Schritt-für-Schritt-Anleitung aus der Praxis: Ubuntu Server 24.04 LTS installieren, SSH sauber einrichten, UFW-Firewall setzen, Docker-Compose-Stacks nutzen und Portainer sowie Webmin aufsetzen."
 pubDate: 2026-11-22T16:00:00
-updatedDate: 2026-11-29T16:15:00
+updatedDate: 2026-11-29T16:45:00
 heroImage: "/images/ubuntu-server-docker-portainer-setup.webp"
 category: "Linux & OS"
 tags: ["Ubuntu", "Docker", "Portainer", "Webmin", "Homelab", "Self-Hosting"]
@@ -31,10 +31,14 @@ Ein Server ohne eigene Grafikoberfläche wird in zwei Schritten aufgesetzt:
 
 ## 2. Basis-Konfiguration, SSH & UFW-Firewall
 
-### Kein Port-Forwarding am Router
-Dein Homelab gehört nicht ungeschützt ins Internet. Richte am Router **keine Portweiterleitungen** auf Port 22, 80 oder 443 ein. Der Zugriff von außen läuft über ein eigenes **VPN** (z. B. WireGuard auf der FRITZ!Box oder OPNsense):
+### Kein Port-Forwarding: Warum Dienste im Homelab hinter dem VPN bleiben
+Dein Homelab gehört nicht ungeschützt ins Internet. Richte am Router **keine Portweiterleitungen** auf Port 22, 80 oder 443 ein. Von unterwegs kommst du über ein eigenes **VPN** (z. B. WireGuard auf der FRITZ!Box oder OPNsense) ins Netz:
 
 ![Server-Hardening und VPN-Only-Architektur](/images/ubuntu-server-docker-portainer-setup-2.webp)
+
+Der eigentliche Vorteil dahinter ist Ruhe im Betrieb: Kritische Dienste wie **Vaultwarden**, **Home Assistant** oder ein **Reverse Proxy** (etwa Nginx Proxy Manager) sind nicht direkt aus dem Internet erreichbar. Taucht eine neue Sicherheitslücke auf, musst du nicht sofort unter Zeitdruck nachpatchen. Dazu kommt: Bei vielen Container-Updates fehlt ein klares Changelog oder du erkennst nicht auf Anhieb, ob ein Sicherheitsfix bereits enthalten ist. Ohne offene Ports nach außen bleibt dein Heimnetz trotzdem geschützt.
+
+Wenn du doch einmal einen Webdienst öffentlich ins Internet stellen musst, dann nur in einer sauber abgesicherten Umgebung – oder noch besser direkt bei einem **Hoster deines Vertrauens**, statt dein Heimnetz zu öffnen.
 
 ### SSH-Key auf deinem PC erzeugen und testen
 Wenn du dich ohne Passwort per SSH-Key anmelden willst, erzeugst du das Schlüsselpaar **lokal auf deinem eigenen PC** – also unter Windows in der **PowerShell** bzw. unter Linux oder macOS im **Terminal** (nicht auf dem Server):
