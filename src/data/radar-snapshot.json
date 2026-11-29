@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T18:46:15.365Z",
+  "generatedAt": "2026-11-29T05:15:10.674Z",
   "isPreviewSample": false,
   "items": [
     {
@@ -826,6 +826,36 @@
       ]
     },
     {
+      "id": "open-webui-108",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.13.1",
+      "publishedAt": "2026-11-08T11:07:53Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.1",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.13.1: Einführung von Coding Agents und Tether-App",
+      "summaryDe": "Die Version v0.13.1 von Open WebUI bringt bedeutende Neuerungen wie die Einführung von Coding Agents und die neue Tether-App, die eine Verbindung zwischen dem Desktop und Open WebUI ermöglicht. Zudem wurden zahlreiche Leistungsverbesserungen und neue Funktionen implementiert, die die Benutzererfahrung optimieren.",
+      "changes": [
+        "Einführung von Coding Agents wie Claude Code, Codex und Pi im Modell-Picker.",
+        "Neue Tether-App für macOS, Windows und Linux zur Verbindung mit Open WebUI.",
+        "Kostenreduktion für Tool-Chats durch optimierte Nachrichtenverarbeitung.",
+        "Automatische Tool-Berechtigungen für Administratoren zur Vereinfachung der Genehmigungsprozesse.",
+        "Vollständige Textverarbeitung für kleine Dateien, die unter einem neuen Zeichenlimit liegen.",
+        "Verbesserte Ladegeschwindigkeit für große Chats und Sidebar-Chatlisten.",
+        "Erweiterte Funktionen für die Bearbeitung von Excel- und Markdown-Dateien.",
+        "Unterstützung für das Klonen von Git-Repositories direkt aus dem Dateibrowser."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature"
+      ],
+      "evidence": []
+    },
+    {
       "id": "home-assistant-43",
       "appId": "home-assistant",
       "appSlug": "home-assistant",
@@ -934,6 +964,33 @@
           "quote": "Fix: prevent loss of save view name on save + close @shamoon"
         }
       ]
+    },
+    {
+      "id": "open-webui-109",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.13.0",
+      "publishedAt": "2026-11-03T12:23:16Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.0",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.13.0: Tabbed Workspace und Verbesserungen für Terminal und Kommentare",
+      "summaryDe": "Die Version v0.13.0 von Open WebUI führt ein neues tabbed Workspace-Feature ein, das die Verwaltung von Dateien und Terminal-Sitzungen erleichtert. Zudem wurden zahlreiche Verbesserungen in der Benutzeroberfläche und neue Funktionen wie Kommentarstränge und eine Benachrichtigungsbox implementiert.",
+      "changes": [
+        "Neues tabbed Workspace für Dateien, Terminal-Sitzungen und Kommentare.",
+        "Erweiterte Unterstützung für Desktop- und Browser-Tabs.",
+        "Live-Updates für Terminal-Informationen und Git-Panel.",
+        "Einführung von Kommentarsträngen und einer Benachrichtigungsbox.",
+        "Verbesserte 3D-Modellvorschau und PowerPoint-Diagramme."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature"
+      ],
+      "evidence": []
     },
     {
       "id": "ollama-31",
@@ -1078,6 +1135,42 @@
       "evidence": []
     },
     {
+      "id": "open-webui-110",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.12.5",
+      "publishedAt": "2026-10-29T09:08:03Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.5",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.12.5: Erweiterte Analyse- und Notizfunktionen",
+      "summaryDe": "Die Version v0.12.5 von Open WebUI bringt bedeutende Neuerungen wie den Analytics Session Explorer, der Administratoren detaillierte Einblicke in Chats ermöglicht. Zudem können Notizen jetzt mehrere Seiten enthalten und zeigen, wer sie gerade bearbeitet.",
+      "changes": [
+        "Analytics Session Explorer für detaillierte Chat-Analysen hinzugefügt.",
+        "Notizen unterstützen jetzt mehrere Seiten und zeigen Live-Präsenz von Benutzern.",
+        "Chats können jetzt direkt über das Menü umbenannt werden.",
+        "Generierte Bilder in Terminals werden nun im Arbeitsordner gespeichert.",
+        "Modelle können jetzt Dateien direkt in den Antworten anzeigen.",
+        "Änderungen am Chat-Modell werden sofort gespeichert.",
+        "Verbesserte Benutzeroberfläche für Barrierefreiheit.",
+        "Verschiedene Übersetzungen wurden aktualisiert."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "security"
+      ],
+      "evidence": [
+        {
+          "field": "security",
+          "quote": "This release contains **security fixes**. We **strongly recommend updating** all deployments **as soon as possible** to have the latest security fixes in place."
+        }
+      ]
+    },
+    {
       "id": "ollama-32",
       "appId": "ollama",
       "appSlug": "ollama",
@@ -1188,6 +1281,47 @@
         "bugfix"
       ],
       "evidence": []
+    },
+    {
+      "id": "open-webui-111",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.12.4",
+      "publishedAt": "2026-10-25T08:07:13Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.4",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.12.4: Verbesserte Steuerung und Benutzeroberfläche",
+      "summaryDe": "Die Version v0.12.4 von Open WebUI bringt zahlreiche Verbesserungen, darunter die Möglichkeit, ausgewählte Fähigkeiten nach Bedarf zu laden und eine verbesserte Kompaktierung von Nachrichten in Chats. Zudem können Administratoren jetzt bestimmte Steuerelemente für Benutzer ausblenden und die Benutzeroberfläche wurde benutzerfreundlicher gestaltet.",
+      "changes": [
+        "Fähigkeiten können jetzt nach Bedarf geladen werden, um die Effizienz zu steigern.",
+        "Kompaktierung von Nachrichten wird nun auch in temporären Chats unterstützt.",
+        "Administratoren können Steuerelemente für Benutzer ausblenden, um die Benutzeroberfläche zu vereinfachen.",
+        "Optionen, die nicht verfügbar sind, werden nun ausgeblendet, um Verwirrung zu vermeiden.",
+        "Das letzte aktive Datum und die Uhrzeit werden nun genau angezeigt."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "Load selected skills on demand."
+        },
+        {
+          "field": "release_notes",
+          "quote": "Compaction shown in chats."
+        },
+        {
+          "field": "release_notes",
+          "quote": "Hide controls for users."
+        }
+      ]
     },
     {
       "id": "home-assistant-44",
@@ -1501,6 +1635,47 @@
       ]
     },
     {
+      "id": "open-webui-112",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.12.3",
+      "publishedAt": "2026-10-16T11:46:21Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.3",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.12.3: End-to-End Verschlüsselung und verbesserte Chat-Funktionen",
+      "summaryDe": "Die Version v0.12.3 von Open WebUI bringt eine End-to-End-Verschlüsselung für Chats sowie zahlreiche Verbesserungen in der Benutzeroberfläche und Funktionalität. Zu den neuen Features gehören unter anderem eine verbesserte Markdown-Vorschau und erweiterte Suchfunktionen.",
+      "changes": [
+        "End-to-End verschlüsselte Chats für direkte Nachrichten und private Gruppenkanäle.",
+        "Leichtere Streaming-Integration mit Redis zur Verbesserung der Performance.",
+        "Neue Vergleichsansicht mit Optionen zum Ignorieren von Leerzeichen und einem Undo-Button.",
+        "Erweiterte Markdown-Dateivorschau mit Unterstützung für mathematische Formeln und Diagramme.",
+        "Live-Kollaborateure in gemeinsamen Chats angezeigt.",
+        "Verbesserte Ordnersharing-Funktionen im Ordnereditor.",
+        "Suchfunktion für Chats und Notizen mit erweiterten Filtermöglichkeiten.",
+        "Kommentare in Dokumentvorschauen für verschiedene Dateiformate.",
+        "Vereinfachter Zugriff auf Google Drive, der nur für ausgewählte Dateien erforderlich ist."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "Much lighter streaming with Redis."
+        },
+        {
+          "field": "release_notes",
+          "quote": "Richer Markdown file previews."
+        }
+      ]
+    },
+    {
       "id": "paperless-ngx-26",
       "appId": "paperless-ngx",
       "appSlug": "paperless-ngx",
@@ -1587,6 +1762,36 @@
       "breakingChangesStatus": "unknown",
       "eventTypes": [
         "unclear"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "open-webui-113",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.12.2",
+      "publishedAt": "2026-10-14T21:07:29Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.2",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.12.2: Unterstützung für MinerU 4.x und verbesserte Vergleichsansicht",
+      "summaryDe": "Die Version v0.12.2 von Open WebUI bringt Unterstützung für MinerU 4.x Server und eine verbesserte Vergleichsansicht mit der Möglichkeit, beide Änderungen zu behalten. Zudem wurden zahlreiche Fehlerbehebungen und Leistungsverbesserungen implementiert.",
+      "changes": [
+        "Unterstützung für MinerU 4.x Server hinzugefügt.",
+        "Neue Schaltfläche 'Beide behalten' in der Vergleichsansicht.",
+        "Angehängte Wissenssammlungen können jetzt direkt aus der Vorschau geöffnet werden.",
+        "Modell-ID kann jetzt in benutzerdefinierten Headern verwendet werden.",
+        "Audit-Log enthält jetzt das angeforderte Modell.",
+        "Verbindung zu Milvus-Servern mit benutzerdefiniertem TLS-Zertifikat möglich.",
+        "Allgemeine Verbesserungen in der Anwendung zur Steigerung von Leistung, Stabilität und Sicherheit."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "bugfix"
       ],
       "evidence": []
     },
@@ -2999,231 +3204,6 @@
         "feature"
       ],
       "evidence": []
-    },
-    {
-      "id": "pihole-91",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.3",
-      "publishedAt": "2025-11-27T18:12:22Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.3",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.3: Verbesserungen und Fehlerbehebungen",
-      "summaryDe": "Die Version 6.3 von Pi-hole bringt mehrere Verbesserungen und Fehlerbehebungen mit sich, darunter die Unterstützung für Fedora 43 und Optimierungen im Debugging. Zudem wurden einige systemd-Dienste aktualisiert, um veraltete Berechtigungen zu vermeiden.",
-      "changes": [
-        "Hinzufügung von Fedora 43 zur Testumgebung.",
-        "Behebung von Problemen mit libcap-Berechtigungen auf OpenRC-Distros.",
-        "Aktualisierung des systemd-Dienstes zur Vermeidung veralteter PermissionsStartOnly.",
-        "Optimierung der Verarbeitung und Anzeige von Dateiinhalten und Diensten im Debug-Modus.",
-        "Verwendung des Ports aus dns.port in piholeDebug.sh.",
-        "Verbesserung der Darstellung der Gravity-Tabellen im Debug-Log."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "What's Changed",
-          "quote": "Add Fedora 43 to test suite by @yubiuser in https://github.com/pi-hole/pi-hole/pull/6453"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "Fix libcap capabilities not being granted on OpenRC distros by @Sparronator9999 in https://github.com/pi-hole/pi-hole/pull/6456"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "systemd service - don't use deprecated PermissionsStartOnly by @rrobgill in https://github.com/pi-hole/pi-hole/pull/6465"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "debug - speed up processing and display of file contents and services by @rrobgill in https://github.com/pi-hole/pi-hole/pull/6469"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "Use port from dns.port in piholeDebug.sh by @darkexplosiveqwx in https://github.com/pi-hole/pi-hole/pull/6475"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "Improve gravity tables presentation on the debug log by @rdwebdesign in https://github.com/pi-hole/pi-hole/pull/6460"
-        }
-      ]
-    },
-    {
-      "id": "borgbackup-72",
-      "appId": "borgbackup",
-      "appSlug": "borgbackup",
-      "appName": "BorgBackup",
-      "domainCategory": "Backup",
-      "version": "1.4.2",
-      "publishedAt": "2025-10-31T18:39:02Z",
-      "sourceUrl": "https://github.com/borgbackup/borg/releases/tag/1.4.2",
-      "revision": 1,
-      "titleDe": "BorgBackup 1.4.2: Verbesserte Version mit größeren Änderungen",
-      "summaryDe": "Die Version 1.4.2 von BorgBackup stellt eine aktualisierte Version der 1.2.x-Reihe dar, die einige größere Änderungen enthält, die potenziell Probleme verursachen könnten. Diese Änderungen erforderten eine Testphase, bevor sie veröffentlicht wurden.",
-      "changes": [
-        "Borg 1.4.x bietet ähnliche Funktionen und Verhaltensweisen wie 1.2, jedoch mit signifikanten Änderungen.",
-        "Die Installation über pip wird empfohlen mit dem Befehl: pip install \"borgbackup==1.4.2\".",
-        "Die -gh Binaries unterstützen nicht `borg mount` aufgrund einer fehlenden Bibliothek."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "pihole-92",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.2.2",
-      "publishedAt": "2025-10-28T17:07:47Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.2.2",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.2.2: Verbesserungen bei Log-Dateien und Abhängigkeiten",
-      "summaryDe": "In der Version 6.2.2 von Pi-hole wurden mehrere Verbesserungen vorgenommen, darunter die Erstellung einer Versionsdatei beim ersten Start des Containers und die Sicherstellung, dass Log-Dateien erstellt werden, wenn sie fehlen. Zudem wurde 'bind9-dnsutils' als Abhängigkeit für APT-basierte Systeme hinzugefügt.",
-      "changes": [
-        "Erstellung einer Versionsdatei, falls diese nicht existiert, beim ersten Containerstart.",
-        "Hinzufügen von Log-Dateipfadvariablen und Sicherstellung, dass Log-Dateien erstellt werden, wenn sie fehlen.",
-        "Hinzufügen von 'bind9-dnsutils' als Abhängigkeit für APT-basierte Systeme."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "What's Changed",
-          "quote": "Create version file, if not existing (on first Container start) by @casperklein in https://github.com/pi-hole/pi-hole/pull/6440"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "Add log file path variables and ensure log files are created if missing by @Yannick7777 in https://github.com/pi-hole/pi-hole/pull/6441"
-        },
-        {
-          "field": "What's Changed",
-          "quote": "Add bind9-dnsutils as dependency for APT based systems by @yubiuser in https://github.com/pi-hole/pi-hole/pull/6444"
-        }
-      ]
-    },
-    {
-      "id": "pihole-93",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.2.1",
-      "publishedAt": "2025-10-25T10:39:32Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.2.1",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.2.1: Hotfix für neue Installationen",
-      "summaryDe": "Die Version v6.2.1 von Pi-hole behebt einen Fehler, der bei neuen Installationen mit der Version 6.2 aufgetreten ist. Diese Aktualisierung sorgt für eine verbesserte Funktionalität der Software.",
-      "changes": [
-        "Behebung von Formatierungsproblemen in der Funktion chooseInterface."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Hotfix for a bug introduced for new installs with 6.2"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Fix formatting in chooseInterface function by @PromoFaux"
-        }
-      ]
-    },
-    {
-      "id": "pihole-94",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.2",
-      "publishedAt": "2025-10-25T10:12:28Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.2",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.2: Verbesserungen und Fehlerbehebungen",
-      "summaryDe": "Die Version 6.2 von Pi-hole bringt zahlreiche Verbesserungen und Fehlerbehebungen mit sich, darunter Optimierungen der Geschwindigkeit und Anpassungen an der Benutzeroberfläche. Zudem wurden einige Abhängigkeiten entfernt und die Dokumentation aktualisiert.",
-      "changes": [
-        "Entfernung von 'readonly' aus list.sh zur Vermeidung von Fehlern.",
-        "Netcat wurde aus der Liste der Abhängigkeiten entfernt.",
-        "Verbesserung der Geschwindigkeit von pihole --query und pihole api.",
-        "Aktualisierung der Man-Seite und Entfernung der Option 'reconfigure'.",
-        "Refactoring und Verbesserung des Deinstallationsprozesses."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "changes",
-          "quote": "Remove `readonly` from list.sh to avoid errors by @rdwebdesign in https://github.com/pi-hole/pi-hole/pull/6349"
-        },
-        {
-          "field": "changes",
-          "quote": "Speed up pihole --query by @rrobgill in https://github.com/pi-hole/pi-hole/pull/6334"
-        }
-      ]
-    },
-    {
-      "id": "restic-68",
-      "appId": "restic",
-      "appSlug": "restic",
-      "appName": "Restic",
-      "domainCategory": "Backup",
-      "version": "v0.18.1",
-      "publishedAt": "2025-09-21T18:24:38Z",
-      "sourceUrl": "https://github.com/restic/restic/releases/tag/v0.18.1",
-      "revision": 1,
-      "titleDe": "Restic v0.18.1: Fehlerbehebungen und Verbesserungen",
-      "summaryDe": "Die Version 0.18.1 von Restic bringt mehrere wichtige Fehlerbehebungen mit sich, die die Handhabung von Backup-Operationen und Umgebungsvariablen verbessern. Zudem wurden Probleme mit der Fehlerberichterstattung und dem Umgang mit Speicherplatzmangel behoben.",
-      "changes": [
-        "Korrekte Handhabung von `backup --stdin-filename` mit Verzeichnispfaden.",
-        "Akzeptanz der Umgebungsvariable `RESTIC_HOST` im `forget`-Befehl.",
-        "Ignorieren von 'chmod not supported'-Fehlern beim Schreiben von Dateien.",
-        "Ignorieren von `EOPNOTSUPP`-Fehlern für erweiterte Attribute.",
-        "Behebung eines seltenen Absturzes, wenn ein Verzeichnis während des Backups entfernt wird.",
-        "Stoppen der Wiederholungen von Uploads, wenn der Rest-Server keinen Speicherplatz mehr hat.",
-        "Verbesserte Handhabung von Download-Wiederholungen im `check`-Befehl."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "summary",
-          "quote": "The following sections list the changes in restic 0.18.1 relevant to restic users."
-        },
-        {
-          "field": "details",
-          "quote": "In restic 0.18.0, the `backup` command failed if a filename that includes at least a directory was passed to `--stdin-filename`."
-        }
-      ]
     }
   ]
 }
