@@ -2,7 +2,7 @@
 title: "Linux-Server Monitoring im Vergleich: Monitorix, Beszel, Netdata und Prometheus"
 description: "Welches Monitoring passt ins Homelab? Ein detaillierter Vergleich von Monitorix, Beszel, Netdata und Prometheus + Grafana aus der Praxis – inklusive Portainer-Compose-Stack."
 pubDate: 2026-11-20T12:00:00
-updatedDate: 2026-11-29T19:00:00
+updatedDate: 2026-11-29T19:30:00
 heroImage: "/images/linux-server-monitoring-beszel-netdata-prometheus.webp"
 category: "Self-Hosting"
 tags: ["Linux", "Docker", "Monitoring", "Monitorix", "Beszel", "Netdata", "Prometheus", "Portainer"]
@@ -128,18 +128,28 @@ services:
 
 3. Klicke auf **Deploy the stack** und öffne `http://<DEINE-SERVER-IP>:8090` im Browser.
 4. Lege deinen Admin-Account an und klicke oben rechts auf **System hinzufügen** (*Add System*):
-   - **Name:** z. B. `linux-server`
+   - **Name:** z. B. `linux-server-1`
    - **Host / IP:** Trage hier die echte LAN-IP deines Servers ein (z. B. `192.168.178.123`). *Wichtig:* `127.0.0.1` funktioniert im Docker-Bridge-Netzwerk des Hubs oft nicht, weil `127.0.0.1` aus Sicht des Hub-Containers auf sich selbst zeigt statt auf den Host.
    - **Port:** `45876`
 5. Kopiere den angezeigten **Public Key** (`ssh-ed25519 ...`).
 
 ---
 
-### Schritt 2: Agenten im selben Portainer-Stack ergänzen
+### Schritt 2: Lokalen Agenten im selben Portainer-Stack ergänzen
 
-1. Gehe in Portainer zu **Stacks → beszel → Editor** und füge **zusätzlich** den Service `beszel-agent` unter `beszel:` ein (den `beszel:`-Block oben unverändert lassen und den kopierten Public Key hinter `KEY:` einsetzen):
+1. Gehe in Portainer zu **Stacks → beszel → Editor** und **ersetze** den gesamten Inhalt durch diese vollständige Compose-Konfiguration (trage deinen kopierten Public Key hinter `KEY:` ein – achte darauf, dass `beszel-agent:` nicht doppelt vorkommt, sonst meldet Docker Compose `YAMLSemanticError: Map keys must be unique`):
 
 ```yaml
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel-hub
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - /opt/stacks/beszel/data:/beszel_data
+
   beszel-agent:
     image: henrygd/beszel-agent:latest
     container_name: beszel-agent
@@ -155,4 +165,27 @@ services:
 2. Klicke auf **Update the stack**.
 3. Bestätige im Beszel-Dashboard den Eintrag: Nach wenigen Sekunden wechselt der Status auf **Grün**, und CPU, RAM, Festplatten, Temperaturen und Docker-Container erscheinen im Dashboard.
 
-*(Für weitere Linux-Rechner legst du im Hub ein neues System mit der jeweiligen IP an und startest auf dem Zielrechner nur den `beszel-agent`-Service als eigenen Portainer-Stack.)*
+---
+
+### Schritt 3: Weitere Linux-Server anbinden
+
+Einen zweiten oder dritten Linux-Host fügst du **nicht** in den Stack auf dem ersten Server ein, sondern startest den Agenten direkt auf dem jeweiligen Zielrechner:
+
+1. Klicke im Beszel-Hub oben rechts erneut auf **System hinzufügen** (*Add System*), vergib den Namen (z. B. `linux-server-2`), trage die **LAN-IP des zweiten Servers** ein, lasse den Port auf `45876` und kopiere den angezeigten **Public Key**.
+2. Öffne **Portainer auf dem zweiten Server** → **Stacks → + Add stack**, vergib den Namen **`beszel-agent`** und starte dort nur den Agenten mit dem kopierten Schlüssel:
+
+```yaml
+services:
+  beszel-agent:
+    image: henrygd/beszel-agent:latest
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      PORT: 45876
+      KEY: "ssh-ed25519 HIER_DEN_KEY_FUER_DEN_ZWEITEN_SERVER_EINFUEGEN"
+```
+
+3. Klicke auf **Deploy the stack** und bestätige im Hub das neue System – kurz darauf erscheint auch der zweite Host mit grünem Status im Dashboard.

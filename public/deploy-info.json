@@ -1,1 +1,1 @@
-{"builtAt": "29.11.2026 15:15", "commit": "fix: use real host IP in Beszel guide, clean agent stack block and add port override"}
+{"builtAt": "29.11.2026 15:24", "commit": "docs: clarify Portainer stack replacement and multi-server agent setup in Beszel guide"}
