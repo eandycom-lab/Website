@@ -1,15 +1,15 @@
 ---
 title: "Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab"
-description: "Praxisnaher Schritt-für-Schritt-Guide: Ubuntu Server 24.04 LTS installieren, ohne Selbst-Aussperrung per SSH absichern, UFW & automatische Updates einrichten, Docker-Compose-Stacks nutzen und Portainer CE aufsetzen."
-pubDate: 2026-11-29T14:30:00
+description: "Praxisnaher Schritt-für-Schritt-Guide: Ubuntu Server 24.04 LTS installieren, SSH sauber einrichten, UFW pragmatisch halten, Docker-Compose-Stacks nutzen und Portainer sowie Webmin aufsetzen."
+pubDate: 2026-11-29T15:10:00
 heroImage: "/images/ubuntu-server-docker-portainer-setup.webp"
 category: "Linux & OS"
-tags: ["Ubuntu", "Docker", "Portainer", "Homelab", "Self-Hosting", "Security", "Webmin"]
+tags: ["Ubuntu", "Docker", "Portainer", "Webmin", "Homelab", "Self-Hosting"]
 ---
 
-Wenn du dein eigenes Homelab aufbauen willst, kommst du an einem soliden Fundament nicht vorbei: Linux, Docker und ein übersichtliches Management-Interface. Die Kombination aus **Ubuntu Server 24.04 LTS**, der offiziellen **Docker Engine** und **Portainer CE** liefert genau die Mischung aus Stabilität, Performance und Wartbarkeit, die im Dauerbetrieb zählt – im reinen lokalen Betrieb oder abgesichert über dein eigenes Router-VPN.
+Wenn du dein eigenes Homelab aufbauen willst, kommst du an einem soliden Fundament nicht vorbei: Linux, Docker und eine übersichtliche Verwaltung. Die Kombination aus **Ubuntu Server 24.04 LTS**, der offiziellen **Docker Engine** und **Portainer CE** liefert genau die Stabilität und Wartbarkeit, die im Dauerbetrieb zählt – im lokalen Heimnetz oder abgesichert über dein eigenes Router-VPN.
 
-Damit du bei der Ersteinrichtung weder über unnötige Sicherheitsfallen stolperst noch dich versehentlich selbst per SSH aussperrst, gehen wir den gesamten Aufbau in der exakten Reihenfolge aus der Praxis durch.
+Damit du bei der Ersteinrichtung zügig vorankommst und nicht in typische Stolperfallen tappst, gehen wir den gesamten Aufbau in der exakten Reihenfolge aus der Praxis durch.
 
 ---
 
@@ -18,31 +18,42 @@ Damit du bei der Ersteinrichtung weder über unnötige Sicherheitsfallen stolper
 In der Praxis läuft das Aufsetzen eines Headless-Servers in zwei klaren Phasen ab:
 
 1. **Grundinstallation mit Monitor & Tastatur:** Schließe vorübergehend Monitor und Tastatur an den Server an, stecke den USB-Stick mit dem **Ubuntu Server 24.04 LTS ISO** ein und führe den Installer durch:
-   - **Minimale Installation** wählen (keine vorinstallierten Snap-Serverpakete).
-   - **Normalen Benutzer** mit `sudo`-Rechten anlegen (unter Ubuntu ist der `root`-Account standardmäßig ohnehin gesperrt).
+   - **Minimale Installation** wählen (keine unnötigen Serverpakete).
+   - **Normalen Benutzer** mit `sudo`-Rechten anlegen (`root` ist unter Ubuntu standardmäßig gesperrt).
    - **OpenSSH-Server installieren** aktivieren.
    - Installation komplett durchlaufen lassen, neu starten und warten, bis der **Login-Prompt** erscheint.
-2. **Umzug in den Serverschrank & Remote-Zugriff:** Sobald der Login-Prompt steht, ziehst du Monitor und Tastatur ab, stellst den Rechner an seinen festen Platz im Serverschrank (oder Regal), vergibst im Router eine **feste IP-Adresse (DHCP-Reservierung)** und verbindest dich ab sofort bequem vom Arbeitsplatz per SSH:
+2. **Umzug in den Serverschrank & Remote-Zugriff:** Sobald der Login-Prompt steht, ziehst du Monitor und Tastatur ab, stellst den Rechner an seinen festen Platz im Schrank oder Regal, vergibst im Router eine **feste IP-Adresse (DHCP-Reservierung)** und verbindest dich ab sofort per SSH:
    `ssh dein-user@<DEINE-SERVER-IP>`
 
 ---
 
-## 2. Basis-Konfiguration & Sicherheit (ohne Selbst-Aussperrung)
+## 2. Basis-Konfiguration, SSH & pragmatische Firewall
 
-### Sicherheits-Grundregel: VPN-only & kein Port-Forwarding
-Dein Homelab gehört **nicht** direkt ins Internet. Richte am Router **keine Portweiterleitungen** auf Port 22, 80 oder 443 ein. Der Zugriff von unterwegs erfolgt ausschließlich über ein eigenes **VPN** (z. B. WireGuard auf der FRITZ!Box oder OPNsense):
+### Sicherheits-Grundregel: VPN-only statt Port-Forwarding
+Dein Homelab gehört **nicht** direkt ins Internet. Richte am Router **keine Portweiterleitungen** auf Port 22, 80 oder 443 ein. Von unterwegs kommst du über ein eigenes **VPN** (z. B. WireGuard auf der FRITZ!Box oder OPNsense) ins Netz:
 
 ![Server-Hardening und VPN-Only-Architektur](/images/ubuntu-server-docker-portainer-setup-2.webp)
 
-### SSH absichern: Erst Key testen, dann Passwort abschalten
-Ein häufiger Anfängerfehler: `PasswordAuthentication no` in die SSH-Konfiguration schreiben, bevor ein SSH-Key hinterlegt und getestet wurde – danach stehst du vor verschlossener Tür und musst wieder Monitor und Tastatur anschließen.
+### Wie du an einen SSH-Key kommst – und wann Passwort im LAN reicht
+Wenn du dich per SSH-Key anmelden möchtest, erzeugst du auf deinem Arbeitsplatz-PC einmalig ein Schlüsselpaar (falls noch keines vorhanden ist):
 
-**So machst du es in der richtigen Reihenfolge:**
+```bash
+ssh-keygen -t ed25519
+```
 
-1. **Auf deinem Arbeitsplatz-PC** (Linux, macOS oder Windows PowerShell) deinen öffentlichen SSH-Key auf den Server kopieren:
-   `ssh-copy-id dein-user@<DEINE-SERVER-IP>`
-2. **Wichtig – Zweites Terminal öffnen!** Lass deine bestehende SSH-Sitzung offen, öffne ein **zweites Terminalfenster** und prüfe, ob `ssh dein-user@<DEINE-SERVER-IP>` **ohne Passwortabfrage** funktioniert.
-3. Erst wenn der Login in der zweiten Sitzung geklappt hat, schaltest du den Passwort-Login ab:
+So bringst du den öffentlichen Schlüssel (`id_ed25519.pub`) auf den Server:
+- **Unter Linux / macOS:** `ssh-copy-id dein-user@<DEINE-SERVER-IP>`
+- **Unter Windows PowerShell:**
+
+```bash
+type "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh dein-user@<DEINE-SERVER-IP> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"
+```
+
+**Wichtig:** Öffne ein **zweites Terminalfenster** und teste `ssh dein-user@<DEINE-SERVER-IP>` ohne Passwort, **bevor** du den Passwort-Login deaktivierst. Sperrst du dich doch mal aus, hilft im Notfall nur Monitor und Tastatur direkt am Server.
+
+> **Passwort-Login im sicheren LAN:** Solange der Server im geschützten Heimnetz bzw. hinter einem WireGuard-VPN steht, `PermitRootLogin no` gesetzt ist und du ein starkes Passwort für deinen normalen Benutzer nutzt, darf man im privaten LAN auch mit Benutzername und Passwort arbeiten. SSH-Keys sind dennoch der sauberere Standard – besonders für Skripte.
+
+Erst nach erfolgreichem Key-Test (falls gewünscht) den Passwort-Login abschalten:
 
 ```bash
 sudo tee /etc/ssh/sshd_config.d/99-custom.conf > /dev/null << 'EOF'
@@ -54,42 +65,37 @@ EOF
 sudo systemctl restart ssh
 ```
 
-> **Darf man im geschützten LAN auch beim Passwort bleiben?** Solange dein Server wirklich nur im lokalen Heimnetz bzw. hinter einem WireGuard-VPN steht, `PermitRootLogin no` gesetzt ist und du ein starkes Passwort für deinen normalen Benutzer verwendest, ist Passwort-Login im privaten LAN pragmatisch vertretbar. SSH-Keys sind dennoch der sauberere Standard – besonders sobald automatisierte Backup- oder Deploy-Skripte ins Spiel kommen.
-
-### Basis-Firewall (UFW) aktivieren
-Auch im Heimnetz sorgt **UFW (Uncomplicated Firewall)** für klare Verhältnisse, welche Dienste auf dem Host erreichbar sein dürfen:
+### Firewall (UFW): Schlank halten, nicht bei jedem Stack neu basteln
+Damit du bei jedem neuen Docker-Stack nicht erst mühsam Firewall-Regeln nachpflegen musst, halten wir **UFW** bewusst schlank – nur für den Host-Zugang selbst:
 
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 22/tcp comment 'SSH'
 sudo ufw allow 9443/tcp comment 'Portainer HTTPS'
-sudo ufw enable
+sudo ufw --force enable
 ```
 
-*(Wichtiger Praxis-Hinweis zu Docker: Docker manipuliert eigene `iptables`-Regeln und umgeht Standard-UFW-Regeln für gemappte Container-Ports. Da dein Server hinter einem Router ohne Portweiterleitung steht, ist das im LAN unkritisch – exposen solltest du Ports in Compose-Dateien trotzdem nur gezielt.)*
+*(Hinweis: Docker bringt eigene `iptables`-Regeln für Container-Ports mit. Im geschützten Heimnetz ohne Portweiterleitung am Router ist das unkritisch; Ports in Compose-Dateien solltest du trotzdem nur gezielt veröffentlichen.)*
 
-### Automatische Sicherheitsupdates & saubere System-Basics
-Damit dein Ubuntu-Host ohne manuelle Pflege aktuelle Sicherheitspatches erhält und Logs sowie Cronjobs stimmen, gehören drei Dinge zur Grundausstattung:
-
-1. **Zeitzone setzen:** `sudo timedatectl set-timezone Europe/Berlin`
-2. **Automatische Sicherheitsupdates aktivieren:**
+### Zeitzone & automatische Sicherheitsupdates
+Setze die Zeitzone auf `Europe/Berlin` und aktiviere `unattended-upgrades`, damit wichtige Sicherheits-Patches automatisch im Hintergrund eingespielt werden:
 
 ```bash
+sudo timedatectl set-timezone Europe/Berlin
 sudo apt update && sudo apt install -y unattended-upgrades
 sudo dpkg-reconfigure -plow unattended-upgrades
 ```
 
-3. **Stabile Laufwerks-Mounts per UUID:** Wenn du zusätzliche SSDs oder USB-Festplatten für Daten und Backups anschließt, binde sie immer über ihre **UUID** in `/etc/fstab` ein (statt `/dev/sdb1`), damit sich Laufwerksbuchstaben nach einem Neustart nie verschieben.
+*(Themen wie feste Laufwerks-Einbindung per UUID und `/etc/fstab` behandeln wir separat in einem eigenen Storage-/Backup-Beitrag, damit dieser Guide fokussiert bleibt.)*
 
 ---
 
-## 3. Docker Engine & das Compose-Stack-Prinzip
+## 3. Docker Engine & Warum Compose-Stacks im Alltag so praktisch sind
 
-Installiere Docker direkt aus dem offiziellen Docker-Repository (nicht über Snap) und lege sofort eine saubere Verzeichnisstruktur unter `/opt/stacks/` an:
+Installiere Docker direkt über das offizielle Repository (nicht über Snap) und lege `/opt/stacks/` als festen Ablageort für deine Compose-Projekte an:
 
 ```bash
-# Docker-Repository & Engine installieren
 sudo apt update && sudo apt install -y ca-certificates curl gnupg
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
@@ -104,17 +110,16 @@ sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io doc
 sudo usermod -aG docker $USER
 ```
 
-*(Einmal `exit` ausführen und neu per SSH verbinden, damit die Gruppenmitgliedschaft `docker` aktiv wird.)*
+*(Einmal `exit` und neu per SSH verbinden, damit die Gruppe `docker` aktiv wird.)*
 
-### Grundregel für alle folgenden Dienste: Immer Stacks, keine Einzel-Container!
-
-Starte im Homelab **niemals** einzelne Dienste über lange `docker run ...`-Befehle. Alle weiteren Anleitungen und Skripte auf diesem Blog setzen konsequent auf **Docker Compose Stacks**:
-- Jeder Dienst bekommt seinen eigenen Ordner unter `/opt/stacks/<dienst>/` mit einer reproduzierbaren `docker-compose.yml` und lokalen Datenordnern (`./data`, `./config`).
-- Ein Stack kann einen einzelnen Dienst oder mehrere gekoppelte Container (z. B. App + Datenbank + Redis) als geschlossene Einheit definieren:
+### Stacks statt Einzel-Container: Zwei klare Vorteile im Betrieb
+In den weiteren Artikeln nutzen wir **Docker-Compose-Stacks** unter `/opt/stacks/<dienst>/docker-compose.yml`. Der große Praxis-Nutzen dabei:
+1. **Alles Notwendige zusammen:** Gehören zu einem Dienst mehrere Container (z. B. App, Datenbank und Cache), stehen sie als geschlossene Einheit in einer Datei.
+2. **Sauberes Aktualisieren:** Über den Stack-Editor (z. B. *Update the stack* in Portainer oder `docker compose pull && docker compose up -d` im Ordner) lassen sich alle Container eines Stacks gemeinsam und reproduzierbar aktualisieren.
 
 ![Docker und Portainer Stack-Architektur](/images/ubuntu-server-docker-portainer-setup-3.webp)
 
-**Beispiel – So sieht ein vollständiger Stack aus (`/opt/stacks/whoami/docker-compose.yml`):**
+**Beispiel – Kleiner Test-Stack (`/opt/stacks/whoami/docker-compose.yml`):**
 
 ```yaml
 services:
@@ -126,14 +131,14 @@ services:
       - "8088:80"
 ```
 
-Gestartet wird der gesamte Stack immer mit `docker compose up -d` (oder direkt im Browser über Portainer unter **Stacks → + Add stack**). So bleiben alle Einstellungen dauerhaft dokumentiert und lassen sich jederzeit sichern oder auf einen neuen Server umziehen.
+Mit `docker compose up -d` im Stack-Ordner läuft der Dienst sofort im Hintergrund.
 
 ---
 
-## 4. Portainer CE (LTS) & optionale System-Tools (Webmin)
+## 4. Portainer CE (LTS) starten & Webmin als nützliche Ergänzung
 
 ### Portainer CE (LTS) als Stack starten
-Für den produktiven Homelab-Betrieb empfiehlt sich das stabile **LTS-Image** (`portainer/portainer-ce:lts`):
+Für den produktiven Betrieb empfiehlt sich das **LTS-Image** (`portainer/portainer-ce:lts`):
 
 ```bash
 sudo mkdir -p /opt/stacks/portainer/data
@@ -157,40 +162,48 @@ STACK
 cd /opt/stacks/portainer && docker compose up -d
 ```
 
-Rufe im Browser `https://<DEINE-SERVER-IP>:9443` auf (Zertifikatswarnung bestätigen), vergib dein Admin-Passwort und wähle **Get Started**.
+Danach im Browser `https://<DEINE-SERVER-IP>:9443` öffnen, Admin-Zugang anlegen und **Get Started** klicken.
 
-### Optionaler Tipp für die Grundausstattung: Webmin
-Während Portainer deine Docker-Stacks verwaltet, kümmert sich **Webmin** um das darunterliegende Ubuntu-System selbst. Wer Systemdienste (`systemd`), Paket-Updates, Festplattenbelegung, Cronjobs oder System-Logs lieber übersichtlich im Browser unter `https://<DEINE-SERVER-IP>:10000` prüft, statt alles auf der Konsole nachzuschlagen, kann Webmin über das offizielle Repository ergänzen (in UFW dann `sudo ufw allow 10000/tcp` freigeben).
+### Webmin für System-Übersicht, Updates & Hardware-Blick
+Während Portainer deine Docker-Stacks verwaltet, ist **Webmin** eine praktische Weboberfläche für das Ubuntu-Hostsystem selbst:
+- **Updates im Blick:** Zeigt direkt an, wie viele Paket-Updates vorliegen, und lässt sie bequem installieren.
+- **Hardware, Füllstände & Temperaturen:** Gibt Auskunft über CPU/RAM, Platten-Füllgrade und Hardware-Werte. *(Wichtig: Damit Temperatur-Sensoren auf dem Host sauber ausgelesen werden können, sollten `lm-sensors` installiert und erkannt sein – je nach Mainboard/CPU liefert nicht jeder Sensor Werte.)*
+- **Alltags-Verwaltung:** File-Explorer, Cronjobs, laufende Prozesse und Systemdienste übersichtlich im Browser.
+
+Installation auf Ubuntu:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh | sudo sh
+sudo apt install -y webmin
+```
+
+Danach erreichst du Webmin unter `https://<DEINE-SERVER-IP>:10000` (bei aktiver UFW ggf. `sudo ufw allow 10000/tcp` freigeben).
 
 ---
 
 ## 5. Wie geht es weiter?
 
-Dein Fundament steht! Jetzt kannst du direkt in die nächsten Ausbaustufen einsteigen:
-- **Docker-Manager vergleichen:** Neben Portainer lohnen sich auch leichtgewichtige Alternativen – siehe [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo](/blog/docker-manager-vergleich-portainer-dockge-komodo).
-- **Server-Monitoring & Backups:** Richte dir eine lückenlose Überwachung und verschlüsselte 3-2-1-Backups ein – mit [Linux-Server-Monitoring (Beszel, Netdata & Prometheus)](/blog/linux-server-monitoring-beszel-netdata-prometheus) und [Linux-Backup-Lösungen im Vergleich (Restic, BorgBackup, Kopia & Backrest)](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia).
-- **Lokale KI & Smart Home:** Verbinde deinen Host mit [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux).
+- **Docker-Manager vergleichen:** [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo](/blog/docker-manager-vergleich-portainer-dockge-komodo)
+- **Monitoring & Backups:** [Linux-Server-Monitoring (Beszel, Netdata & Prometheus)](/blog/linux-server-monitoring-beszel-netdata-prometheus) und [Linux-Backup-Lösungen im Vergleich (Restic, BorgBackup, Kopia & Backrest)](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia)
+- **Lokale KI & Smart Home:** [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux)
 
 ---
 
-## Schlüsselfertiger One-Liner für das komplette Grund-Setup
+## Praxis-One-Liner für das Grund-Setup
 
-Nachdem dein SSH-Key getestet ist, richtet dieser Block Zeitzone, UFW-Basisregeln, `unattended-upgrades`, die Docker Engine, die `/opt/stacks`-Struktur und **Portainer CE (LTS)** in einem Durchgang ein:
+Dieser Block setzt Zeitzone, schlanke UFW-Regeln, `unattended-upgrades`, Docker Engine und **Portainer CE (LTS)** in einem Rutsch auf:
 
 ```bash
-# 1. System aktualisieren, Zeitzone & automatische Sicherheitsupdates einrichten
 sudo timedatectl set-timezone Europe/Berlin
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y ca-certificates curl gnupg ufw unattended-upgrades
 
-# 2. Basis-Firewall aktivieren
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 22/tcp comment 'SSH'
 sudo ufw allow 9443/tcp comment 'Portainer HTTPS'
 sudo ufw --force enable
 
-# 3. Offizielles Docker-Repository & Engine installieren
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
@@ -198,7 +211,6 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo usermod -aG docker $USER
 
-# 4. Stack-Ordner & Portainer CE (LTS) anlegen und starten
 sudo mkdir -p /opt/stacks/portainer/data
 sudo chown -R $USER:$USER /opt/stacks
 cat << 'STACK' > /opt/stacks/portainer/docker-compose.yml
@@ -217,5 +229,5 @@ services:
 STACK
 
 cd /opt/stacks/portainer && sudo docker compose up -d
-echo "=== Setup abgeschlossen! Portainer erreichst du unter: https://$(hostname -I | awk '{print $1}'):9443 ==="
+echo "=== Fertig! Portainer erreichst du unter: https://$(hostname -I | awk '{print $1}'):9443 ==="
 ```
