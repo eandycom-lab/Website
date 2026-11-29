@@ -1,7 +1,8 @@
 ---
 title: "Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab"
 description: "Praxisnaher Schritt-für-Schritt-Guide: Ubuntu Server 24.04 LTS installieren, SSH sauber einrichten, UFW pragmatisch halten, Docker-Compose-Stacks nutzen und Portainer sowie Webmin aufsetzen."
-pubDate: 2026-11-29T15:10:00
+pubDate: 2026-11-22T16:00:00
+updatedDate: 2026-11-29T15:30:00
 heroImage: "/images/ubuntu-server-docker-portainer-setup.webp"
 category: "Linux & OS"
 tags: ["Ubuntu", "Docker", "Portainer", "Webmin", "Homelab", "Self-Hosting"]
