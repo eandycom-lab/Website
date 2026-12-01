@@ -1,7 +1,46 @@
 {
-  "generatedAt": "2026-12-01T05:15:10.777Z",
+  "generatedAt": "2026-12-01T17:15:19.871Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "uptime-kuma-114",
+      "appId": "uptime-kuma",
+      "appSlug": "uptime-kuma",
+      "appName": "Uptime Kuma",
+      "domainCategory": "Monitoring",
+      "version": "2.5.13",
+      "publishedAt": "2026-12-01T06:39:09Z",
+      "sourceUrl": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13",
+      "revision": 1,
+      "titleDe": "Uptime Kuma 2.5.13: Bugfixes und Sicherheitsupdates",
+      "summaryDe": "Die Version 2.5.13 von Uptime Kuma bringt wichtige Bugfixes sowie Sicherheitsupdates mit sich. Insbesondere wurde die SNMPv3-Sitzungs- und Benutzernamenpersistenz korrigiert.",
+      "changes": [
+        "Korrektur der SNMPv3-Sitzungs- und Benutzernamenpersistenz.",
+        "Aktualisierung von Abhängigkeiten zur Verbesserung der Sicherheit.",
+        "Aktualisierung von Chromium, um das eMudhra-Zertifikat abzulehnen."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "security",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "#8070 fix: correct SNMPv3 session and username persistence (Thanks @PSBsrl)"
+        },
+        {
+          "field": "release_notes",
+          "quote": "#8293 #8226 #8201 chore: Update dependencies"
+        },
+        {
+          "field": "release_notes",
+          "quote": "[Docker] Update Chromium to reject the eMudhra cert (Mainly affected real browser monitors)"
+        }
+      ]
+    },
     {
       "id": "ollama-3",
       "appId": "ollama",
@@ -3180,30 +3219,6 @@
           "quote": "Debug log - Add colors to gravity tables by @rdwebdesign in https://github.com/pi-hole/pi-hole/pull/6485"
         }
       ]
-    },
-    {
-      "id": "borgbackup-71",
-      "appId": "borgbackup",
-      "appSlug": "borgbackup",
-      "appName": "BorgBackup",
-      "domainCategory": "Backup",
-      "version": "1.4.3",
-      "publishedAt": "2025-12-02T07:43:18Z",
-      "sourceUrl": "https://github.com/borgbackup/borg/releases/tag/1.4.3",
-      "revision": 1,
-      "titleDe": "BorgBackup 1.4.3: Verbesserte Installation und Unterstützung für FUSE",
-      "summaryDe": "Die Version 1.4.3 von BorgBackup bringt einige größere Änderungen mit sich, die zuvor getestet werden mussten. Diese Version ist eine aktualisierte Version von 1.2 mit ähnlichen Funktionen und Verhaltensweisen.",
-      "changes": [
-        "Unterstützung für `borg mount` (FUSE-Dateisystem) in den Linux- und FreeBSD-Binärdateien.",
-        "Die macOS-Binärdateien unterstützen `borg mount` nicht und es wird empfohlen, den Homebrew-Tap zu verwenden."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature"
-      ],
-      "evidence": []
     }
   ]
 }
