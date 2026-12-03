@@ -1,7 +1,44 @@
 {
-  "generatedAt": "2026-12-02T17:15:10.996Z",
+  "generatedAt": "2026-12-03T05:15:09.402Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "home-assistant-115",
+      "appId": "home-assistant",
+      "appSlug": "home-assistant",
+      "appName": "Home Assistant Core",
+      "domainCategory": "Home Automation",
+      "version": "2026.12.0",
+      "publishedAt": "2026-12-02T18:57:16Z",
+      "sourceUrl": "https://github.com/home-assistant/core/releases/tag/2026.12.0",
+      "revision": 1,
+      "titleDe": "Home Assistant Core 2026.12 mit 15 neuen Integrationen",
+      "summaryDe": "Die Version 2026.12 von Home Assistant Core bringt 15 neue Integrationen mit sich und wurde durch 5.111 Pull-Requests von 626 Mitwirkenden unterstützt. Weitere Details sind im vollständigen Changelog zu finden.",
+      "changes": [
+        "Einführung von 15 neuen Integrationen",
+        "Unterstützung durch 5.111 Pull-Requests"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "Home Assistant 2026.12 is here! 🎉"
+        },
+        {
+          "field": "release_notes",
+          "quote": "- 15 new integrations"
+        },
+        {
+          "field": "release_notes",
+          "quote": "- 5,111 pull requests by 626 people"
+        }
+      ]
+    },
     {
       "id": "uptime-kuma-114",
       "appId": "uptime-kuma",
@@ -3178,45 +3215,6 @@
         {
           "field": "changes",
           "quote": "Harden against Docker API path traversal."
-        }
-      ]
-    },
-    {
-      "id": "pihole-90",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.4",
-      "publishedAt": "2026-02-17T20:27:27Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.4",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.4: Verbesserungen und Bereinigungen",
-      "summaryDe": "Die Version v6.4 von Pi-hole bringt mehrere Verbesserungen und Bereinigungen in den Abhängigkeiten und im Debug-Log. Zudem wurden Anpassungen an den Update- und Reparaturprozessen vorgenommen.",
-      "changes": [
-        "Entfernung von wget aus den Alpine-Abhängigkeiten.",
-        "Entfernung der benutzerdefinierten FTL FirewallD-Zonenprüfungen aus dem Debug-Log.",
-        "Hinzufügung von Alpine 3.23 zur Test-Suite.",
-        "Farbliche Gestaltung der Gravity-Tabellen im Debug-Log.",
-        "Verwendung des konfigurierten Standorts für das Web-Repository bei Updates oder Reparaturen.",
-        "Hinzufügung der fehlenden '-g' Option in der Nachricht des Gravity-Wiederherstellungskommandos.",
-        "Vermeidung der Installation ungenutzter Man-Seiten."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Remove wget from alpine dependencies by @darkexplosiveqwx in https://github.com/pi-hole/pi-hole/pull/6484"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Debug log - Add colors to gravity tables by @rdwebdesign in https://github.com/pi-hole/pi-hole/pull/6485"
         }
       ]
     }
