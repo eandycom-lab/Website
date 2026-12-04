@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T17:15:10.010Z",
+  "generatedAt": "2026-12-04T05:15:23.086Z",
   "isPreviewSample": false,
   "items": [
     {
@@ -75,6 +75,46 @@
         {
           "field": "release_notes",
           "quote": "[Docker] Update Chromium to reject the eMudhra cert (Mainly affected real browser monitors)"
+        }
+      ]
+    },
+    {
+      "id": "ollama-116",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.20",
+      "publishedAt": "2026-11-28T23:06:39Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+      "revision": 1,
+      "titleDe": "Ollama v0.40.20: Einführung von Medgemma 2 und Molmo 3",
+      "summaryDe": "Die Version v0.40.20 von Ollama bringt die neuen Modelle Medgemma 2 und Molmo 3, die fortschrittliche Funktionen für Gesundheits-AI und verbesserte visuelle Sprachverarbeitung bieten. Zudem wurden zahlreiche Verbesserungen und Fehlerbehebungen implementiert, insbesondere für Apple Silicon.",
+      "changes": [
+        "Chats auf Apple Silicon behalten nun Wiederherstellungspunkte.",
+        "Schnellere Inkling-spekulative Dekodierung für Batch-Anfragen auf Apple Silicon.",
+        "Gemma 4 respektiert nun größere Bildbudgets.",
+        "Änderungen bei den Toolaufrufen von Gemma 4.",
+        "Fehlerbehebung bei lokalen Modellkontextgrenzen für den Befehl 'ollama launch claude'.",
+        "Anzeige mehrerer Lizenzen durch den Befehl 'ollama show'.",
+        "Änderungen an OpenAI-kompatiblen Abschlussendpunkten.",
+        "Aktualisierungen von MLX und llama.cpp."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows."
+        },
+        {
+          "field": "release_notes",
+          "quote": "Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes."
         }
       ]
     },
@@ -3173,48 +3213,6 @@
         {
           "field": "release_notes",
           "quote": "- *-gh binaries are built on GitHub now."
-        }
-      ]
-    },
-    {
-      "id": "beszel-100",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.18.4",
-      "publishedAt": "2026-02-20T21:10:52Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.18.4",
-      "revision": 1,
-      "titleDe": "Beszel v0.18.4: Erweiterte Überwachungsfunktionen und Verbesserungen",
-      "summaryDe": "Die Version v0.18.4 von Beszel bringt neue Funktionen zur Überwachung von externen Diensten und experimentelle GPU-Überwachung für Apple Silicon. Zudem wurden verschiedene Verbesserungen und Fehlerbehebungen implementiert.",
-      "changes": [
-        "Hinzufügung von Outbound-Herzschlagüberwachung für externe Dienste.",
-        "Experimentelle GPU-Überwachung für Apple Silicon hinzugefügt.",
-        "Integration von `nvtop` für die GPU-Überwachung.",
-        "Umgebungsvariable `DISABLE_SSH` zur Deaktivierung der SSH-Agentenfunktionalität hinzugefügt.",
-        "Verbesserte Erkennung von multiplexierten Protokollen für Podman.",
-        "Fehlerbehebung bei der Berichterstattung über falsche Root-Disk-I/O im Docker-Betrieb."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "changes",
-          "quote": "Add outbound heartbeat monitoring to external services by @amirhmoradi"
-        },
-        {
-          "field": "changes",
-          "quote": "Add experimental GPU monitoring for Apple Silicon by @raccettura."
-        },
-        {
-          "field": "changes",
-          "quote": "Harden against Docker API path traversal."
         }
       ]
     }
