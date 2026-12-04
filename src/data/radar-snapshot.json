@@ -1,7 +1,46 @@
 {
-  "generatedAt": "2026-12-04T05:15:23.086Z",
+  "generatedAt": "2026-12-04T17:15:10.136Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "ollama-117",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.21",
+      "publishedAt": "2026-12-04T03:20:31Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "revision": 1,
+      "titleDe": "Ollama v0.40.21 mit neuem Qwen4-35B-A3B und Verbesserungen",
+      "summaryDe": "Die Version v0.40.21 von Ollama bringt das neue Modell Qwen4-35B-A3B sowie mehrere Verbesserungen in der Build-Konfiguration und Dokumentation. Zudem haben zwei neue Mitwirkende ihren ersten Beitrag geleistet.",
+      "changes": [
+        "Hinzufügung von sm120 zum CUDA WOA-Preset.",
+        "Versionserhöhung von llama.cpp auf b12973.",
+        "Dokumentation des Lizenzfeldes in der Show-API."
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "unknown",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes",
+          "quote": "Alibaba's new Qwen4-35B-A3B is now available."
+        },
+        {
+          "field": "release_notes",
+          "quote": "add sm120 to cuda woa preset by @sarahwu185"
+        },
+        {
+          "field": "release_notes",
+          "quote": "document licenses field in show api by @mintlify[bot]"
+        }
+      ]
+    },
     {
       "id": "home-assistant-115",
       "appId": "home-assistant",
@@ -3183,36 +3222,6 @@
         {
           "field": "release_notes",
           "quote": "Improve web UI performance and mobile styles"
-        }
-      ]
-    },
-    {
-      "id": "borgbackup-70",
-      "appId": "borgbackup",
-      "appSlug": "borgbackup",
-      "appName": "BorgBackup",
-      "domainCategory": "Backup",
-      "version": "1.4.4",
-      "publishedAt": "2026-03-19T08:18:05Z",
-      "sourceUrl": "https://github.com/borgbackup/borg/releases/tag/1.4.4",
-      "revision": 1,
-      "titleDe": "BorgBackup 1.4.4: Verbesserte Version mit größeren Änderungen",
-      "summaryDe": "Die Version 1.4.4 von BorgBackup bringt bedeutende Änderungen mit sich, die eine erweiterte Testphase erforderten. Diese Version ist eine aktualisierte Variante der 1.2.x-Serie und bietet größtenteils die gleichen Funktionen und Verhaltensweisen.",
-      "changes": [
-        "Borg 1.4.x ist eine erfrischte Version von 1.2 mit größeren Änderungen.",
-        "Die neuen -gh Binaries werden jetzt auf GitHub gebaut und unterstützen `borg mount` unter Linux und FreeBSD.",
-        "Hinweis für Benutzer von großen Endian-Architekturen: Überprüfen Sie das Issue #9521."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "- *-gh binaries are built on GitHub now."
         }
       ]
     }
