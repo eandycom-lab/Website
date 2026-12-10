@@ -8,6 +8,7 @@ import {
 export interface Env {
   DB: D1Database;
   LLM_API_URL?: string;
+  ANTHROPIC_API_KEY?: string;
   LLM_API_KEY?: string;
   LLM_MODEL?: string;
   PROMPT_VERSION?: string;
@@ -130,10 +131,12 @@ async function summarizeWithLlm(
   publishedAt: string,
   rawNotes: string
 ): Promise<{ ok: true; model: string; payload: ReleaseSummaryPayload } | { ok: false; reason: string }> {
-  if (!env.LLM_API_URL || !env.LLM_API_KEY) {
-    return { ok: false, reason: "LLM endpoint or API key not configured" };
+  const apiKey = env.ANTHROPIC_API_KEY || env.LLM_API_KEY;
+  if (!apiKey) {
+    return { ok: false, reason: "Anthropic API key not configured" };
   }
-  const model = env.LLM_MODEL || "gpt-4o-mini";
+  const apiUrl = env.LLM_API_URL || "https://api.anthropic.com/v1/messages";
+  const model = env.LLM_MODEL || "claude-haiku-4-5-20251001";
   const systemPrompt = [
     "Du bist der Release Analyst für SysAI.sh.",
     "Erstelle eine sachliche deutschsprachige Zusammenfassung ausschließlich aus den gelieferten offiziellen Release-Informationen.",
@@ -150,18 +153,19 @@ async function summarizeWithLlm(
     release_notes: rawNotes.slice(0, 12000),
   });
 
-  const resp = await fetch(env.LLM_API_URL, {
+  const resp = await fetch(apiUrl, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${env.LLM_API_KEY}`,
+      "content-type": "application/json",
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01",
     },
     body: JSON.stringify({
       model,
+      max_tokens: 2048,
       temperature: 0.1,
-      response_format: { type: "json_object" },
+      system: systemPrompt,
       messages: [
-        { role: "system", content: systemPrompt },
         { role: "user", content: userContent },
       ],
     }),
@@ -172,16 +176,21 @@ async function summarizeWithLlm(
     return { ok: false, reason: `LLM HTTP ${resp.status}` };
   }
   const data = (await resp.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
+    content?: Array<{ type?: string; text?: string }>;
   };
-  const content = data.choices?.[0]?.message?.content;
-  if (!content) {
+  const rawContent = data.content?.find((c) => c.type === "text")?.text?.trim();
+  if (!rawContent) {
     return { ok: false, reason: "Empty LLM response" };
   }
 
+  const cleanedJson = rawContent
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+
   let parsed: unknown;
   try {
-    parsed = JSON.parse(content);
+    parsed = JSON.parse(cleanedJson);
   } catch {
     return { ok: false, reason: "Invalid JSON from LLM" };
   }
