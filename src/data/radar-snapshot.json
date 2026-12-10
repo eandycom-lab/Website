@@ -1,9 +1,132 @@
 {
-  "generatedAt": "2026-12-05T05:15:10.189Z",
+  "generatedAt": "2026-12-10T06:38:35.451Z",
   "isPreviewSample": false,
   "items": [
     {
-      "id": "ollama-117",
+      "id": "open-webui-123",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.14.0",
+      "publishedAt": "2026-12-07T23:23:39Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.0",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.14.0 – Team-Sharing, Automationen und erweiterte Kalender-Integration",
+      "summaryDe": "Open WebUI v0.14.0 führt umfangreiche Kollaborationsfunktionen ein, darunter Team-basiertes Sharing von Projekten und Modellen sowie programmierbare Automationen mit Python-Aktionen. Neue Kalender-Features ermöglichen bidirektionale Synchronisation mit CalDAV-Diensten, und die Benutzeroberfläche wurde für RTL-Sprachen optimiert sowie erhebliche Performance-Verbesserungen bei Safari und großen Datei-Uploads implementiert.",
+      "changes": [
+        "Team-Sharing für Projektordner, Modelle und Knowledge Bases mit Admin-Kontrolle",
+        "Programmierbare Automationen mit Python-Aktionen, Webhooks und bedingten Modell-Aufrufen",
+        "Bidirektionale Kalender-Synchronisation via CalDAV (iCloud, Fastmail, Nextcloud)",
+        "Right-to-Left-Layout-Unterstützung für Arabisch, Hebräisch und weitere RTL-Sprachen",
+        "Performance-Optimierungen für Safari (Chat-Tabs 0,6–0,8 Sekunden statt 1,1–2,0 Sekunden)",
+        "Schnellere große Datei-Uploads (20 MB in ~15 Minuten statt 29 Minuten)",
+        "Zitationen zu einzelnen Absätzen mit Texthervorhebung und PDF-Navigation",
+        "Programmgesteuerte Tool-Aufrufe mit Python für native Function Calling",
+        "Persönliche Projekt-Erinnerungen für Ordner-spezifische Kontexte",
+        "Hintergrund-Befehle in Chats mit asynchroner Rückgabe",
+        "Projektordner-Übersicht mit Zusammenfassung und Berechtigungsanzeige",
+        "Modell-Erstellung direkt aus Chat-Konversationen"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "unknown",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "automations",
+          "quote": "Set up a scheduled check that only calls a model when something changes. Its Python action can read a value with an approved tool, compare it with the last run and save the new value for next time."
+        },
+        {
+          "field": "calendar_sync",
+          "quote": "Move a meeting in Open WebUI and see the new time in your usual calendar app. Connect your iCloud, Fastmail or Nextcloud account using CalDAV and select which calendars to sync."
+        },
+        {
+          "field": "rtl_support",
+          "quote": "When you choose Arabic, Hebrew or another right-to-left language, the sidebar moves to the right and menus and split panes follow the reading direction."
+        },
+        {
+          "field": "safari_performance",
+          "quote": "In testing, the first frame of the third through eighth chat appeared in 0.6–0.8 seconds, down from 1.1–2.0. With eight tabs open, putting the cursor in the message box took 1–4 milliseconds, down from 227–410."
+        },
+        {
+          "field": "upload_performance",
+          "quote": "Twenty 20 MB text uploads finished in about 15 minutes instead of 29 in a PostgreSQL test with pgvector. With the default Markdown splitter, dividing one 20 MB file of short paragraphs for search took 0.6 seconds, down f"
+        },
+        {
+          "field": "programmatic_tool_calling",
+          "quote": "A model can call several tools in a short Python program, filter the results and return just what it needs to answer. Admins can enable Programmatic Tool Calling for models using native function calling."
+        }
+      ]
+    },
+    {
+      "id": "home-assistant-122",
+      "appId": "home-assistant",
+      "appSlug": "home-assistant",
+      "appName": "Home Assistant Core",
+      "domainCategory": "Home Automation",
+      "version": "2026.12.1",
+      "publishedAt": "2026-12-07T18:38:25Z",
+      "sourceUrl": "https://github.com/home-assistant/core/releases/tag/2026.12.1",
+      "revision": 1,
+      "titleDe": "Home Assistant Core 2026.12.1 – Bugfixes und Abhängigkeitsaktualisierungen für zahlreiche Integrationen",
+      "summaryDe": "Version 2026.12.1 behebt verschiedene Fehler in Integrationen wie SwitchBot Cloud, Motionblinds, MQTT und UniFi sowie mehrere Abhängigkeitsaktualisierungen. Die Änderungen konzentrieren sich auf Stabilitätsverbesserungen, fehlende Funktionen und Kompatibilitätsfixes ohne größere neue Features.",
+      "changes": [
+        "Behebung fehlender SwitchBot Cloud Fernbedienungen",
+        "Behebung RuntimeError bei Motionblinds-Schließung",
+        "Behebung MQTT-Abonnementverlust nach Wildcard-Abmeldung",
+        "Behebung UniFi-Gerätetemperatur-Skalierung",
+        "Wiederherstellung von Template-Cover-Neigungsoptionen",
+        "Behebung Alexa Devices To-Do-Elemente, die per Sprache hinzugefügt wurden",
+        "Behebung Xbox-Speichersensoren bei Konsolenentfernung",
+        "Behebung IoTaWatt-Leistungsfaktor-Sensor-Absturz ohne Wert",
+        "Behebung fehlender Bosch Smart Camera-Listenabfrage-Fehlerprotokollierung",
+        "Wiederherstellung iCloud-Sitzungen, die während des Setups abgelehnt wurden",
+        "Aktualisierung von 30+ Abhängigkeiten (aiohue, aioshelly, aioswitcher, reolink_aio, etc.)",
+        "Shelly-Logo auf Media-Browser-Ordnern angezeigt"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "changes",
+          "quote": "Fix missing SwitchBot Cloud remotes"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix RuntimeError on Motionblinds close"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix MQTT losing all subscriptions after a wildcard unsubscribe race"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix UniFi device temperature scaling"
+        },
+        {
+          "field": "changes",
+          "quote": "Restore template cover tilt options"
+        },
+        {
+          "field": "changes",
+          "quote": "Bump aiohue to 4.9.3"
+        },
+        {
+          "field": "changes",
+          "quote": "Bump aioshelly to 14.8.0"
+        }
+      ]
+    },
+    {
+      "id": "ollama-120",
       "appId": "ollama",
       "appSlug": "ollama",
       "appName": "Ollama",
@@ -12,32 +135,36 @@
       "publishedAt": "2026-12-04T03:20:31Z",
       "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
       "revision": 1,
-      "titleDe": "Ollama v0.40.21 mit neuem Qwen4-35B-A3B und Verbesserungen",
-      "summaryDe": "Die Version v0.40.21 von Ollama bringt das neue Modell Qwen4-35B-A3B sowie mehrere Verbesserungen in der Build-Konfiguration und Dokumentation. Zudem haben zwei neue Mitwirkende ihren ersten Beitrag geleistet.",
+      "titleDe": "Ollama v0.40.21 – Qwen4-35B-A3B Modell verfügbar",
+      "summaryDe": "Ollama v0.40.21 macht Alibabas neues Qwen4-35B-A3B Modell verfügbar. Die Version enthält ein llama.cpp Update sowie Verbesserungen bei CUDA-Unterstützung und API-Dokumentation.",
       "changes": [
-        "Hinzufügung von sm120 zum CUDA WOA-Preset.",
-        "Versionserhöhung von llama.cpp auf b12973.",
-        "Dokumentation des Lizenzfeldes in der Show-API."
+        "Qwen4-35B-A3B Modell von Alibaba hinzugefügt",
+        "CUDA WOA Preset um sm120 erweitert",
+        "llama.cpp auf Version b12973 aktualisiert",
+        "API-Dokumentation für Licenses-Feld in Show-API erweitert"
       ],
       "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
       "eventTypes": [
-        "feature",
-        "bugfix"
+        "feature"
       ],
       "evidence": [
         {
-          "field": "release_notes",
+          "field": "release_notes_title",
+          "quote": "Qwen4-35B-A3B"
+        },
+        {
+          "field": "release_notes_content",
           "quote": "Alibaba's new Qwen4-35B-A3B is now available."
         },
         {
-          "field": "release_notes",
-          "quote": "add sm120 to cuda woa preset by @sarahwu185"
+          "field": "changes",
+          "quote": "llama.cpp: version bump b12973"
         },
         {
-          "field": "release_notes",
-          "quote": "document licenses field in show api by @mintlify[bot]"
+          "field": "changes",
+          "quote": "build: add sm120 to cuda woa preset"
         }
       ]
     },
@@ -118,7 +245,7 @@
       ]
     },
     {
-      "id": "ollama-116",
+      "id": "ollama-121",
       "appId": "ollama",
       "appSlug": "ollama",
       "appName": "Ollama",
@@ -127,33 +254,47 @@
       "publishedAt": "2026-11-28T23:06:39Z",
       "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
       "revision": 1,
-      "titleDe": "Ollama v0.40.20: Einführung von Medgemma 2 und Molmo 3",
-      "summaryDe": "Die Version v0.40.20 von Ollama bringt die neuen Modelle Medgemma 2 und Molmo 3, die fortschrittliche Funktionen für Gesundheits-AI und verbesserte visuelle Sprachverarbeitung bieten. Zudem wurden zahlreiche Verbesserungen und Fehlerbehebungen implementiert, insbesondere für Apple Silicon.",
+      "titleDe": "Ollama v0.40.20 – Medgemma 2 und Molmo 3 Vision-Modelle hinzugefügt",
+      "summaryDe": "Ollama v0.40.20 führt zwei neue Modelle ein: Medgemma 2 für klinische AI-Anwendungen und Molmo 3, ein Vision-Language-Modell mit Multi-Image- und 3D-Verständnis. Die Version bringt zudem Verbesserungen für Apple Silicon, einschließlich besserer Chat-Restore-Points und schnellerer spekulativer Dekodierung.",
       "changes": [
-        "Chats auf Apple Silicon behalten nun Wiederherstellungspunkte.",
-        "Schnellere Inkling-spekulative Dekodierung für Batch-Anfragen auf Apple Silicon.",
-        "Gemma 4 respektiert nun größere Bildbudgets.",
-        "Änderungen bei den Toolaufrufen von Gemma 4.",
-        "Fehlerbehebung bei lokalen Modellkontextgrenzen für den Befehl 'ollama launch claude'.",
-        "Anzeige mehrerer Lizenzen durch den Befehl 'ollama show'.",
-        "Änderungen an OpenAI-kompatiblen Abschlussendpunkten.",
-        "Aktualisierungen von MLX und llama.cpp."
+        "Medgemma 2 – Googles fortgeschrittenes Open-Source-Modell für Health AI",
+        "Molmo 3 – Ai2's Vision-Language-Modell in 4B und 8B Größen mit Multi-Image- und 3D-Unterstützung",
+        "Molmo 3 auf Apple Silicon unterstützt (andere Plattformen folgen)",
+        "Chat-Restore-Points auf Apple Silicon bleiben erhalten",
+        "Schnellere Inkling-Spekulative-Dekodierung für Batch-Anfragen auf Apple Silicon",
+        "Gemma 4 respektiert größere Image-Budgets",
+        "Gemma 4 Tool-Calls-Änderungen",
+        "ollama launch claude behebt lokale Modell-Kontextlimit-Probleme",
+        "ollama show zeigt mehrere Lizenzen an",
+        "OpenAI-kompatible Completion-Endpoints-Änderungen",
+        "MLX und llama.cpp aktualisiert"
       ],
       "upgradeNotes": [],
-      "securityStatus": "unknown",
+      "securityStatus": "not_reported",
       "breakingChangesStatus": "unknown",
       "eventTypes": [
-        "feature",
-        "bugfix"
+        "feature"
       ],
       "evidence": [
         {
-          "field": "release_notes",
+          "field": "new_models",
           "quote": "Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows."
         },
         {
-          "field": "release_notes",
-          "quote": "Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes."
+          "field": "new_models",
+          "quote": "Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation."
+        },
+        {
+          "field": "platform_support",
+          "quote": "Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming."
+        },
+        {
+          "field": "improvements",
+          "quote": "Chats on Apple silicon now retain restore points"
+        },
+        {
+          "field": "improvements",
+          "quote": "Faster Inkling speculative decoding for batched requests on Apple silicon"
         }
       ]
     },
@@ -3132,96 +3273,6 @@
         {
           "field": "security",
           "quote": "[GHSA-c935-8g63-qp74 – Local Privilege Escalation]"
-        }
-      ]
-    },
-    {
-      "id": "beszel-98",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.18.6",
-      "publishedAt": "2026-03-29T17:16:52Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.18.6",
-      "revision": 1,
-      "titleDe": "Beszel v0.18.6: UI-Verbesserungen und Fehlerbehebungen",
-      "summaryDe": "Die Version v0.18.6 von Beszel bringt mehrere Fehlerbehebungen und eine neue Funktion zur Unterstützung von Apple Touch Icons. Zudem wurden Probleme bei der Partitionserkennung und der GPU-Datensammlung behoben.",
-      "changes": [
-        "Hinzufügen eines `apple-touch-icon` Links",
-        "Behebung einer Regression bei der Partitionserkennung auf Docker",
-        "Behebung eines UI-Fehlers, bei dem Diagramme nicht korrekt angezeigt wurden",
-        "Behebung der Agentenerkennung von Podman bei Verwendung eines Socket-Proxys",
-        "Behebung der Deaktivierung der NVML GPU-Sammlung, wenn `nvidia-smi` nicht im PATH ist",
-        "Zurücksetzen des SMART-Intervalls bei der Agenten-Neuverbindung, wenn keine SMART-Daten gesammelt wurden"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "changes",
-          "quote": "Fix regression in partition discovery on Docker (#1847)"
-        },
-        {
-          "field": "changes",
-          "quote": "Fix UI bug where charts did not display 1m max until next update"
-        },
-        {
-          "field": "changes",
-          "quote": "Fix agent detection of Podman when using socket proxy (#1846)"
-        },
-        {
-          "field": "changes",
-          "quote": "Fix NVML GPU collection being disabled when `nvidia-smi` is not in PATH (#1849)"
-        },
-        {
-          "field": "changes",
-          "quote": "Reset SMART interval on agent reconnect if the agent hasn't collected SMART data"
-        }
-      ]
-    },
-    {
-      "id": "beszel-99",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.18.5",
-      "publishedAt": "2026-03-27T20:47:35Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.18.5",
-      "revision": 1,
-      "titleDe": "Beszel v0.18.5: Verbesserte Benutzeroberfläche und Systemüberwachung",
-      "summaryDe": "Die Version v0.18.5 von Beszel bringt zahlreiche Verbesserungen, darunter eine Benachrichtigung über verfügbare Updates in der Web-Oberfläche und die Überwachung der Gesundheit von Linux mdraid. Zudem wurden die Leistung der Web-Oberfläche und die mobile Darstellung optimiert.",
-      "changes": [
-        "Hinzufügung einer Benachrichtigung über verfügbare Updates in der Hub-Web-Oberfläche.",
-        "Überwachung der Gesundheit von Linux mdraid hinzugefügt.",
-        "Spalte für Ports in der Containertabelle hinzugefügt.",
-        "Verbesserte Leistung der Web-Oberfläche und mobile Stile.",
-        "Fehlerbehebungen für Temperaturerfassung und Container-Gesundheitsstatus."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Add \"update available\" notification in hub web UI with `CHECK_UPDATES=true`"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Add Linux mdraid health monitoring"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Improve web UI performance and mobile styles"
         }
       ]
     }
