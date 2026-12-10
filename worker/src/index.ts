@@ -306,12 +306,13 @@ async function runRadarJob(env: Env, correlationId: string): Promise<void> {
           .bind(releaseId)
           .first<{ max_rev: number }>();
         const nextRev = (revRow?.max_rev ?? 0) + 1;
+        const publishedTimestamp = new Date().toISOString();
 
         await env.DB
           .prepare(
             `INSERT INTO release_summaries
              (release_id, revision, title_de, summary_de, changes_json, upgrade_notes_json, security_status, breaking_changes_status, event_types_json, evidence_json, model, prompt_version, reviewed_at, published_at, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?)`
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           )
           .bind(
             releaseId,
@@ -326,13 +327,15 @@ async function runRadarJob(env: Env, correlationId: string): Promise<void> {
             JSON.stringify(summaryRes.payload.evidence),
             summaryRes.model,
             promptVersion,
-            new Date().toISOString()
+            publishedTimestamp,
+            publishedTimestamp,
+            publishedTimestamp
           )
           .run();
 
         await env.DB
-          .prepare("UPDATE releases SET processing_status = 'needs_review', updated_at = ? WHERE id = ?")
-          .bind(new Date().toISOString(), releaseId)
+          .prepare("UPDATE releases SET processing_status = 'approved', updated_at = ? WHERE id = ?")
+          .bind(publishedTimestamp, releaseId)
           .run();
 
         await logEvent(
@@ -341,7 +344,7 @@ async function runRadarJob(env: Env, correlationId: string): Promise<void> {
           app.id,
           "summarize",
           "ok",
-          `Release ${rel.tag_name} rev ${nextRev} queued for manual review`
+          `Release ${rel.tag_name} rev ${nextRev} auto-published`
         );
       }
     } catch (err) {
@@ -366,7 +369,7 @@ export default {
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === "/trigger") { const auth = request.headers.get("authorization") || ""; if (!env.LLM_API_KEY || auth !== `Bearer ${env.LLM_API_KEY}`) { return new Response("Unauthorized", { status: 401 }); } const cid = `manual-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`; await runRadarJob(env, cid); return Response.json({ ok: true, correlationId: cid }); }
+    if (url.pathname === "/trigger") { const auth = request.headers.get("authorization") || ""; const triggerToken = env.ANTHROPIC_API_KEY || env.LLM_API_KEY; if (!triggerToken || auth !== `Bearer ${triggerToken}`) { return new Response("Unauthorized", { status: 401 }); } const cid = `manual-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`; await runRadarJob(env, cid); return Response.json({ ok: true, correlationId: cid }); }
     if (url.pathname === "/health") {
       return Response.json({ ok: true, service: "sysai-update-radar" });
     }
