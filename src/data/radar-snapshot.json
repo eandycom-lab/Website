@@ -1,7 +1,97 @@
 {
-  "generatedAt": "2026-12-10T17:15:21.523Z",
+  "generatedAt": "2026-12-11T05:15:13.457Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "paperless-ngx-128",
+      "appId": "paperless-ngx",
+      "appSlug": "paperless-ngx",
+      "appName": "Paperless-ngx",
+      "domainCategory": "Dokumente",
+      "version": "v3.6.0",
+      "publishedAt": "2026-12-11T02:26:09Z",
+      "sourceUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.0",
+      "revision": 1,
+      "titleDe": "Paperless-ngx 3.6.0 – OCR-Templates, Cookie-Sicherheit und umfangreiche Bugfixes",
+      "summaryDe": "Paperless-ngx 3.6.0 führt OCR-Templates, eine neue In-App-Release-Notes-Funktion und das Sicherheits-Feature PAPERLESS_COOKIE_SECURE ein. Die Version behebt zahlreiche Bugs in den Bereichen Dateiverarbeitung, API-Validierung, Speicherverwaltung und AI-Chat-Funktionalität sowie aktualisiert mehrere Abhängigkeiten.",
+      "changes": [
+        "OCR-Templates für flexible Dokumentenverarbeitung",
+        "In-App Release Notes (What's new)",
+        "PAPERLESS_COOKIE_SECURE zur Markierung von Session-, CSRF- und Sprach-Cookies",
+        "Kroatische Übersetzung hinzugefügt",
+        "Verbessertes UX für private Tags",
+        "Nested Tag 'split' Display-Verbesserung",
+        "AI-Chat antwortet aus allen abgerufenen Chunks in einem Aufruf",
+        "Tantivy auf 0.27 aktualisiert (Suchindex-Rebuild erforderlich)",
+        "Zahlreiche Bugfixes: Dateihandle-Lecks, Redis-Cache-Signierung, Speicherverwaltung bei Uploads, API-Fehlerbehandlung",
+        "Abhängigkeitsupdate: Python, Angular, Bootstrap, pdfjs-dist und weitere Pakete"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "security",
+        "bugfix"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "home-assistant-127",
+      "appId": "home-assistant",
+      "appSlug": "home-assistant",
+      "appName": "Home Assistant Core",
+      "domainCategory": "Home Automation",
+      "version": "2026.12.2",
+      "publishedAt": "2026-12-10T20:30:43Z",
+      "sourceUrl": "https://github.com/home-assistant/core/releases/tag/2026.12.2",
+      "revision": 1,
+      "titleDe": "Home Assistant Core 2026.12.2 – Bugfixes und Abhängigkeitsaktualisierungen",
+      "summaryDe": "Diese Wartungsversion behebt mehrere Fehler in verschiedenen Integrationen, insbesondere bei MQTT-Geräteermittlung, Google Assistant und Laundrify-Authentifizierung. Zahlreiche Abhängigkeiten wurden aktualisiert, darunter aioairzone, aiohpprinter und andere Bibliotheken für verbesserte Kompatibilität.",
+      "changes": [
+        "Behobener Fehler bei veralteter Climate-Attributnutzung in Fujitsu Infrared",
+        "Behobener Fehler bei veralteter Water-Heater-Attributnutzung in Google Assistant",
+        "Behobener Fehler bei MQTT-Geräteermittlung, die Komponenten nach warteschlangenbefindlichen Updates übersprang",
+        "Behobener Fehler bei Laundrify-Reauthentifizierung, die neuen Zugangstoken nicht speicherte",
+        "Behobene Verfolgung gelöschter deaktivierter MQTT-Entitäten",
+        "Behobene ESPHome-Sprachausgabe mit Standardwert für volume_multiplier auf 1.0",
+        "Behobene Google Sync-Stornierung beim Versand von Benachrichtigungen",
+        "Geräte-Resync bei 404-Fehler beim Statusbericht",
+        "Eigene Client-Session in MELCloud Home",
+        "MQTT-Entitätsermittlung nur nach akzeptiertem Update aktualisiert",
+        "MQTT-Gerät bleibt erhalten, solange es deaktivierte Entitäten hat",
+        "Minut Point-Geräteversionsfelder korrigiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "changes",
+          "quote": "Fix deprecated climate attribute use in Fujitsu Infrared"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix deprecated water heater attribute use in Google Assistant"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix MQTT device discovery skipping components after a queued update"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix laundrify reauth flow not storing the new access token"
+        },
+        {
+          "field": "changes",
+          "quote": "Use meteorjson as a drop-in replacement for orjson"
+        }
+      ]
+    },
     {
       "id": "nextcloud-126",
       "appId": "nextcloud",
@@ -3180,83 +3270,6 @@
         {
           "field": "release_notes",
           "quote": "Fix 2FA for Android by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7093"
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-84",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.35.6",
-      "publishedAt": "2026-04-12T19:28:35Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.6",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.35.6 behebt MFA-Token-Probleme",
-      "summaryDe": "In der Version 1.35.6 von Vaultwarden wurde ein Problem behoben, bei dem Zwei-Faktor-Authentifizierungs- und Wiederherstellungstoken nicht akzeptiert wurden. Diese Funktionalität ist nun wiederhergestellt.",
-      "changes": [
-        "Behebung des Problems mit MFA Remember Tokens",
-        "Behebung des Problems mit Recovery Tokens"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "The previous release contained an issue where Two Factor Remember Tokens and Recovery Tokens were not accepted at all."
-        },
-        {
-          "field": "release_notes",
-          "quote": "This has been fixed now in this release."
-        }
-      ]
-    },
-    {
-      "id": "beszel-97",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.18.7",
-      "publishedAt": "2026-04-05T20:31:06Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.18.7",
-      "revision": 1,
-      "titleDe": "Beszel v0.18.7: Erweiterte Disk-I/O-Metriken und Verbesserungen",
-      "summaryDe": "Die Version v0.18.7 von Beszel bringt erweiterte Disk-I/O-Metriken sowie zahlreiche Fehlerbehebungen und Verbesserungen. Zu den neuen Funktionen gehört die Möglichkeit, Alarme zwischen Systemen zu kopieren und die Einführung einer Umgebungsvariable für Zeitüberschreitungen.",
-      "changes": [
-        "Erweiterung der Disk-I/O-Metriken (Auslastung, Lese-/Schreibzeit, Wartezeit, Warteschlangentiefe)",
-        "Möglichkeit zum Kopieren von Alarmen zwischen Systemen hinzugefügt",
-        "Einführung der Umgebungsvariable `SENSORS_TIMEOUT`",
-        "Ersetzung von `distatus/battery` durch eine interne Implementierung",
-        "Einschränkung der universellen Token-API auf Nicht-Superuser-Konten",
-        "Behebung von Abstürzen auf macOS ARM64 durch Upgrade von `gopsutil`",
-        "Korrektur der Textgröße für Systemnamen in der Rasteransicht",
-        "Behebung der NVMe-Kapazitätsberichterstattung für Apple SSDs",
-        "Korrektur der Erkennung des Windows-Root-Datenträgers",
-        "Behebung der Einbeziehung des verschachtelten virtuellen Dateisystems in Docker",
-        "Behebung der Persistenz bei der OPNsense-Installation durch Verwendung des Daemon-Benutzers",
-        "Upgrade der JS-Abhängigkeiten mit Sicherheitswarnungen von dependabot"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Add more disk I/O metrics (utilization, read/write time, await, queue depth)"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Add ability to copy alerts between systems by @svenvg93"
         }
       ]
     }
