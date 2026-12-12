@@ -115,7 +115,16 @@ Veröffentlicht am <FormattedDate date={pubDate} />
 </div>
 </div>
 
-{heroSrc && <img class="article-hero" src={heroSrc} alt={title} />}
+{heroSrc && (
+<img
+class="article-hero"
+src={heroSrc}
+alt={title}
+width="1200"
+height="675"
+fetchpriority="high"
+/>
+)}
 
 {tocHeadings.length >= 2 && (
 <details class="toc-box" open data-pagefind-ignore>
