@@ -1,23 +1,49 @@
 <section class="comments-box" data-pagefind-ignore>
   <h2 class="section-header">Kommentare</h2>
-  <script
-    src="https://giscus.app/client.js"
-    data-repo="eandycom-lab/Website"
-    data-repo-id="R_kgDOVoja7A"
-    data-category="Announcements"
-    data-category-id="DIC_kwDOVoja7M4DLpSU"
-    data-mapping="pathname"
-    data-strict="0"
-    data-reactions-enabled="0"
-    data-emit-metadata="0"
-    data-input-position="bottom"
-    data-theme="transparent_dark"
-    data-lang="de"
-    crossorigin="anonymous"
-    async
-  ></script>
+  <div id="giscus-consent" class="giscus-consent">
+    <p>
+      Die Kommentare laufen über <strong>Giscus</strong> (GitHub Discussions). Beim Laden werden Daten wie Deine IP-Adresse an giscus.app und GitHub übertragen.
+      Zum Kommentieren brauchst Du einen GitHub-Account.
+    </p>
+    <button type="button" id="giscus-load" class="giscus-load">Kommentare laden</button>
+  </div>
+  <div id="giscus-container"></div>
 </section>
+
+<script is:inline>
+(() => {
+  const btn = document.getElementById("giscus-load");
+  const box = document.getElementById("giscus-consent");
+  const target = document.getElementById("giscus-container");
+  if (!btn || !target) return;
+  btn.addEventListener("click", () => {
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    const attrs = {
+      "data-repo": "eandycom-lab/Website",
+      "data-repo-id": "R_kgDOVoja7A",
+      "data-category": "Announcements",
+      "data-category-id": "DIC_kwDOVoja7M4DLpSU",
+      "data-mapping": "pathname",
+      "data-strict": "0",
+      "data-reactions-enabled": "0",
+      "data-emit-metadata": "0",
+      "data-input-position": "bottom",
+      "data-theme": "transparent_dark",
+      "data-lang": "de",
+    };
+    for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+    s.crossOrigin = "anonymous";
+    s.async = true;
+    target.appendChild(s);
+    if (box) box.remove();
+  }, { once: true });
+})();
+</script>
 
 <style>
   .comments-box { margin-top: 2.5rem; padding: 1.5rem; background: var(--bg-card, rgba(30, 41, 59, 0.4)); border: 1px solid var(--border); border-radius: 12px; }
+  .giscus-consent p { margin: 0 0 1rem; font-size: 0.95rem; color: var(--text-muted, inherit); }
+  .giscus-load { cursor: pointer; padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid var(--accent, #38bdf8); background: transparent; color: var(--accent, #38bdf8); font: inherit; font-weight: 700; }
+  .giscus-load:hover, .giscus-load:focus-visible { background: var(--accent, #38bdf8); color: var(--bg-main, #0f172a); }
 </style>

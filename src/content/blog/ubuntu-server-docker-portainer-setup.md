@@ -189,9 +189,9 @@ Danach erreichst du Webmin unter `https://<DEINE-SERVER-IP>:10000` (bei aktiver 
 
 ## 5. Wie geht es weiter?
 
-- **Docker-Manager vergleichen:** [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo](/blog/docker-manager-vergleich-portainer-dockge-komodo)
-- **Monitoring & Backups:** [Linux-Server-Monitoring (Beszel, Netdata & Prometheus)](/blog/linux-server-monitoring-beszel-netdata-prometheus) und [Linux-Backup-Lösungen im Vergleich (Restic, BorgBackup, Kopia & Backrest)](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia)
-- **Lokale KI & Smart Home:** [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux)
+- **Docker-Manager vergleichen:** [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo](/blog/docker-manager-vergleich-portainer-dockge-komodo/)
+- **Monitoring & Backups:** [Linux-Server-Monitoring (Beszel, Netdata & Prometheus)](/blog/linux-server-monitoring-beszel-netdata-prometheus/) und [Linux-Backup-Lösungen im Vergleich (Restic, BorgBackup, Kopia & Backrest)](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia/)
+- **Lokale KI & Smart Home:** [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux/)
 
 ---
 

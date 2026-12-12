@@ -45,9 +45,9 @@ Ein Blog über schlanke Systeme sollte nicht selbst auf einer überladenen Infra
 
 Wenn du direkt loslegen willst, findest du hier die wichtigsten Grundlagen- und Architektur-Artikel zum Nachbauen:
 
-- **Server-Fundament:** [Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab](/blog/ubuntu-server-docker-portainer-setup)
-- **Container-Verwaltung:** [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo im Vergleich](/blog/docker-manager-vergleich-portainer-dockge-komodo)
-- **Monitoring & Backups:** [Linux-Server Monitoring: Beszel, Netdata oder Prometheus?](/blog/linux-server-monitoring-beszel-netdata-prometheus) sowie [Linux-Backup-Lösungen im Vergleich: Restic, BorgBackup, Kopia & Backrest](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia)
-- **Lokale KI & Smart Home:** [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux)
+- **Server-Fundament:** [Ubuntu Server, Docker & Portainer: Das perfekte Fundament für dein Homelab](/blog/ubuntu-server-docker-portainer-setup/)
+- **Container-Verwaltung:** [Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo im Vergleich](/blog/docker-manager-vergleich-portainer-dockge-komodo/)
+- **Monitoring & Backups:** [Linux-Server Monitoring: Beszel, Netdata oder Prometheus?](/blog/linux-server-monitoring-beszel-netdata-prometheus/) sowie [Linux-Backup-Lösungen im Vergleich: Restic, BorgBackup, Kopia & Backrest](/blog/linux-backup-loesungen-vergleich-restic-borg-kopia/)
+- **Lokale KI & Smart Home:** [MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden](/blog/model-context-protocol-mcp-homelab-home-assistant-linux/)
 
-Du hast ein bestimmtes Setup-Problem oder einen Themenwunsch? Über die [Kontaktseite](/kontakt) erreichst du mich direkt – und über den [RSS-Feed](/rss.xml) verpasst du keinen neuen Beitrag.
+Du hast ein bestimmtes Setup-Problem oder einen Themenwunsch? Über die [Kontaktseite](/kontakt/) erreichst du mich direkt – und über den [RSS-Feed](/rss.xml) verpasst du keinen neuen Beitrag.

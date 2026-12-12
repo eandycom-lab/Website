@@ -32,7 +32,7 @@ Ein Cloud-Chat läuft komplett außerhalb deines Heimnetzes und kommt aus Sicher
 Daraus ergeben sich **zwei saubere Wege**:
 
 * **Weg 1 (Favorit - 100 % lokal mit Ollama und Open WebUI):** Du betreibst **Ollama** auf einem eigenen Server (ideal mit GPU oder ausreichend schnellem Arbeitsspeicher) und setzt **Open WebUI** als Weboberfläche davor. Damit bleiben sowohl deine Smart-Home-Zustände als auch jede Chat-Anfrage komplett im eigenen Netz. *(Die Installation von Ollama sowie den Vergleich passender lokaler Modelle für zuverlässiges Tool-Calling schauen wir uns in einem eigenen Folgeartikel an.)*
-* **Weg 2 (Ohne eigene KI-Hardware - lokales Open WebUI und Cloud-API):** Wenn du keinen eigenen KI-Server betreiben willst oder ein kleines lokales Modell bei MCP-Werkzeugaufrufen an Grenzen stößt, hostest du trotzdem **Open WebUI** lokal als MCP-Brücke und bindest per API Key ein Cloud-Modell an - etwa **OpenAI** (über einen API-Account auf **platform.openai.com** mit einem **sk-...**-Schlüssel, z. B. für **gpt-4.1-mini** oder **gpt-4.1**) oder **Google Gemini** (über einen API Key aus Google AI Studio unter **aistudio.google.com** und die OpenAI-kompatible URL **https://generativelanguage.googleapis.com/v1beta/openai**). Einen eigenen „Gemini-Konnektor“ braucht Open WebUI dafür nicht.
+* **Weg 2 (Ohne eigene KI-Hardware - lokales Open WebUI und Cloud-API):** Wenn du keinen eigenen KI-Server betreiben willst oder ein kleines lokales Modell bei MCP-Werkzeugaufrufen an Grenzen stößt, hostest du trotzdem **Open WebUI** lokal als MCP-Brücke und bindest per API Key ein Cloud-Modell an - etwa **OpenAI** (über einen API-Account auf **platform.openai.com** mit einem **sk-...**-Schlüssel, z. B. für **gpt-4.1-mini** oder **gpt-4.1**) oder **Google Gemini** (über einen API Key aus Google AI Studio unter **aistudio.google.com** und die OpenAI-kompatible URL `https://generativelanguage.googleapis.com/v1beta/openai`). Einen eigenen „Gemini-Konnektor“ braucht Open WebUI dafür nicht.
 
 In beiden Fällen öffnest du im Browser, auf dem Tablet oder am Smartphone deine eigene **Open-WebUI-Instanz** im Heimnetz und steuerst bzw. befragst Home Assistant über eine einheitliche Oberfläche.
 
@@ -114,9 +114,9 @@ services:
 ### 3.2 Sprachmodell anbinden (Weg 1: Ollama oder Weg 2: OpenAI / Gemini API)
 Nach dem ersten Login als Administrator legst du in Open WebUI unter **Admin-Bereich → Einstellungen → Verbindungen** fest, welches Modell die Anfragen verarbeitet:
 
-* **Weg 1 (Favorit - Lokal über Ollama):** Unter **Ollama-API** trägst du die lokale Adresse deines Ollama-Servers ein (z. B. **http://192.168.178.123:11434**). Alle lokal geladenen Modelle erscheinen danach automatisch in der Modellliste.
-* **Weg 2 (OpenAI API):** Unter **OpenAI-API** klickst du auf **+ Verbindung hinzufügen**, trägst die URL **https://api.openai.com/v1** ein und hinterlegst deinen API Key (**sk-...**) von **platform.openai.com**.
-* **Weg 2 (Google Gemini API):** In derselben Maske unter **OpenAI-API** klickst du auf **+ Verbindung hinzufügen**, trägst die URL **https://generativelanguage.googleapis.com/v1beta/openai** ein und hinterlegst deinen API Key aus Google AI Studio (**aistudio.google.com**).
+* **Weg 1 (Favorit - Lokal über Ollama):** Unter **Ollama-API** trägst du die lokale Adresse deines Ollama-Servers ein (z. B. `http://192.168.178.123:11434`). Alle lokal geladenen Modelle erscheinen danach automatisch in der Modellliste.
+* **Weg 2 (OpenAI API):** Unter **OpenAI-API** klickst du auf **+ Verbindung hinzufügen**, trägst die URL `https://api.openai.com/v1` ein und hinterlegst deinen API Key (**sk-...**) von **platform.openai.com**.
+* **Weg 2 (Google Gemini API):** In derselben Maske unter **OpenAI-API** klickst du auf **+ Verbindung hinzufügen**, trägst die URL `https://generativelanguage.googleapis.com/v1beta/openai` ein und hinterlegst deinen API Key aus Google AI Studio (**aistudio.google.com**).
 
 ### 3.3 Home Assistant als MCP Streamable HTTP Server einbinden
 Jetzt verbindest du Open WebUI mit deinem Home-Assistant-Endpunkt:
