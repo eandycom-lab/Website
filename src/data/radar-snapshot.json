@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:15:12.285Z",
+  "generatedAt": "2026-12-12T05:15:13.062Z",
   "isPreviewSample": false,
   "items": [
     {
@@ -233,6 +233,54 @@
         {
           "field": "changes",
           "quote": "Bump aioshelly to 14.8.0"
+        }
+      ]
+    },
+    {
+      "id": "ollama-129",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.22",
+      "publishedAt": "2026-12-05T16:41:42Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+      "revision": 1,
+      "titleDe": "Ollama v0.40.22 – Conversation Paging und DeepSeek V4.1 Flash Support",
+      "summaryDe": "Ollama v0.40.22 führt automatisches Conversation Paging für die MLX-Runtime ein, das inaktive Chats auf die Festplatte auslagert und bei Rückkehr vom letzten Checkpoint fortsetzt. Zusätzlich wird DeepSeek V4.1 Flash, ein multimodales Mixture-of-Experts-Modell mit einer Million Token Kontextfenster, nun lokal auf Apple-Hardware unterstützt.",
+      "changes": [
+        "Conversation Paging für MLX-Runtime: Automatisches Auslagern inaktiver Gespräche auf Festplatte mit 24-Stunden-Ablauf und bis zu 10% Speichernutzung",
+        "DeepSeek V4.1 Flash Support auf Apple-Hardware mit 1-Million-Token-Kontextfenster (mindestens 300 GB VRAM erforderlich)",
+        "Inkling 2 Mini Performance-Verbesserungen auf MLX",
+        "Verbesserte Concurrency-Performance für Drafting-Modelle auf MLX",
+        "MLX-Modelle beachten nun Stop-Sequenzen korrekt",
+        "Go SDK und Desktop-App melden Unterbrechungen bei vorzeitig beendeten Streams",
+        "ollama run setzt Thinking-Level basierend auf Modell-Fähigkeiten",
+        "EmbeddingGemma 2 nutzt 280-Token-Budget für Bild-Embeddings",
+        "Fehlerhafte Registry-Antworten können Server nicht mehr zum Absturz bringen",
+        "Molmo 3 beendet Turn statt bis zum Token-Limit zu generieren",
+        "Desktop-App Chat-Sidebar öffnet sofort auch bei langen Historien",
+        "B300 (sm103) Support für Windows CUDA Build hinzugefügt"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "conversation_paging",
+          "quote": "Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back."
+        },
+        {
+          "field": "stop_sequences",
+          "quote": "MLX models now honor stop sequences, ending generation at the first match with done reason stop"
+        },
+        {
+          "field": "registry_crash_fix",
+          "quote": "Malformed registry responses can no longer crash the server during pull or push"
         }
       ]
     },
@@ -3242,34 +3290,6 @@
         {
           "field": "changes",
           "quote": "Fixed with : https://github.com/pi-hole/pi-hole/commit/7ccb8ddfb085479fa96e801886eb1cdbeaf3a720 and https://github.com/pi-hole/FTL/commit/88c569aa026d905d0066135bb71f36a13acf4bf4"
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-83",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.35.7",
-      "publishedAt": "2026-04-13T21:51:32Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.7",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.35.7: Fehlerbehebung für 2FA auf Android",
-      "summaryDe": "In der Version 1.35.7 von Vaultwarden wurde ein Problem mit der Zwei-Faktor-Authentifizierung (2FA) für Android-Geräte behoben. Diese Verbesserung wurde von einem Mitwirkenden implementiert.",
-      "changes": [
-        "Fehlerbehebung für die Zwei-Faktor-Authentifizierung auf Android"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Fix 2FA for Android by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7093"
         }
       ]
     }
