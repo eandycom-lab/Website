@@ -1,4 +1,5 @@
 ---
+import { getImageSizes, sizeOf } from "../lib/image-sizes";
 import { getCollection } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
@@ -41,6 +42,7 @@ const resolveImg = (img?: string) => {
 if (!img) return "/blog-placeholder-1.jpg";
 return img.replace("../../assets/", "/");
 };
+const imgSizes = await getImageSizes();
 
 const activeCategory = category || "Self-Hosting";
 const categoryUrl = `/category/${slugify(activeCategory)}/`;
@@ -120,8 +122,8 @@ Veröffentlicht am <FormattedDate date={pubDate} />
 class="article-hero"
 src={heroSrc}
 alt={title}
-width="1200"
-height="675"
+width={sizeOf(imgSizes, heroSrc).width ?? 1200}
+height={sizeOf(imgSizes, heroSrc).height ?? 675}
 fetchpriority="high"
 />
 )}
@@ -164,7 +166,7 @@ fetchpriority="high"
 <a href={`/blog/${rel.id}/`} class="post-card">
 <div class="card-thumb">
 <span class="badge">{rel.data.category || "Self-Hosting"}</span>
-<img src={resolveImg(rel.data.heroImage)} alt={rel.data.title} loading="lazy" />
+<img src={resolveImg(rel.data.heroImage)} {...sizeOf(imgSizes, resolveImg(rel.data.heroImage))} alt={rel.data.title} loading="lazy" />
 </div>
 <div class="card-body">
 <div class="meta-date"><FormattedDate date={rel.data.pubDate} /></div>

@@ -357,3 +357,13 @@ main img {
   margin: 1.75rem auto;
   border-radius: 12px;
 }
+
+/* Lange URLs und Inline-Code dürfen auf Mobilgeräten umbrechen */
+p a, li a, td a, .prose a, :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* Grid-Spalten dürfen schmaler als ihr längstes Wort werden (sonst Mobile-Overflow) */
+.mag-layout > * {
+  min-width: 0;
+}

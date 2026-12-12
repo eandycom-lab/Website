@@ -101,7 +101,7 @@ Unabhängig vom Tool braucht ein verlässliches Backup Block-Deduplizierung, cli
 
 ## Empfehlung für den Docker-Host: Backrest als Compose-Stack
 
-Auf einem Linux-Host mit [Ubuntu Server, Docker & Portainer](/blog/ubuntu-server-docker-portainer-setup) lässt sich **Backrest** direkt als Compose-Stack unter `/opt/stacks/backrest` betreiben:
+Auf einem Linux-Host mit [Ubuntu Server, Docker & Portainer](/blog/ubuntu-server-docker-portainer-setup/) lässt sich **Backrest** direkt als Compose-Stack unter `/opt/stacks/backrest` betreiben:
 
 1. **Kein Lock-in:** Gesichert wird in ein Standard-Restic-Repository – du kannst Stände jederzeit auch direkt mit `restic` wiederherstellen.
 2. **Compose- und Portainer-fähig:** Die `docker-compose.yml` liegt sauber im Stack-Ordner, lässt sich in Portainer unter **Stacks** pflegen und über *Update the stack* (mit *Re-pull image*) bzw. `docker compose pull && docker compose up -d` aktualisieren.
@@ -109,7 +109,7 @@ Auf einem Linux-Host mit [Ubuntu Server, Docker & Portainer](/blog/ubuntu-server
 
 ![Backrest und Restic Docker-Architektur](/images/linux-backup-loesungen-vergleich-restic-borg-kopia-3.webp)
 
-*(Kombiniere deine Backups mit deinem [Linux-Server-Monitoring](/blog/linux-server-monitoring-beszel-netdata-prometheus), damit fehlgeschlagene Jobs oder voller Speicher auffallen.)*
+*(Kombiniere deine Backups mit deinem [Linux-Server-Monitoring](/blog/linux-server-monitoring-beszel-netdata-prometheus/), damit fehlgeschlagene Jobs oder voller Speicher auffallen.)*
 
 ---
 

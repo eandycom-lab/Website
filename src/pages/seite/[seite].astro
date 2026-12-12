@@ -1,4 +1,5 @@
 ---
+import { getImageSizes, sizeOf } from "../../lib/image-sizes";
 import BaseHead from "../../components/BaseHead.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -36,12 +37,13 @@ const resolveImg = (img?: string) => {
 	if (!img) return "/blog-placeholder-1.jpg";
 	return img.replace("../../assets/", "/");
 };
+const imgSizes = await getImageSizes();
 ---
 
 <!doctype html>
 <html lang="de">
 	<head>
-		<BaseHead title={`${SITE_TITLE} – Seite ${pageNum}`} description={SITE_DESCRIPTION} />
+		<BaseHead title={`${SITE_TITLE} – Seite ${pageNum}`} description={`Ältere Artikel, Seite ${pageNum}: Praxis-Guides zu Linux-Servern, Docker, Self-Hosting, Home Assistant und lokaler KI.`} />
 	</head>
 	<body>
 		<Header />
@@ -53,7 +55,7 @@ const resolveImg = (img?: string) => {
 					{posts.map((post) => (
 						<a href={`/blog/${post.id}/`} class="post-card">
 							<div class="card-thumb">
-								<img src={resolveImg(post.data.heroImage)} alt={post.data.title} title={post.data.title} loading="lazy" />
+								<img src={resolveImg(post.data.heroImage)} {...sizeOf(imgSizes, resolveImg(post.data.heroImage))} alt={post.data.title} title={post.data.title} loading="lazy" />
 								<span class="badge">{post.data.category || "Tech"}</span>
 							</div>
 							<div class="card-body">
