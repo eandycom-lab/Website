@@ -3,14 +3,17 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Sidebar from "../components/Sidebar.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import { SITE_TITLE } from "../consts";
 import settings from "../data/settings.json";
+
+const ABOUT_DESCRIPTION =
+	"Andreas über sysai.sh: Linux, Docker, Self-Hosting, Home Assistant und lokale KI aus dem eigenen Homelab, Schritt für Schritt und zum Nachbauen.";
 ---
 
 <!doctype html>
 <html lang="de">
 	<head>
-		<BaseHead title={`${settings.aboutTitle} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<BaseHead title={`${settings.aboutTitle} | ${SITE_TITLE}`} description={ABOUT_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
@@ -21,7 +24,52 @@ import settings from "../data/settings.json";
 					{settings.aboutTitle}
 				</h1>
 				<div class="prose">
-					<p>{settings.aboutText}</p>
+					<p>
+						Hi, ich bin Andreas. Tagsüber mache ich seit über 20 Jahren Marketing für B2B-Tech-Unternehmen,
+						von der Telekom über Fujitsu bis zu Software für IT- und Rechenzentrumsinfrastruktur. Abends und
+						am Wochenende stehe ich vor meinem
+						<a href="/blog/homelab-architektur-19-zoll-netzwerkschrank-sicherheit/">19-Zoll-Schrank im Keller</a>.
+					</p>
+					<p>
+						Dort laufen meine eigenen Linux-Server, Docker-Container,
+						<a href="/blog/pv-waermepumpe-home-assistant-energy-dashboard/">Home Assistant mit PV- und Wärmepumpen-Dashboard</a>
+						und inzwischen lokale KI-Modelle mit Ollama. Alles selbst aufgesetzt, oft kaputt gemacht und wieder
+						repariert.
+					</p>
+
+					<h2>Warum dieser Blog?</h2>
+					<p>
+						Weil ich bei fast jedem Projekt dasselbe erlebe: Die Doku ist lückenhaft, das Tutorial veraltet, und
+						die entscheidende Zeile steht im dritten Forenbeitrag von 2019. Auf sysai.sh schreibe ich deshalb
+						auf, was bei mir wirklich funktioniert, Schritt für Schritt und zum Nachbauen.
+					</p>
+
+					<h2>Worum es hier geht</h2>
+					<ul>
+						<li>
+							<a href="/category/linux-os/">Linux</a>, Docker und
+							<a href="/category/self-hosting/">Self-Hosting</a>
+						</li>
+						<li><a href="/category/home-automation/">Home Assistant und Energie im Eigenheim</a></li>
+						<li>
+							<a href="/category/local-ai/">Lokale KI</a>, LLMs und
+							<a href="/blog/model-context-protocol-mcp-homelab-home-assistant-linux/">Agenten, die per MCP mit dem eigenen Heimnetz arbeiten</a>
+						</li>
+					</ul>
+
+					<h2>Dein Stack, deine Regeln</h2>
+					<p>
+						Ich mag Technik, die ich verstehe und kontrolliere. Deshalb läuft hier möglichst viel lokal, ohne
+						Abo-Zwang und ohne dass meine Daten irgendwo landen, wo ich sie nicht haben will.
+					</p>
+					<p>
+						Wenn ich nicht am Server schraube, bin ich beim Laufen, auf dem Rad, auf der Skipiste, beim
+						Bogenschießen oder mit der Familie wandern.
+					</p>
+					<p>
+						Fragen, Fehler gefunden oder eine bessere Lösung? Schreib mir, ich freue mich über Austausch.
+						→ <a href="/kontakt/">Zum Kontaktformular</a>
+					</p>
 				</div>
 			</article>
 			<Sidebar />
