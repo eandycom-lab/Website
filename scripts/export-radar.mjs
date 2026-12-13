@@ -6,7 +6,7 @@ const approveAll = process.argv.includes("--approve-all");
 function runD1(sql) {
   const out = execFileSync(
     "npx",
-    ["wrangler", "d1", "execute", "sysai-radar", "--remote", "--json", "--command", sql],
+    ["--yes", "wrangler@4", "d1", "execute", "sysai-radar", "--remote", "--json", "--command", sql],
     { encoding: "utf8" }
   );
   const parsed = JSON.parse(out);
@@ -72,5 +72,20 @@ const snapshot = {
   items,
 };
 
-fs.writeFileSync("src/data/radar-snapshot.json", JSON.stringify(snapshot, null, 2) + "\n", "utf8");
-console.log(`Exportiert: ${items.length} freigegebene Releases nach src/data/radar-snapshot.json`);
+const SNAPSHOT_PATH = "src/data/radar-snapshot.json";
+
+// Nur schreiben, wenn sich die Einträge geändert haben. Sonst würde allein
+// generatedAt bei jedem Lauf einen Commit erzeugen.
+let previousItems = null;
+try {
+  previousItems = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf8")).items ?? null;
+} catch {
+  previousItems = null;
+}
+
+if (previousItems && JSON.stringify(previousItems) === JSON.stringify(items)) {
+  console.log(`Keine Änderungen: ${items.length} freigegebene Releases, Snapshot bleibt unverändert.`);
+} else {
+  fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
+  console.log(`Exportiert: ${items.length} freigegebene Releases nach ${SNAPSHOT_PATH}`);
+}
