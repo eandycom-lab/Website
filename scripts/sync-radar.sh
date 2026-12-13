@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Veraltet: ersetzt durch .github/workflows/radar-sync.yml (GitHub Action).
+# Nur noch als Fallback, falls der Export lokal laufen soll.
 
 export PATH="/usr/local/bin:/usr/bin:/bin:$HOME/.nvm/versions/node/$(ls -1 $HOME/.nvm/versions/node 2>/dev/null | tail -n 1)/bin:$PATH"
 set -a
