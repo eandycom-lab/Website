@@ -1,5 +1,6 @@
 ---
 title: "Docker-Manager im Homelab-Test: Portainer, Dockge und Komodo im Vergleich"
+seoTitle: "Docker-Manager im Vergleich: Portainer, Dockge & Komodo"
 description: "Welches Web-UI passt ins Self-Hosting-Setup? Ein direkter Vergleich von Portainer CE, Dockge und Komodo für Linux-Server – inklusive Compose-Stack-Setup."
 pubDate: 2026-11-22T12:00:00
 updatedDate: 2026-11-29T17:30:00

@@ -3,7 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Sidebar from "../components/Sidebar.astro";
-import { SITE_TITLE } from "../consts";
+import { SITE_TITLE, SITE_NAME } from "../consts";
 
 const WEB3FORMS_ACCESS_KEY = "fbcb1b6d-0397-4752-8306-d024ec262772";
 ---
@@ -11,7 +11,7 @@ const WEB3FORMS_ACCESS_KEY = "fbcb1b6d-0397-4752-8306-d024ec262772";
 <html lang="de">
 <head>
 <BaseHead
-title={`Kontakt – ${SITE_TITLE}`}
+title={`Kontakt | ${SITE_NAME}`}
 description={`Schreib mir eine Nachricht oder abonniere Updates rund um Linux, Self-Hosting und Local AI auf ${SITE_TITLE}.`}
 />
 </head>

@@ -1,5 +1,6 @@
 ---
 title: "PV, Wärmepumpe & Pufferspeicher in Home Assistant: Von der Bestandsaufnahme zum eigenen Energie-Dashboard"
+seoTitle: "Home Assistant Energie-Dashboard: PV, Wärmepumpe & Puffer"
 description: "Realistischer Einsteiger-Leitfaden aus der Praxis: Wie du bestehende PV-, Heizungs- und Speichertechnik (ohne direkten Wechselrichter-Zugriff) über Zähler und Modbus TCP in Home Assistant auswertest – in 4 klaren Schritten."
 pubDate: 2026-11-24T20:20:00
 updatedDate: 2026-11-29T15:30:00

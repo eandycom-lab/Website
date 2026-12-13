@@ -12,6 +12,7 @@ url: string;
 
 interface Props {
 title: string;
+seoTitle?: string;
 description: string;
 image?: ImageMetadata | string;
 pubDate?: Date;
@@ -28,6 +29,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const {
 title,
+seoTitle,
 description,
 image = FallbackImage,
 pubDate,
@@ -116,7 +118,7 @@ href={new URL("rss.xml", Astro.site)}
 
 <link rel="canonical" href={canonicalURL} />
 
-<title>{title}</title>
+<title>{seoTitle || title}</title>
 {Astro.props.noindex ? <meta name="robots" content="noindex, nofollow" /> : Astro.props.robots && <meta name="robots" content={Astro.props.robots} />}
 <meta name="description" content={description} />
 

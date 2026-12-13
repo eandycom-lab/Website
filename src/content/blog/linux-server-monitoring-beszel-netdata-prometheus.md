@@ -1,5 +1,6 @@
 ---
 title: "Linux-Server Monitoring im Vergleich: Monitorix, Beszel, Netdata und Prometheus"
+seoTitle: "Linux-Server Monitoring: Beszel, Netdata, Prometheus & Co."
 description: "Welches Monitoring passt ins Homelab? Ein detaillierter Vergleich von Monitorix, Beszel, Netdata und Prometheus + Grafana aus der Praxis – inklusive Portainer-Compose-Stack."
 pubDate: 2026-11-20T12:00:00
 updatedDate: 2026-11-29T19:30:00

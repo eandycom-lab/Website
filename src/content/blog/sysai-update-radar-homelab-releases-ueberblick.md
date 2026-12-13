@@ -1,5 +1,6 @@
 ---
 title: "SysAI Update Radar: Releases, Security-Hinweise & Breaking Changes für Deinen Stack im Blick"
+seoTitle: "SysAI Update Radar: Releases & Breaking Changes im Blick"
 description: "So nutzt Du das SysAI Update Radar und den RSS-Feed im Homelab-Alltag, um neue Versionen, Sicherheitsmeldungen und Breaking Changes für Deinen Stack frühzeitig zu erkennen."
 pubDate: 2026-11-29T12:00:00
 heroImage: "/images/sysai-update-radar-homelab-releases-ueberblick.webp"
