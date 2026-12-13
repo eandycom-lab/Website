@@ -8,7 +8,7 @@ const tw = "https://twitter.com/intent/tweet?text=" + t + "&url=" + u;
 const rd = "https://www.reddit.com/submit?url=" + u + "&title=" + t;
 ---
 <div class="share-bar" data-pagefind-ignore>
-  <button type="button" id="like-btn" class="action-pill like-pill" data-slug={Astro.url.pathname}>
+  <button type="button" id="like-btn" class="action-pill like-pill" aria-pressed="false">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
     <span>Hilfreich</span>
     <span id="like-count" class="like-count">0</span>
@@ -26,40 +26,54 @@ const rd = "https://www.reddit.com/submit?url=" + u + "&title=" + t;
   const lc = document.getElementById("like-count");
   if (lb && lc) {
     const slug = location.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "_") || "home";
+    const api = `/api/helpful?slug=${encodeURIComponent(slug)}`;
     const storageKey = "sysai_liked_" + slug;
-    let liked = localStorage.getItem(storageKey) === "1";
+    // Gespeichert wird das Token vom Server (zufällige UUID). "1" stammt aus der alten Version.
+    let token = localStorage.getItem(storageKey) || "0";
+    let liked = token !== "0";
+    let busy = false;
     lb.classList.toggle("liked", liked);
+    lb.setAttribute("aria-pressed", String(liked));
 
-    fetch(`/api/helpful?slug=${encodeURIComponent(slug)}`, { cache: "no-store" })
+    const show = (data) => {
+      if (data && typeof data.count === "number") lc.textContent = String(data.count);
+    };
+
+    fetch(api, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && typeof data.count === "number") {
-          lc.textContent = String(data.count);
-        }
-      })
+      .then(show)
       .catch(() => {});
 
     lb.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      const before = lc.textContent;
+      const action = liked ? "unlike" : "like";
       liked = !liked;
-      localStorage.setItem(storageKey, liked ? "1" : "0");
       lb.classList.toggle("liked", liked);
-
-      const currentDisplayed = parseInt(lc.textContent || "0", 10);
-      lc.textContent = String(Math.max(0, currentDisplayed + (liked ? 1 : -1)));
+      lb.setAttribute("aria-pressed", String(liked));
+      lc.textContent = String(Math.max(0, parseInt(before || "0", 10) + (liked ? 1 : -1)));
 
       try {
-        const res = await fetch(`/api/helpful?slug=${encodeURIComponent(slug)}`, {
+        const res = await fetch(api, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: liked ? "like" : "unlike" }),
+          body: JSON.stringify(action === "unlike" ? { action, token } : { action }),
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.count === "number") {
-            lc.textContent = String(data.count);
-          }
-        }
-      } catch (e) {}
+        if (!res.ok) throw new Error(String(res.status));
+        const data = await res.json();
+        show(data);
+        token = action === "like" && typeof data.token === "string" ? data.token : action === "like" ? "1" : "0";
+        localStorage.setItem(storageKey, token);
+      } catch (e) {
+        // Server nicht erreichbar: Zustand zurückdrehen
+        liked = !liked;
+        lb.classList.toggle("liked", liked);
+        lb.setAttribute("aria-pressed", String(liked));
+        lc.textContent = before;
+      } finally {
+        busy = false;
+      }
     });
   }
 
