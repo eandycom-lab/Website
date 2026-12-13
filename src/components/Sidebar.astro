@@ -144,6 +144,10 @@ if (!input || !resultsBox) return;
 let pagefind = null;
 let debounceTimer = null;
 
+// Suchbegriff und Titel nie ungeprüft als HTML einsetzen (XSS)
+const esc = (s) =>
+String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 async function loadPagefind() {
 if (pagefind) return pagefind;
 try {
@@ -181,13 +185,13 @@ search.results.slice(0, 5).map((r) => r.data())
 );
 
 if (topResults.length === 0) {
-resultsBox.innerHTML = `<div class="search-empty">Keine Treffer für „${q}“.</div>`;
+resultsBox.innerHTML = `<div class="search-empty">Keine Treffer für „${esc(q)}“.</div>`;
 } else {
 resultsBox.innerHTML = topResults
 .map(
 (item) => `
-<a href="${item.url}" class="search-hit">
-<span class="hit-title">${item.meta?.title || item.url}</span>
+<a href="${esc(item.url)}" class="search-hit">
+<span class="hit-title">${esc(item.meta?.title || item.url)}</span>
 <span class="hit-excerpt">${item.excerpt || ""}</span>
 </a>
 `

@@ -1,0 +1,317 @@
+---
+// Fehlerseite für unbekannte URLs. Cloudflare Pages liefert dist/404.html
+// automatisch mit HTTP-Status 404 aus, sobald die Datei existiert.
+// noindex, nicht in der Sitemap (das Sitemap-Plugin lässt 404 weg) und
+// nicht in Pagefind (kein data-pagefind-body auf dieser Seite).
+import { getImageSizes, sizeOf } from "../lib/image-sizes";
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Sidebar from "../components/Sidebar.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { SITE_NAME } from "../consts";
+import { getCollection } from "astro:content";
+import settings from "../data/settings.json";
+
+const posts = (await getCollection("blog"))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 4);
+
+const slugify = (text: string) =>
+	text
+		.toLowerCase()
+		.replace(/ä/g, "ae")
+		.replace(/ö/g, "oe")
+		.replace(/ü/g, "ue")
+		.replace(/ß/g, "ss")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/(^-|-$)/g, "");
+
+const resolveImg = (img?: string) => {
+	if (!img) return "/blog-placeholder-1.jpg";
+	return img.replace("../../assets/", "/");
+};
+const imgSizes = await getImageSizes();
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<BaseHead
+			noindex={true}
+			title={`Seite nicht gefunden | ${SITE_NAME}`}
+			description="Diese Seite gibt es nicht (mehr). Such den Artikel oder spring zu den Kategorien und neuesten Beiträgen."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main class="container mag-layout" data-pagefind-ignore>
+			<section>
+				<div class="article-box nf-box">
+					<span class="badge">Fehler 404</span>
+					<h1 class="nf-title">Diese Seite gibt es hier nicht</h1>
+					<p class="nf-text">
+						Die Adresse <code id="nf-path" class="nf-path"></code> führt ins Leere. Vielleicht ein Tippfehler,
+						ein alter Link oder der Artikel ist umgezogen. Such einfach danach oder schau unten bei den
+						neuesten Beiträgen.
+					</p>
+
+					<form class="nf-search" role="search" action="/" onsubmit="return false;">
+						<label for="nf-search-input" class="nf-label">Blog durchsuchen</label>
+						<input
+							type="search"
+							id="nf-search-input"
+							class="nf-input"
+							placeholder="Artikel, Tools, Tags suchen..."
+							autocomplete="off"
+						/>
+					</form>
+					<div id="nf-search-results" class="nf-results" aria-live="polite"></div>
+
+					<div class="nf-links">
+						<a href="/" class="nf-btn">Zur Startseite</a>
+						<a href="/blog/" class="nf-btn">Alle Artikel</a>
+						<a href="/updates/" class="nf-btn">Updates</a>
+					</div>
+
+					<h2 class="nf-sub">Kategorien</h2>
+					<ul class="nf-cats">
+						{settings.categories.map((cat) => (
+							<li>
+								<a href={`/category/${slugify(cat)}/`} class="nf-cat">{cat}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<h2 class="section-header nf-latest">Neueste Beiträge</h2>
+				<div class="post-grid">
+					{posts.map((post) => (
+						<a href={`/blog/${post.id}/`} class="post-card">
+							<div class="card-thumb">
+								<img src={resolveImg(post.data.heroImage)} {...sizeOf(imgSizes, resolveImg(post.data.heroImage))} alt={post.data.title} loading="lazy" />
+								<span class="badge">{post.data.category || "Self-Hosting"}</span>
+							</div>
+							<div class="card-body">
+								<div class="meta-date">
+									<FormattedDate date={post.data.pubDate} />
+								</div>
+								<h3 class="card-title">{post.data.title}</h3>
+								<p class="card-desc">{post.data.description}</p>
+							</div>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<Sidebar />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script is:inline>
+(function () {
+	const pathEl = document.getElementById("nf-path");
+	const input = document.getElementById("nf-search-input");
+	const box = document.getElementById("nf-search-results");
+	if (!input || !box) return;
+
+	let path = location.pathname;
+	try { path = decodeURIComponent(path); } catch {}
+	if (pathEl) pathEl.textContent = path;
+
+	let pagefind = null;
+	async function loadPagefind() {
+		if (pagefind) return pagefind;
+		try {
+			pagefind = await import("/pagefind/pagefind.js");
+			await pagefind.init();
+		} catch {
+			pagefind = null;
+		}
+		return pagefind;
+	}
+
+	function render(items, q) {
+		box.replaceChildren();
+		if (items.length === 0) {
+			if (q) {
+				const p = document.createElement("p");
+				p.className = "search-empty";
+				p.textContent = `Keine Treffer für „${q}“.`;
+				box.append(p);
+			}
+			return;
+		}
+		const head = document.createElement("p");
+		head.className = "nf-hint";
+		head.textContent = q ? "Treffer:" : "Passt vielleicht:";
+		box.append(head);
+		for (const item of items) {
+			const a = document.createElement("a");
+			a.href = item.url;
+			a.className = "search-hit";
+			const t = document.createElement("span");
+			t.className = "hit-title";
+			t.textContent = item.meta?.title || item.url;
+			const ex = document.createElement("span");
+			ex.className = "hit-excerpt";
+			// Pagefind-Excerpt enthält nur <mark>-Tags aus eigenem Inhalt
+			ex.innerHTML = item.excerpt || "";
+			a.append(t, ex);
+			box.append(a);
+		}
+	}
+
+	async function search(q) {
+		const pf = await loadPagefind();
+		if (!pf) return [];
+		const res = await pf.search(q);
+		return Promise.all(res.results.slice(0, 5).map((r) => r.data()));
+	}
+
+	// Vorschläge aus der kaputten URL: nur Buchstaben/Ziffern, keine Stoppwörter
+	const STOP = new Set(["blog", "category", "tag", "seite", "updates", "html", "index", "und", "der", "die", "das", "mit", "fuer", "the", "and"]);
+	const words = path
+		.toLowerCase()
+		.split(/[^a-z0-9äöüß]+/)
+		.filter((w) => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
+
+	(async () => {
+		if (words.length === 0) return;
+		const pf = await loadPagefind();
+		if (!pf) return;
+		// Jedes Wort einzeln suchen und Scores addieren: Artikel, die zu
+		// mehreren Wörtern der alten URL passen, landen oben.
+		const scores = new Map();
+		for (const w of words.slice(0, 6)) {
+			const res = await pf.search(w);
+			for (const r of res.results) {
+				const prev = scores.get(r.id);
+				scores.set(r.id, { r, score: (prev?.score ?? 0) + r.score });
+			}
+		}
+		const top = [...scores.values()].sort((a, b) => b.score - a.score).slice(0, 3);
+		const items = await Promise.all(top.map((x) => x.r.data()));
+		if (!input.value.trim()) render(items, "");
+	})();
+
+	let timer = null;
+	input.addEventListener("input", () => {
+		clearTimeout(timer);
+		const q = input.value.trim();
+		if (q.length < 2) {
+			box.replaceChildren();
+			return;
+		}
+		timer = setTimeout(async () => render(await search(q), q), 180);
+	});
+})();
+</script>
+
+<style>
+	.nf-box {
+		margin-bottom: 2rem;
+	}
+	.nf-title {
+		font-size: 2rem;
+		line-height: 1.25;
+		margin: 0.75rem 0 1rem;
+	}
+	.nf-text {
+		color: var(--text-muted);
+		margin: 0 0 1.5rem;
+	}
+	.nf-path {
+		word-break: break-all;
+		color: var(--text-main);
+		background: var(--bg-elevated);
+		padding: 0.1rem 0.35rem;
+		border-radius: 4px;
+	}
+	.nf-label {
+		display: block;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--text-muted);
+		margin-bottom: 0.4rem;
+	}
+	.nf-input {
+		width: 100%;
+		padding: 0.65rem 0.85rem;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+		background: var(--bg-main);
+		color: var(--text-main);
+		font-family: inherit;
+		font-size: 0.95rem;
+		outline: none;
+		transition: border-color 0.15s ease;
+	}
+	.nf-input:focus {
+		border-color: var(--accent);
+	}
+	.nf-cat {
+		display: inline-block;
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-muted);
+		background: var(--bg-main);
+		border: 1px solid var(--border);
+		padding: 0.3rem 0.75rem;
+		border-radius: 99px;
+		transition: all 0.15s ease;
+	}
+	.nf-cat:hover {
+		color: var(--text-main);
+		border-color: var(--accent);
+	}
+	.nf-results {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin-top: 0.75rem;
+	}
+	.nf-hint {
+		font-size: 0.85rem;
+		color: var(--text-dim);
+		margin: 0.25rem 0;
+	}
+	.nf-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.5rem 0;
+	}
+	.nf-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.5rem 0.95rem;
+		border-radius: 8px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+		color: var(--accent-light);
+		background: rgba(59, 130, 246, 0.1);
+		border: 1px solid rgba(59, 130, 246, 0.35);
+	}
+	.nf-btn:hover {
+		background: rgba(59, 130, 246, 0.2);
+	}
+	.nf-sub {
+		font-size: 1rem;
+		margin: 0 0 0.6rem;
+	}
+	.nf-cats {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.nf-latest {
+		margin-bottom: 1rem;
+	}
+</style>
