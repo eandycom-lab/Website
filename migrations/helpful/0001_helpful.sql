@@ -1,5 +1,5 @@
--- Hilfreich-Zähler (D1-Datenbank „sysai-helpful“, Pages-Binding HELPFUL_DB)
--- Anlegen: npx wrangler d1 execute sysai-helpful --remote --file=migrations/helpful/0001_helpful.sql
+-- Hilfreich-Zähler (D1-Datenbank „sysai-helpful-db“, Pages-Binding HELPFUL_DB)
+-- Anlegen: npx wrangler d1 execute sysai-helpful-db --remote --file=migrations/helpful/0001_helpful.sql
 
 CREATE TABLE IF NOT EXISTS helpful_counts (
   slug  TEXT PRIMARY KEY,

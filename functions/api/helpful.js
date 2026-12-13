@@ -1,7 +1,7 @@
 // Hilfreich-Zähler für Blogartikel.
 //
 // Bindings (Cloudflare Pages → Settings → Bindings):
-//   HELPFUL_DB  D1-Datenbank „sysai-helpful“ (Pflicht), Schema: migrations/helpful/0001_helpful.sql
+//   HELPFUL_DB  D1-Datenbank „sysai-helpful-db“ (Pflicht), Schema: migrations/helpful/0001_helpful.sql
 //   HELPFUL_KV  alter KV-Namespace (optional, nur noch zum einmaligen Übernehmen alter Zählerstände)
 //
 // Slug-Format kommt aus ShareButtons.astro: /blog/<id>/ → "blog_<id>".
