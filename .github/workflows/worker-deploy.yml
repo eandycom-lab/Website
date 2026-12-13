@@ -1,0 +1,42 @@
+name: Worker-Deploy
+
+# Deployt den Radar-Worker (sysai-update-radar), sobald sich Worker-Code,
+# App-Liste oder Validierung auf main ändern. Ersetzt `wrangler deploy` auf userv.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - "src/data/software.json"
+      - "src/lib/radar.ts"
+      - ".github/workflows/worker-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v7
+
+      - name: Node einrichten
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Worker deployen
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: npx --yes wrangler@4 deploy

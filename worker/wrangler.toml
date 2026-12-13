@@ -1,6 +1,8 @@
 name = "sysai-update-radar"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
+# Im Dashboard gesetzte Variablen beim Deploy nicht löschen (Secrets bleiben ohnehin erhalten)
+keep_vars = true
 
 [triggers]
 crons = ["0 */3 * * *"]
