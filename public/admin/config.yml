@@ -17,6 +17,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Titel", name: "title", widget: "string" }
+      - { label: "SEO-Titel (optional, max. 60 Zeichen)", name: "seoTitle", widget: "string", required: false, hint: "Nur für Google-Treffer und Browser-Tab. Leer = Titel wird verwendet." }
       - { label: "Beschreibung (SEO)", name: "description", widget: "text" }
       - { label: "Veröffentlichungsdatum", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Aktualisiert am", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }

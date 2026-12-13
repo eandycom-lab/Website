@@ -3,7 +3,7 @@ import BaseHead from "../../components/BaseHead.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Sidebar from "../../components/Sidebar.astro";
-import { SITE_TITLE } from "../../consts";
+import { SITE_TITLE, SITE_NAME } from "../../consts";
 import softwareCatalog from "../../data/software.json";
 import snapshot from "../../data/radar-snapshot.json";
 import type { PublishedRadarItem } from "../../lib/radar";
@@ -33,7 +33,7 @@ const eventLabels: Record<string, string> = {
 <html lang="de">
   <head>
     <BaseHead
-      title={`${app.name} Updates | ${SITE_TITLE}`}
+      title={`${app.name} Updates | ${SITE_NAME}`}
       description={`Release-Historie und Zusammenfassungen für ${app.name} (${app.domainCategory}).`}
     />
   </head>

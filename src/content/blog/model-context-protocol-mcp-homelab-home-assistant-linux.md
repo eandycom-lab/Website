@@ -1,5 +1,6 @@
 ---
 title: 'MCP im Homelab: Lokale KI sicher mit Home Assistant & Linux verbinden'
+seoTitle: "MCP im Homelab: Lokale KI sicher mit Home Assistant nutzen"
 description: Mit dem Model Context Protocol (MCP) greifen Sprachmodelle über Open WebUI sicher auf Home Assistant zu - komplett lokal mit Ollama oder flexibel per OpenAI- bzw. Gemini-API inklusive Praxisbeispielen.
 pubDate: 2026-11-17
 updatedDate: 2026-11-30T17:45:00

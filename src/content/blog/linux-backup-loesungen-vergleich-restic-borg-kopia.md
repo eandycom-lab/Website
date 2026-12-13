@@ -1,5 +1,6 @@
 ---
 title: "Linux-Backup-Lösungen im Vergleich: Restic, BorgBackup, Kopia & Backrest im Praxistest"
+seoTitle: "Linux-Backup im Vergleich: Restic, Borg, Kopia & Backrest"
 description: "Welches Open-Source-Backup-Tool passt auf den Linux-Host? Wir vergleichen Restic, BorgBackup, Kopia, Backrest und UrBackup – inklusive Compose-Stack und Portainer-Setup für Backrest."
 pubDate: 2026-11-24T19:30:00
 updatedDate: 2026-11-29T17:00:00

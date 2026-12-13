@@ -5,7 +5,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Sidebar from "../../components/Sidebar.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_NAME } from "../../consts";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
@@ -43,7 +43,7 @@ const imgSizes = await getImageSizes();
 <!doctype html>
 <html lang="de">
 	<head>
-		<BaseHead title={`${SITE_TITLE} – Seite ${pageNum}`} description={`Ältere Artikel, Seite ${pageNum}: Praxis-Guides zu Linux-Servern, Docker, Self-Hosting, Home Assistant und lokaler KI.`} />
+		<BaseHead title={`Alle Artikel – Seite ${pageNum} | ${SITE_NAME}`} description={`Ältere Artikel, Seite ${pageNum}: Praxis-Guides zu Linux-Servern, Docker, Self-Hosting, Home Assistant und lokaler KI.`} />
 	</head>
 	<body>
 		<Header />

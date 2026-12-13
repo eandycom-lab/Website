@@ -1,5 +1,6 @@
 ---
 title: "Mein Homelab-Setup im 19-Zoll-Schrank: Hardware, Rollenverteilung und VPN-Sicherheit"
+seoTitle: "Homelab im 19-Zoll-Schrank: Hardware, Rollen & VPN"
 description: "Drei leise Mini-PCs im 19-Zoll-Netzwerkschrank statt einer All-in-One-Kiste: Wie du mit klaren Rollen, USB-Storage plus Offline-Backup und WireGuard-VPN über die FRITZ!Box 5690 ein ausfallsicheres Homelab aufbaust."
 pubDate: 2026-11-25T21:30:00
 updatedDate: 2026-11-27T20:00:00
