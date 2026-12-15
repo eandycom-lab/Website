@@ -1,7 +1,61 @@
 {
-  "generatedAt": "2026-12-13T05:15:12.201Z",
+  "generatedAt": "2026-12-15T13:19:04.614Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "paperless-ngx-130",
+      "appId": "paperless-ngx",
+      "appSlug": "paperless-ngx",
+      "appName": "Paperless-ngx",
+      "domainCategory": "Dokumente",
+      "version": "v3.6.1",
+      "publishedAt": "2026-12-15T01:07:18Z",
+      "sourceUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1",
+      "revision": 1,
+      "titleDe": "Paperless-ngx 3.6.1 – Bugfixes für Suchindex, Dokumentverarbeitung und Sicherheit",
+      "summaryDe": "Paperless-ngx 3.6.1 behebt mehrere Fehler in der Dokumentverarbeitung, Suchindexverwaltung und Berechtigungsprüfung. Die Version enthält Sicherheitsupdates für Django und Filelock sowie Verbesserungen bei der OCR-Rendering-Performance.",
+      "changes": [
+        "Fehlende Suchindex-Verzeichnisse werden automatisch erstellt und im Status gekennzeichnet",
+        "NUL-Zeichen werden aus geparsten Dokumenttexten entfernt, um Speicherungsfehler zu vermeiden",
+        "Zu große App-Logos werden akzeptiert statt Serverfehler auszulösen",
+        "OCR-Template-Berechtigungen werden korrekt angefordert",
+        "Bulk-Selektionen mit ungültigen Filtern werden abgelehnt statt alles auszuwählen",
+        "Dokumentberechtigungen werden beim Bundle-Rebuild erneut überprüft",
+        "Django und Filelock werden für Sicherheitsfixes aktualisiert",
+        "Zone-OCR-Performance optimiert zur Reduzierung von Rendering-Timeouts",
+        "NPM-Pakete aktualisiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "security",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "security_updates",
+          "quote": "Chore: bump django and filelock for security fixes"
+        },
+        {
+          "field": "search_index_fix",
+          "quote": "Fix: create a missing search index directory on disk and flag it in the status"
+        },
+        {
+          "field": "document_processing",
+          "quote": "Fix: remove NUL characters from parsed text so documents with them can be stored"
+        },
+        {
+          "field": "permissions_fix",
+          "quote": "Fix: recheck document permissions on bundle rebuild"
+        },
+        {
+          "field": "performance",
+          "quote": "Performance: Update zone OCR to reduce timeouts during rendering"
+        }
+      ]
+    },
     {
       "id": "paperless-ngx-128",
       "appId": "paperless-ngx",
@@ -3251,45 +3305,6 @@
         {
           "field": "changes",
           "quote": "Update web-vault and crates by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7121"
-        }
-      ]
-    },
-    {
-      "id": "pihole-60",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.4.2",
-      "publishedAt": "2026-04-24T21:56:33Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.4.2",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.4.2: Verbesserungen und Fehlerbehebungen",
-      "summaryDe": "Die Version 6.4.2 von Pi-hole bringt mehrere Verbesserungen und Fehlerbehebungen mit sich, darunter Anpassungen an Berechtigungen und Optimierungen im Update-Prozess. Zudem wurden einige redundante Prozesse entfernt und die Fehlermeldungen verbessert.",
-      "changes": [
-        "Versionierungsdatei vor Erstellung einer neuen Datei löschen.",
-        "Berechtigungen für enthaltene Verzeichnisse korrigiert.",
-        "Referenz zu /usr/local/bin/COL_TABLE entfernt.",
-        "Apt-Cache-Update überspringen, wenn pihole-meta aktuell ist.",
-        "Versionen in /etc/pihole/versions auf null setzen, wenn das Skript fehlschlägt.",
-        "Redundantes Berühren von Logdateien im systemd-Dienst entfernt.",
-        "Anforderungen für den lokalen Datei-Zugriff für Gravity gelockert.",
-        "Berechtigungen für *.etag-Dateien nach dem Gravity-Lauf korrigiert.",
-        "Logrotate zu DEB- und RPM-Abhängigkeiten hinzugefügt.",
-        "Fehlermeldung von Gravity verbessert, einschließlich Curl-Exit-Code und Fehlermeldung."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix",
-        "feature",
-        "security"
-      ],
-      "evidence": [
-        {
-          "field": "changes",
-          "quote": "Fixed with : https://github.com/pi-hole/pi-hole/commit/7ccb8ddfb085479fa96e801886eb1cdbeaf3a720 and https://github.com/pi-hole/FTL/commit/88c569aa026d905d0066135bb71f36a13acf4bf4"
         }
       ]
     }
