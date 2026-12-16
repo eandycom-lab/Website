@@ -1,7 +1,50 @@
 {
-  "generatedAt": "2026-12-15T13:19:04.614Z",
+  "generatedAt": "2026-12-16T23:26:28.076Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "immich-131",
+      "appId": "immich",
+      "appSlug": "immich",
+      "appName": "Immich",
+      "domainCategory": "Fotos",
+      "version": "v3.4.3",
+      "publishedAt": "2026-12-16T17:30:38Z",
+      "sourceUrl": "https://github.com/immich-app/immich/releases/tag/v3.4.3",
+      "revision": 1,
+      "titleDe": "Immich v3.4.3 – Kritische RCE-Sicherheitslücke in exiftool behoben",
+      "summaryDe": "Immich v3.4.3 behebt eine kritische Sicherheitslücke, die Remote Code Execution (RCE) durch exiftool beim Hochladen von Dateien ermöglichte. Zusätzlich wurde ein Bug im Prometheus Exporter behoben. Ein sofortiges Update wird dringend empfohlen.",
+      "changes": [
+        "Behebung kritischer RCE-Sicherheitslücke in exiftool bei Datei-Uploads",
+        "Fix: Prometheus Exporter Listening-Verhalten korrigiert",
+        "Fix: exiftool JSON-Tags werden nun ignoriert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "security",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "security_issue",
+          "quote": "A critical CVE that allows RCE through exiftool when uploading files has been fixed."
+        },
+        {
+          "field": "urgency",
+          "quote": "We urge people to update quickly."
+        },
+        {
+          "field": "bugfix_exiftool",
+          "quote": "fix(server): ignore exiftool json tags"
+        },
+        {
+          "field": "bugfix_prometheus",
+          "quote": "fix: prometheus exporter listening"
+        }
+      ]
+    },
     {
       "id": "paperless-ngx-130",
       "appId": "paperless-ngx",
@@ -3257,54 +3300,6 @@
         {
           "field": "security",
           "quote": "This release contains security fixes for the following advisories."
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-82",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.35.8",
-      "publishedAt": "2026-04-25T18:08:50Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.8",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.35.8: Fehlerbehebungen und Aktualisierungen",
-      "summaryDe": "Die Version 1.35.8 von Vaultwarden bringt mehrere Fehlerbehebungen und Aktualisierungen mit sich. Dazu gehören Korrekturen für die Master-Passwort-Richtlinie, den Wiederherstellungscode und ungültige Refresh-Token-Antworten.",
-      "changes": [
-        "Fehlerbehebung für die Master-Passwort-Richtlinie.",
-        "Korrektur des nicht funktionierenden Wiederherstellungscodes.",
-        "Behebung der ungültigen Refresh-Token-Antwort.",
-        "Aktualisierung von Rust, Crates und GHA sowie Behebung eines DNS-Problems.",
-        "Aktualisierung des Web-Vault und der Crates."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "changes",
-          "quote": "Dummy org Master password policy auth fix by @Timshel in https://github.com/dani-garcia/vaultwarden/pull/7097"
-        },
-        {
-          "field": "changes",
-          "quote": "Fix recovery-code not working by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7102"
-        },
-        {
-          "field": "changes",
-          "quote": "Fix invalid refresh token response by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7105"
-        },
-        {
-          "field": "changes",
-          "quote": "Update Rust, Crates, GHA and fix a DNS issue by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7108"
-        },
-        {
-          "field": "changes",
-          "quote": "Update web-vault and crates by @BlackDex in https://github.com/dani-garcia/vaultwarden/pull/7121"
         }
       ]
     }
