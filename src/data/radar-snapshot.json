@@ -1,7 +1,50 @@
 {
-  "generatedAt": "2026-12-17T11:39:54.604Z",
+  "generatedAt": "2026-12-17T21:11:49.674Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "open-webui-134",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.14.1",
+      "publishedAt": "2026-12-17T09:10:47Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.1",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.14.1 – Umfangreiche Erweiterungen für Artefakte, Canvas, Notizen und Maschinenintegration",
+      "summaryDe": "Open WebUI v0.14.1 führt Saved Artifacts, Shared Canvases und erweiterte Notizfunktionen mit Versionsverlauf und Backlinks ein. Die Version integriert Audio-/Videoeingabe, verbesserte Bildbearbeitung, erweiterte Maschinensteuerung mit Terminal-Unterstützung und neue Automatisierungsfunktionen. Zahlreiche Verbesserungen in der Benutzeroberfläche, Suche und Zusammenarbeit runden das Update ab.",
+      "changes": [
+        "Saved Artifacts – Interaktive Seiten speichern und in Chats wiederverwenden",
+        "Shared Canvases – Kollaboratives Zeichnen mit Formen, Pfeilen und Kommentaren",
+        "Drawing with Assistant – KI-gestützte Erstellung von Flowcharts und Sequenzdiagrammen",
+        "Home Widgets – Anpassbare Dashboard-Widgets für Notizen, Kalender und Automatisierungen",
+        "Audio und Video Input – Direkte Verarbeitung von Audio- und Videodateien durch kompatible Modelle",
+        "Selective Image Edits – Gezielte Bildbearbeitung mit Pinsel-Tool",
+        "Image Markup – Pfeile, Labels und Freihand-Zeichnungen auf Bildern",
+        "Library in Sidebar – Zentrale Verwaltung von Notizen, Canvas und Artifacts",
+        "Note Links und Backlinks – Wiki-ähnliche Verlinkung mit Graph-Ansicht",
+        "Note Version History – Versionsverlauf mit Wiederherstellung einzelner Seiten",
+        "Note Properties und Search – Metadaten-basierte Suche in Notizen",
+        "Note Formatting – Collapsible Callouts, Gleichungen, Fußnoten und Mermaid-Diagramme"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "Saved Artifacts",
+          "quote": "Ask the assistant to build an interactive page, or choose 'Save' on an HTML preview to keep it in Library > Artifacts. You can attach it to another chat or restore an earlier version while keeping its saved data."
+        },
+        {
+          "field": "Note Version History",
+          "quote": "Preview an earlier version of a page and restore it without changing other pages in the note. Open WebUI saves a version when everyone stops editing a page and before the page is replaced."
+        }
+      ]
+    },
     {
       "id": "paperless-ngx-133",
       "appId": "paperless-ngx",
@@ -3295,41 +3338,6 @@
         {
           "field": "release_notes",
           "quote": "As always, please ensure you take a full backup before upgrading!"
-        }
-      ]
-    },
-    {
-      "id": "jellyfin-87",
-      "appId": "jellyfin",
-      "appSlug": "jellyfin",
-      "appName": "Jellyfin",
-      "domainCategory": "Medien",
-      "version": "v10.11.10",
-      "publishedAt": "2026-05-24T23:07:10Z",
-      "sourceUrl": "https://github.com/jellyfin/jellyfin/releases/tag/v10.11.10",
-      "revision": 1,
-      "titleDe": "Jellyfin 10.11.10: Bugfixes und Sicherheitsupdates",
-      "summaryDe": "Die Version 10.11.10 von Jellyfin bringt mehrere Bugfixes sowie wichtige Sicherheitsupdates. Nutzer sollten vor dem Upgrade ein vollständiges Backup erstellen.",
-      "changes": [
-        "Behebung von Sicherheitsanfälligkeiten (GHSA-f47c-m7gr-q92j, GHSA-jg92-mrxq-vv75, GHSA-wwwm-px48-fpvq)",
-        "Behebung des Problems mit dem veralteten UserData-Cache",
-        "Korrektur der Kollation im Benutzerverwaltungsbereich"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "This minor release brings several bugfixes to improve your Jellyfin experience."
-        },
-        {
-          "field": "release_notes",
-          "quote": "Fix GHSA-f47c-m7gr-q92j, by @Shadowghost"
         }
       ]
     }
