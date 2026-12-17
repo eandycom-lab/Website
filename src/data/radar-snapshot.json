@@ -1,7 +1,59 @@
 {
-  "generatedAt": "2026-12-16T23:26:28.076Z",
+  "generatedAt": "2026-12-17T11:39:54.604Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "paperless-ngx-133",
+      "appId": "paperless-ngx",
+      "appSlug": "paperless-ngx",
+      "appName": "Paperless-ngx",
+      "domainCategory": "Dokumente",
+      "version": "v3.6.2",
+      "publishedAt": "2026-12-17T06:55:42Z",
+      "sourceUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.2",
+      "revision": 1,
+      "titleDe": "Paperless-ngx 3.6.2 – Bugfixes und Verbesserungen bei Workflow-Filtern und Dokumentenverwaltung",
+      "summaryDe": "Paperless-ngx 3.6.2 behebt mehrere Fehler in der Workflow- und Custom-Field-Verarbeitung sowie bei der Dokumentenversionsverwaltung. Die Version enthält zudem Verbesserungen bei der Versionsnummerierung und Performance-Optimierungen zur Reduktion von Datenbankabfragen.",
+      "changes": [
+        "Ausschluss von gelöschten Custom Fields bei Workflow-Filtern",
+        "Behebung veralteter Notizen aus Prefetch-Operationen",
+        "Korrektur des OCR-Datumsformatfeldes beim Wechsel von Parse Date",
+        "Überprüfung der Namenseindeutigkeit bei Updates ohne Owner-Angabe",
+        "Globale view_note-Berechtigung auch für Dokumentnotizen erforderlich",
+        "Validierung malgeformter Saved-View-Anzeigefelder mit HTTP 400",
+        "Verwendung korrekten PDF-MIME-Types beim E-Mail-Versand von Archivversionen",
+        "Anzeige von non_field_errors beim Erstellen von Objekten aus Dokumentdetails",
+        "Indexierung der Seitenzahl der neuesten Dokumentversion",
+        "Behebung der Dashboard-Kartenschaltflächen-Navigation",
+        "Klarere Versionsnummerierung",
+        "Performance: Reduktion von Pro-Zeile-Abfragen bei Workflow-Matching und Custom-Field-Lookups"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "features",
+          "quote": "Tweak: clearer version numbering"
+        },
+        {
+          "field": "bugfixes",
+          "quote": "Fix: exclude soft-deleted custom fields during WF filters"
+        },
+        {
+          "field": "bugfixes",
+          "quote": "Fix: avoid stale notes from prefetch"
+        },
+        {
+          "field": "performance",
+          "quote": "Performance: remove per-row queries in workflow matching and custom field lookups"
+        }
+      ]
+    },
     {
       "id": "immich-131",
       "appId": "immich",
@@ -96,6 +148,51 @@
         {
           "field": "performance",
           "quote": "Performance: Update zone OCR to reduce timeouts during rendering"
+        }
+      ]
+    },
+    {
+      "id": "ollama-132",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.23",
+      "publishedAt": "2026-12-14T20:48:44Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+      "revision": 2,
+      "titleDe": "Ollama v0.40.23 – Unterstützung für Nemotron 3.5, Clef 2 und D3.1-Nano Decision-Modelle",
+      "summaryDe": "Ollama v0.40.23 führt Unterstützung für drei neue Decision-Modelle ein: NVIDIAs Nemotron 3.5 Decision 8B, Cloudflares Clef 2 (mit Apple-Silicon-Support) und Semantic Router Labs' D3.1-Nano. Zusätzlich wurden Performance-Verbesserungen für Qwen-Modelle auf Apple Silicon implementiert und verschiedene Bugfixes sowie SDK-Verbesserungen vorgenommen.",
+      "changes": [
+        "Unterstützung für NVIDIA Nemotron 3.5 Decision 8B (7,2 GB Download) – erstes offenes Decision-Modell von NVIDIA",
+        "Unterstützung für Cloudflare Clef 2 – multimodales Decision-Modell basierend auf Qwen4-35B-A3B mit Apple-Silicon-Support",
+        "Unterstützung für Semantic Router Labs D3.1-Nano – 2,2B Decision-Modell für Multiple-Choice und Ja/Nein-Fragen (2,6 GB Download)",
+        "Schnellere Ausführung von Qwen4, Qwen3.8 Flash Next, Qwen 3.6 und Qwen 3.5 auf Apple Silicon",
+        "GGUF-Modelle melden nun Fehler, wenn eine Antwort abgeschnitten ist, statt sie als vollständig anzuzeigen",
+        "Verbesserte Tool-Aufrufe bei Nemotron Bolt Modellen",
+        "SDKs aus OpenAPI-Spec enthalten nun Timing- und Token-Count-Informationen für Chat-Streams",
+        "Neue Dokumentation für Audio-Transkription, Teams und API-Fehlercodes",
+        "Aktualisierung von MLX und llama.cpp"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "platform_support",
+          "quote": "Note: clef-2 is supported on Apple silicon in this release."
+        },
+        {
+          "field": "bugfix",
+          "quote": "GGUF models now report an error when a reply is cut off, instead of showing it as complete"
+        },
+        {
+          "field": "performance",
+          "quote": "Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon"
         }
       ]
     },
@@ -3233,73 +3330,6 @@
         {
           "field": "release_notes",
           "quote": "Fix GHSA-f47c-m7gr-q92j, by @Shadowghost"
-        }
-      ]
-    },
-    {
-      "id": "jellyfin-88",
-      "appId": "jellyfin",
-      "appSlug": "jellyfin",
-      "appName": "Jellyfin",
-      "domainCategory": "Medien",
-      "version": "v10.11.9",
-      "publishedAt": "2026-05-21T01:59:59Z",
-      "sourceUrl": "https://github.com/jellyfin/jellyfin/releases/tag/v10.11.9",
-      "revision": 1,
-      "titleDe": "Jellyfin 10.11.9: Bugfix-Release mit Verbesserungen",
-      "summaryDe": "Die Version 10.11.9 von Jellyfin bringt mehrere Bugfixes, die die Benutzererfahrung verbessern sollen. Vor dem Upgrade wird empfohlen, ein vollständiges Backup durchzuführen.",
-      "changes": [
-        "Behebung der Rate-Control im av1_amf Encoder.",
-        "Fehlerbehebung im UserManager nach der EFcore-Refaktorisierung.",
-        "Aktualisierung des Logs für Benutzer-Sitzungsbezogene Konkurrenz-Update-Fehler.",
-        "Ermöglichung von HDR10 für VPP-Tonemapping.",
-        "Verwendung einer strengen QSV CPB-Größe für weniger leistungsstarke H.264-Dekodierer."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "This minor release brings several bugfixes to improve your Jellyfin experience."
-        },
-        {
-          "field": "release_notes",
-          "quote": "As always, please ensure you take a full backup before upgrading!"
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-81",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.36.0",
-      "publishedAt": "2026-05-03T12:54:52Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.36.0",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.36.0 mit Sicherheitsupdates und Item-Archivierung",
-      "summaryDe": "Die Version 1.36.0 von Vaultwarden enthält wichtige Sicherheitsfixes und die neue Funktion zur Archivierung von Elementen. Nutzer werden dringend aufgefordert, auf diese Version zu aktualisieren.",
-      "changes": [
-        "Einführung der Archivierungsfunktion für Elemente.",
-        "Aktualisierung des Web Vault auf Version 2026.4.1.",
-        "Verschiedene Sicherheitsfixes, insbesondere für SSO und Benutzer-/Organisationsenumeration."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "security",
-          "quote": "This release contains security fixes for the following advisories."
         }
       ]
     }
