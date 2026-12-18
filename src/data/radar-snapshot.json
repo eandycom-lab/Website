@@ -1,7 +1,113 @@
 {
-  "generatedAt": "2026-12-18T11:17:06.210Z",
+  "generatedAt": "2026-12-18T21:08:56.130Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "open-webui-138",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.14.3",
+      "publishedAt": "2026-12-18T17:17:32Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.14.3 – Sicherheitsfix-Release mit Chat-Verbesserungen und Canvas-Optimierungen",
+      "summaryDe": "Open WebUI v0.14.3 enthält wichtige Sicherheitskorrektionen, deren Details nach CVE-Zuweisung veröffentlicht werden, sowie Verbesserungen bei Chat-Kontrollen, Canvas-Bearbeitung und Barrierefreiheit. Das Release behebt zudem mehrere Fehler bei HTTP-Streaming, Session-Management und SSO-Authentifizierung.",
+      "changes": [
+        "Chat-Steuerelemente in '+'-Menü verfügbar, wenn Beschriftungen nicht neben der Nachrichtenbox passen",
+        "Schnellere Canvas-Bearbeitung für große Elementgruppen",
+        "Barrierefreiheitsverbesserungen: Screen-Reader-Ankündigungen, verbesserte Kontraste, vergrößerte Buttons",
+        "Sicherheitskorrektionen (Details folgen nach CVE-Zuweisung)",
+        "HTTP-Streaming ohne WebSockets funktioniert korrekt",
+        "Session-Wiederherstellung nach Ablauf beim Rückkehr zu Chats",
+        "Verbessertes Tab-übergreifendes Session-Management",
+        "SSO-Bestätigung kann wiederholt werden ohne Neustart",
+        "Markdown- und Code-Vorschau für API-hochgeladene Dateien",
+        "Qdrant Strict-Mode-Kompatibilität wiederhergestellt",
+        "Canvas-Tool-Limits: 2 Sekunden Verarbeitung, 5.000 neue Elemente pro Anfrage",
+        "OAuth- und MFA-Cookies als Secure auf HTTPS markiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "security",
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "security_status",
+          "quote": "This release contains **security fixes**. We **strongly recommend updating** all deployments **as soon as possible** to have the latest security fixes in place."
+        },
+        {
+          "field": "security_status",
+          "quote": "These fixes are **not listed in this changelog**; we will publish the security advisories for them immediately following CVE assignment."
+        }
+      ]
+    },
+    {
+      "id": "immich-137",
+      "appId": "immich",
+      "appSlug": "immich",
+      "appName": "Immich",
+      "domainCategory": "Fotos",
+      "version": "v4.0.0",
+      "publishedAt": "2026-12-18T14:12:14Z",
+      "sourceUrl": "https://github.com/immich-app/immich/releases/tag/v4.0.0",
+      "revision": 2,
+      "titleDe": "Immich v4.0.0 – FUTO Backups, Passkeys und PostgreSQL 19",
+      "summaryDe": "Immich v4.0.0 führt FUTO Backups in öffentliche Beta ein, ergänzt die Authentifizierung um Passkeys und erweitert Benachrichtigungen über Apprise auf über 200 Services. Die Version enthält mehrere Breaking Changes, darunter die Migration auf PostgreSQL 19, verbesserte Bibliotheks-Scanning-Performance (bis zu 14x schneller) und HDR-Vorschaubilder.",
+      "changes": [
+        "FUTO Backups in öffentlicher Beta (kostenpflichtig ab Januar 2026, $3/Monat minimum)",
+        "Passkeys-Authentifizierung hinzugefügt",
+        "Apprise-Benachrichtigungen für über 200 Services (Signal, Discord, Telegram, ntfy, etc.)",
+        "Systemkonfiguration über Umgebungsvariablen (IMMICH_CONFIG_*-Präfix)",
+        "HDR-Vorschaubilder für JPEG und JPEG XL aus nativen HDR-, Ultra HDR JPEG- und RAW-Bildern",
+        "Massen-Tag-Bearbeitung im Web-Interface",
+        "PostgreSQL 19 als neue Standardversion mit Migrationshilfe",
+        "Externe Bibliotheks-Scanning-Performance um bis zu 14x verbessert",
+        "Helmet-Sicherheitsheader standardmäßig aktiviert",
+        "ML v2-Modelle als Standard",
+        "Strikte Geburtsdatum-Validierung",
+        "Geteilte Links erlauben standardmäßig keine Uploads mehr"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "confirmed",
+      "eventTypes": [
+        "feature",
+        "breaking_changes",
+        "security"
+      ],
+      "evidence": [
+        {
+          "field": "postgres_migration",
+          "quote": "there is now an easy migration path to newer Postgres versions. We encourage people to update to pg19"
+        },
+        {
+          "field": "passkeys",
+          "quote": "Immich now has passkeys support. Create a passkey under User Settings => Passkeys and use it to login"
+        },
+        {
+          "field": "hdr_preview",
+          "quote": "the server can now generate HDR images when the target format is JPEG or JPEG XL and the original is a compatible HDR image"
+        },
+        {
+          "field": "library_scanning",
+          "quote": "we measured an up to 14x performance increase while also lowering memory requirements significantly"
+        },
+        {
+          "field": "helmet_security",
+          "quote": "feat(server)!: enable helmet by default"
+        },
+        {
+          "field": "shared_links_uploads",
+          "quote": "fix(server): default shared links to not allow uploads"
+        }
+      ]
+    },
     {
       "id": "open-webui-135",
       "appId": "open-webui",
@@ -3276,87 +3382,6 @@
         {
           "field": "release_notes",
           "quote": "Some fixes (including a low-severity security fix), some new features and other updates."
-        }
-      ]
-    },
-    {
-      "id": "pihole-59",
-      "appId": "pihole",
-      "appSlug": "pihole",
-      "appName": "Pi-hole",
-      "domainCategory": "Netzwerk",
-      "version": "v6.4.3",
-      "publishedAt": "2026-07-06T20:42:05Z",
-      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.4.3",
-      "revision": 1,
-      "titleDe": "Pi-hole v6.4.3: Sicherheitsfix und Verbesserungen",
-      "summaryDe": "Die Version v6.4.3 von Pi-hole enthält einen wichtigen Sicherheitsfix zur Vermeidung von lokalen Privilegieneskalationen. Zudem wurden zahlreiche Verbesserungen und Fehlerbehebungen implementiert.",
-      "changes": [
-        "Sicherheitsfix zur Vermeidung von lokalen Privilegieneskalationen über /etc/pihole/logrotate.",
-        "Hardcodierung des PID-Dateipfads in utils.sh zur Vermeidung von Warnungen.",
-        "Verwendung von awk zum Vergleich von curl-Versionen.",
-        "Hinzufügen von gawk zu den APK-Abhängigkeiten.",
-        "Verbesserung der Fehlerausgabe bei ungültigen Dateien im gravity run.",
-        "Ersetzung von pytest/tox durch direkte BATS-Tests im Container.",
-        "Hinzufügen von Fedora 44 und Ubuntu 26.04 LTS zu den Tests.",
-        "Einführung von gravity-Tests.",
-        "Verbesserung der Ausgabe von BATS-Tests je nach Terminal.",
-        "Behebung von Rückgabecodes in gravity_build_tree und database_recovery().",
-        "Einbeziehung von alpine 3.24 in die Tests.",
-        "Behebung eines Problems mit benutzerdefinierten DNS-Einträgen bei nur einem upstream Server."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "bugfix",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "security",
-          "quote": "Local privilege escalation from pihole user to root via /etc/pihole/logrotate (High)"
-        },
-        {
-          "field": "changes",
-          "quote": "Also hardcode the PID file location in utils.sh to prevent `readonly variable` warning"
-        }
-      ]
-    },
-    {
-      "id": "restic-66",
-      "appId": "restic",
-      "appSlug": "restic",
-      "appName": "Restic",
-      "domainCategory": "Backup",
-      "version": "v0.19.1",
-      "publishedAt": "2026-07-05T08:13:33Z",
-      "sourceUrl": "https://github.com/restic/restic/releases/tag/v0.19.1",
-      "revision": 1,
-      "titleDe": "Restic v0.19.1: Wichtige Bugfixes und Verbesserungen",
-      "summaryDe": "Die Version 0.19.1 von Restic behebt mehrere kritische Fehler, die die Funktionalität und Benutzererfahrung verbessern. Zu den wichtigsten Änderungen gehören die Verhinderung von Mount-Überlappungen und die korrekte Handhabung von nicht zugänglichen Backup-Quellen.",
-      "changes": [
-        "Verhindert das Mounten über das Repository-Verzeichnis.",
-        "Überspringt nicht zugängliche Backup-Quellen.",
-        "Aktualisiert den Symlink 'latest' nach einem Snapshot-Reload.",
-        "Blendet die Fortschrittsanzeige im JSON-Modus aus.",
-        "Stellt das alte Verhalten von 'snapshots --latest ' ohne '--group-by' wieder her.",
-        "Zeigt den Standort der Zeitzone in der 'snapshots'-Ausgabe an.",
-        "Verhindert Abstürze bei der Validierung des Mountpoints, wenn dieser nicht zugänglich ist.",
-        "Entfernt schreibgeschützte Dateien über das SFTP-Backend auf Windows-Servern.",
-        "Berücksichtigt Ausschlüsse für doppelte Verzeichniseinträge beim Backup."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "summary",
-          "quote": "The following sections list the changes in restic 0.19.1 relevant to restic users."
         }
       ]
     }
