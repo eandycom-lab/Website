@@ -1,7 +1,99 @@
 {
-  "generatedAt": "2026-12-17T21:11:49.674Z",
+  "generatedAt": "2026-12-18T11:17:06.210Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "open-webui-135",
+      "appId": "open-webui",
+      "appSlug": "open-webui",
+      "appName": "Open WebUI",
+      "domainCategory": "Local AI",
+      "version": "v0.14.2",
+      "publishedAt": "2026-12-18T01:23:38Z",
+      "sourceUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.2",
+      "revision": 1,
+      "titleDe": "Open WebUI v0.14.2 – Umfangreiche Performance-Optimierungen und neue Git-Funktionen",
+      "summaryDe": "Version 0.14.2 konzentriert sich auf Performance-Verbesserungen in zahlreichen Bereichen wie Notizen, Nutzungsstatistiken, Chat-Laden und Datenbankabfragen. Neue Features umfassen erweiterte Git-Funktionen (Commit & Push, Commit-Identität), verbesserte Mobile-Unterstützung und neue Sicherheitseinstellungen für Sessions und CORS-Konfiguration.",
+      "changes": [
+        "Ordner mit Maschinen: Schnelleres Laden von Coding Agents (2.689 ms → 130 ms)",
+        "Notizen-Liste: Deutlich schnelleres Öffnen und Suchen (SQLite: 438 → 77 ms, PostgreSQL: 486 → 110 ms)",
+        "Nutzungsstatistiken: Schnelleres Laden in Einstellungen und Home-Widget (PostgreSQL: 720 → 263 ms)",
+        "Chats mit Tool-Aufrufen: Optimierte Darstellung (639 ms → 511 ms)",
+        "Skills/Builtin Tools: Lazy Loading von Skill-Anweisungen (51 ms → 3,7 ms)",
+        "Seitenleiste: Schnelleres Öffnen bei vielen Chats und Ordnern (31 ms → 24 ms)",
+        "Menüs in langen Chats: Server überspringt Konversations-Laden (27 ms → 0,4 ms)",
+        "Git-Funktionen: Commit & Push, Commit-Identität speichern, verbesserte Mobile-Unterstützung",
+        "Touch-Terminal-Steuerelemente: Divider-Resize und Tap-Funktionen",
+        "Mobile Inbox-Badge: Ungelesene Benachrichtigungen in Chat-Seitenleiste",
+        "PDF-Zitate und Downloads: Schnelleres Laden ohne Textextraktion (47 ms → 12 ms)",
+        "PDF-Extraktions-Limits: Neue Admin-Einstellungen PDF_LOADER_MAX_CONTENT_BYTES und PDF_LOADER_MAX_TEXT_CHARS"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "performance_improvements",
+          "quote": "In a test where that lookup took 2.5 seconds, the folder and message box were ready in 130 milliseconds, down from 2,689."
+        },
+        {
+          "field": "notes_performance",
+          "quote": "In a test with 250 notes holding 40 MB of text, the median load time fell from 438 to 77 milliseconds on SQLite and from 486 to 110 on PostgreSQL."
+        }
+      ]
+    },
+    {
+      "id": "ollama-136",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.24",
+      "publishedAt": "2026-12-17T22:05:01Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "revision": 1,
+      "titleDe": "Ollama v0.40.24 – MolmoWeb2-Unterstützung und verbesserte Tool-Aufrufe",
+      "summaryDe": "Ollama v0.40.24 führt Unterstützung für Ai2's MolmoWeb2-Browseragenten ein und verbessert die Zuverlässigkeit von Tool-Aufrufen über die OpenAI-kompatible API. Die Version behebt mehrere Fehler bei Qwen-Modellen und Apple-Silicon-Systemen sowie verbessert das Speichermanagement auf macOS.",
+      "changes": [
+        "MolmoWeb2-Browseragenten (2B, 4B, 9B, 27B) lokal in Ollama verfügbar",
+        "Clef 2 läuft nun auf Windows und Linux",
+        "ollama launch pi richtet Pi über das Ollama-Plugin ein",
+        "Zuverlässigere Tool-Aufrufe über OpenAI-kompatible API",
+        "Qwen-Modelle geben keinen Fehler mehr bei fehlerhaften Tool-Aufrufen ohne angeforderte Tools aus",
+        "Absturz beim Laden von Qwen4 mit Draft-Modell auf Apple Silicon behoben",
+        "Verbessertes Speichermanagement auf macOS",
+        "Abhängigkeiten aktualisiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "platform_expansion",
+          "quote": "Clef 2 now runs on Windows and Linux"
+        },
+        {
+          "field": "api_improvement",
+          "quote": "More reliable tool calling through the OpenAI-compatible API"
+        },
+        {
+          "field": "bugfix_qwen",
+          "quote": "Qwen models no longer return an error when a reply contains a malformed tool call and no tools were requested"
+        },
+        {
+          "field": "bugfix_apple",
+          "quote": "Fixed a crash when loading Qwen4 with a draft model on Apple silicon"
+        }
+      ]
+    },
     {
       "id": "open-webui-134",
       "appId": "open-webui",
@@ -3265,79 +3357,6 @@
         {
           "field": "summary",
           "quote": "The following sections list the changes in restic 0.19.1 relevant to restic users."
-        }
-      ]
-    },
-    {
-      "id": "restic-67",
-      "appId": "restic",
-      "appSlug": "restic",
-      "appName": "Restic",
-      "domainCategory": "Backup",
-      "version": "v0.19.0",
-      "publishedAt": "2026-06-09T17:06:16Z",
-      "sourceUrl": "https://github.com/restic/restic/releases/tag/v0.19.0",
-      "revision": 1,
-      "titleDe": "Restic v0.19.0: Verbesserte Fehlerbehandlung und neue Funktionen",
-      "summaryDe": "Die Version 0.19.0 von Restic bringt zahlreiche Bugfixes und Verbesserungen, darunter die Unterstützung für Samba bei Windows-Backups und eine verbesserte Fehlerbehandlung bei fehlenden Backup-Pfaden. Zudem wurden die Berechtigungen für SFTP-Repositories angepasst und die Handhabung von Umgebungsvariablen optimiert.",
-      "changes": [
-        "Unterstützung für das Servieren eines 'restic mount' eines Windows-Systems über Samba.",
-        "Verwendung von Berechtigungen 0700 für über SFTP erstellte Repository-Verzeichnisse.",
-        "Fehlerbehebung bei der Rückgabe von Exit-Codes bei fehlenden Backup-Quellen.",
-        "Optimierung der Handhabung ungültiger Umgebungsvariablen.",
-        "Verbesserte Handhabung von ACL-Erbschaften unter Windows."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "summary",
-          "quote": "Support serving a `restic mount` of a Windows system via Samba"
-        },
-        {
-          "field": "summary",
-          "quote": "Use mode 0700 for repository directories created over SFTP"
-        },
-        {
-          "field": "summary",
-          "quote": "Exit with code 3 when some `backup` source paths do not exist"
-        }
-      ]
-    },
-    {
-      "id": "jellyfin-86",
-      "appId": "jellyfin",
-      "appSlug": "jellyfin",
-      "appName": "Jellyfin",
-      "domainCategory": "Medien",
-      "version": "v10.11.11",
-      "publishedAt": "2026-06-06T16:18:54Z",
-      "sourceUrl": "https://github.com/jellyfin/jellyfin/releases/tag/v10.11.11",
-      "revision": 1,
-      "titleDe": "Jellyfin 10.11.11: Bugfix-Release mit Verbesserungen",
-      "summaryDe": "Die neueste stabile Version von Jellyfin, 10.11.11, bringt mehrere Bugfixes zur Verbesserung der Benutzererfahrung. Vor dem Upgrade wird empfohlen, ein vollständiges Backup durchzuführen.",
-      "changes": [
-        "Hinzufügung eines Lockhelpers für den UserManager"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "This minor release brings several bugfixes to improve your Jellyfin experience."
-        },
-        {
-          "field": "release_notes",
-          "quote": "As always, please ensure you take a full backup before upgrading!"
         }
       ]
     }
