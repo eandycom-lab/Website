@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:08:56.130Z",
+  "generatedAt": "2026-12-19T20:15:33.425Z",
   "isPreviewSample": false,
   "items": [
     {
@@ -56,35 +56,34 @@
       "version": "v4.0.0",
       "publishedAt": "2026-12-18T14:12:14Z",
       "sourceUrl": "https://github.com/immich-app/immich/releases/tag/v4.0.0",
-      "revision": 2,
+      "revision": 3,
       "titleDe": "Immich v4.0.0 – FUTO Backups, Passkeys und PostgreSQL 19",
-      "summaryDe": "Immich v4.0.0 führt FUTO Backups in öffentliche Beta ein, ergänzt die Authentifizierung um Passkeys und erweitert Benachrichtigungen über Apprise auf über 200 Services. Die Version enthält mehrere Breaking Changes, darunter die Migration auf PostgreSQL 19, verbesserte Bibliotheks-Scanning-Performance (bis zu 14x schneller) und HDR-Vorschaubilder.",
+      "summaryDe": "Immich v4.0.0 führt FUTO Backups in öffentlicher Beta ein, ergänzt die Authentifizierung um Passkeys und Apprise-Benachrichtigungen über 200+ Services. Die Version bringt erhebliche Breaking Changes mit sich, darunter die Migration auf PostgreSQL 19, verbesserte Bibliotheks-Scanning-Performance (bis zu 14x schneller) und HDR-Vorschaubilder.",
       "changes": [
-        "FUTO Backups in öffentlicher Beta (kostenpflichtig ab Januar 2026, $3/Monat minimum)",
-        "Passkeys-Authentifizierung hinzugefügt",
-        "Apprise-Benachrichtigungen für über 200 Services (Signal, Discord, Telegram, ntfy, etc.)",
-        "Systemkonfiguration über Umgebungsvariablen (IMMICH_CONFIG_*-Präfix)",
+        "FUTO Backups in öffentlicher Beta integriert (kostenlos bis Mitte/Ende Januar 2025, dann $3/Monat mit 500GB)",
+        "Passkeys-Authentifizierung hinzugefügt (konfigurierbar in Admin-Einstellungen)",
+        "Apprise-Benachrichtigungen für über 200 Services (Signal, ntfy, Discord, Telegram, etc.)",
+        "Alle System-Config-Einstellungen über Umgebungsvariablen (IMMICH_CONFIG_*) konfigurierbar",
         "HDR-Vorschaubilder für JPEG und JPEG XL aus nativen HDR-, Ultra HDR JPEG- und RAW-Bildern",
-        "Massen-Tag-Bearbeitung im Web-Interface",
-        "PostgreSQL 19 als neue Standardversion mit Migrationshilfe",
-        "Externe Bibliotheks-Scanning-Performance um bis zu 14x verbessert",
-        "Helmet-Sicherheitsheader standardmäßig aktiviert",
-        "ML v2-Modelle als Standard",
-        "Strikte Geburtsdatum-Validierung",
-        "Geteilte Links erlauben standardmäßig keine Uploads mehr"
+        "Massen-Bearbeitung von Tags im Web-Interface",
+        "Externe Bibliotheks-Scanning 10-14x schneller durch Rust-basierte Implementierung (walkrs)",
+        "PostgreSQL 19 als neue Standardversion mit Migrator-Image",
+        "Strenge Validierung von Geburtsdaten",
+        "Gemeinsame Links erlauben standardmäßig keine Uploads mehr",
+        "Veraltete Elemente entfernt"
       ],
       "upgradeNotes": [],
-      "securityStatus": "confirmed",
+      "securityStatus": "not_reported",
       "breakingChangesStatus": "confirmed",
       "eventTypes": [
         "feature",
         "breaking_changes",
-        "security"
+        "bugfix"
       ],
       "evidence": [
         {
-          "field": "postgres_migration",
-          "quote": "there is now an easy migration path to newer Postgres versions. We encourage people to update to pg19"
+          "field": "futo_backups",
+          "quote": "FUTO Backups is our extremely simple cloud backup solution for Immich. It is integrated in Immich v4 so you can start using it right now"
         },
         {
           "field": "passkeys",
@@ -96,15 +95,15 @@
         },
         {
           "field": "library_scanning",
-          "quote": "we measured an up to 14x performance increase while also lowering memory requirements significantly"
+          "quote": "When re-scanning a library without any changes, we measured an up to 14x performance increase while also lowering memory requirements significantly"
         },
         {
-          "field": "helmet_security",
-          "quote": "feat(server)!: enable helmet by default"
+          "field": "shared_links_breaking_change",
+          "quote": "fix(server): default shared links to not allow uploads by @bo0tzz"
         },
         {
-          "field": "shared_links_uploads",
-          "quote": "fix(server): default shared links to not allow uploads"
+          "field": "birthdate_validation_breaking_change",
+          "quote": "fix!: strict birthdate validation by @danieldietzler"
         }
       ]
     },
