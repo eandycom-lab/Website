@@ -1,7 +1,105 @@
 {
-  "generatedAt": "2026-12-19T20:15:33.425Z",
+  "generatedAt": "2026-12-20T10:48:44.252Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "home-assistant-140",
+      "appId": "home-assistant",
+      "appSlug": "home-assistant",
+      "appName": "Home Assistant Core",
+      "domainCategory": "Home Automation",
+      "version": "2026.12.3",
+      "publishedAt": "2026-12-19T21:13:25Z",
+      "sourceUrl": "https://github.com/home-assistant/core/releases/tag/2026.12.3",
+      "revision": 1,
+      "titleDe": "Home Assistant Core 2026.12.3 – Bugfixes und Abhängigkeitsaktualisierungen",
+      "summaryDe": "Version 2026.12.3 behebt zahlreiche Fehler in verschiedenen Integrationen und aktualisiert mehrere Abhängigkeiten. Die Änderungen konzentrieren sich auf Stabilitätsverbesserungen, Fehlerbehandlung und Kompatibilität mit Geräten und Diensten.",
+      "changes": [
+        "Abhängigkeitsaktualisierungen: aioswitcher, aioshelly, frontend, aioamazondevices, aiohpprinter, aiovitesy, aiocomelit, aiovodafone, aiowebostv, reolink_aio, deebot-client, sofar-modbus, meteoalarmapi, pyomie, arcam-fmj, ring-doorbell, pydaikin, pysmarty2, pyjvcprojector, pysquee",
+        "Fehlerbehandlung: Verbesserungen bei Netzwerkfehlern, fehlenden Daten und Timeout-Szenarien in xiaomi_miio, forecast_solar, CalDAV, Dexcom und anderen Integrationen",
+        "Gerätekompatibilität: Korrektionen für Alexa-Geräte, ESPHome, Shelly, Enigma2, PrusaLink, Google Assistant und weitere Plattformen",
+        "Sprachunterstützung: Malay (Bahasa Melayu) hinzugefügt",
+        "Benutzeroberfläche: Verbesserungen bei Optionsformularen, Reparaturabläufen und Fehlerbehandlung",
+        "Automatisierung und Skripte: Fehlerbehandlung beim Laden von Automationen und Skripten verbessert",
+        "Sicherheit und Datenschutz: Signierung öffentlicher hochgeladener Bild-URLs vermieden",
+        "Verschiedenes: Fehlerbehandlung für Z-Wave JS, MQTT, HomeKit, Plex, Synology DSM und weitere Integrationen"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "release_notes_excerpt",
+          "quote": "Bump meteoalarmapi to 0.9.0 ([@mastermc0] - [#194721]) ([meteoalarm docs]) (breaking-change)"
+        },
+        {
+          "field": "release_notes_excerpt",
+          "quote": "Avoid signing public uploaded image URLs ([@BookCatKid] - [#197033]) ([media_player docs])"
+        },
+        {
+          "field": "release_notes_excerpt",
+          "quote": "Add Malay (Bahasa Melayu) language ([@zubir2k] - [#198027])"
+        },
+        {
+          "field": "release_notes_excerpt",
+          "quote": "Keep reloading automations when one fails to unload ([@martin-s-a] - [#196828]) ([automation docs])"
+        }
+      ]
+    },
+    {
+      "id": "ollama-139",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.25",
+      "publishedAt": "2026-12-19T09:09:59Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "revision": 1,
+      "titleDe": "Ollama v0.40.25 – MLX-Runner-Verbesserungen und llama.cpp-Update",
+      "summaryDe": "Version 0.40.25 bringt Verbesserungen am MLX-Runner mit Unterstützung für NemoChonk (Mistral 5) und optimierter Token-Verarbeitung. Das zugrunde liegende llama.cpp wurde aktualisiert und die Browser-Anmeldung auf headless Linux-Systemen wurde deaktiviert.",
+      "changes": [
+        "MLX-Runner: Optimierte Block-Verarbeitung mit Verifikation",
+        "MLX-Runner: Unterstützung für NemoChonk (Mistral 5) mit quantisiertem Trunk-Import",
+        "Kommandozeile: Browser-Anmeldung auf headless Linux deaktiviert",
+        "MLX-Runner: Verbesserte Token-Verarbeitung für Kontrolltokens",
+        "llama.cpp: Version-Update auf b13494",
+        "Neue Modellunterstützung: muse-glimmer-1.5"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "changes",
+          "quote": "mlxrunner: draft the next block behind a lone verification"
+        },
+        {
+          "field": "changes",
+          "quote": "mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import"
+        },
+        {
+          "field": "changes",
+          "quote": "cmd: skip opening a browser for signin on headless Linux"
+        },
+        {
+          "field": "changes",
+          "quote": "llama.cpp: version bump b13494"
+        },
+        {
+          "field": "changes",
+          "quote": "Add muse-glimmer-1.5"
+        }
+      ]
+    },
     {
       "id": "open-webui-138",
       "appId": "open-webui",
@@ -3310,77 +3408,6 @@
         {
           "field": "release_notes",
           "quote": "This patch release resolves the issues with invites."
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-80",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.37.0",
-      "publishedAt": "2026-07-24T17:04:39Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.0",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.37.0: Wichtige Sicherheitsupdates und neue Funktionen",
-      "summaryDe": "Die Version 1.37.0 von Vaultwarden bringt bedeutende Sicherheitsfixes und Verbesserungen, die für die Unterstützung von Clients ab Version 2026.7.0 erforderlich sind. Nutzer werden dringend aufgefordert, auf diese Version zu aktualisieren, um Sicherheitsrisiken zu vermeiden.",
-      "changes": [
-        "Unterstützung für OpenDAL S3-Parameter hinzugefügt.",
-        "Verbesserungen bei der SSO-Cookie-Verwaltung.",
-        "Fehlerbehebung für die E-Mail-2FA im bw cli.",
-        "Verbesserungen bei der SSO-Authentifizierung.",
-        "Ablehnung nicht erkannter DATABASE_URL anstelle eines stillen SQLite-Fallbacks.",
-        "Aktualisierungen und Fehlerbehebungen in mehreren Bereichen.",
-        "Unterstützung für Trusted Proxy und nicht authentifizierte Ratenbegrenzung hinzugefügt."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "This release contains security fixes for the following advisories."
-        },
-        {
-          "field": "release_notes",
-          "quote": "We strongly advice to update as soon as possible."
-        }
-      ]
-    },
-    {
-      "id": "borgbackup-69",
-      "appId": "borgbackup",
-      "appSlug": "borgbackup",
-      "appName": "BorgBackup",
-      "domainCategory": "Backup",
-      "version": "1.4.5",
-      "publishedAt": "2026-07-18T22:36:16Z",
-      "sourceUrl": "https://github.com/borgbackup/borg/releases/tag/1.4.5",
-      "revision": 1,
-      "titleDe": "BorgBackup 1.4.5: Neue Funktionen und Sicherheitsfixes",
-      "summaryDe": "Die Version 1.4.5 von BorgBackup bringt einige neue Funktionen sowie Fixes, darunter einen Sicherheitsfix mit niedriger Schwere. Weitere Details sind im langen Änderungsprotokoll verfügbar.",
-      "changes": [
-        "Einige neue Funktionen wurden hinzugefügt.",
-        "Es wurden verschiedene Fixes implementiert.",
-        "Ein Sicherheitsfix mit niedriger Schwere wurde bereitgestellt."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Some fixes (including a low-severity security fix), some new features and other updates."
         }
       ]
     }
