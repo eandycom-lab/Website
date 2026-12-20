@@ -1,7 +1,52 @@
 {
-  "generatedAt": "2026-12-20T10:48:44.252Z",
+  "generatedAt": "2026-12-20T20:34:46.020Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "pihole-141",
+      "appId": "pihole",
+      "appSlug": "pihole",
+      "appName": "Pi-hole",
+      "domainCategory": "Netzwerk",
+      "version": "v6.7",
+      "publishedAt": "2026-12-20T15:51:07Z",
+      "sourceUrl": "https://github.com/pi-hole/pi-hole/releases/tag/v6.7",
+      "revision": 1,
+      "titleDe": "Pi-hole v6.7 – Kritische Sicherheitspatches für Privilege-Escalation und Befehlsausführung",
+      "summaryDe": "Pi-hole v6.7 behebt fünf Sicherheitslücken mit hoher und mittlerer Kritikalität, die Privilege-Escalation und Remote-Code-Execution ermöglichten. Die Patches adressieren Probleme in den Update- und Konfigurationsprozessen sowie in der Teleporter-Funktion. Zusätzlich wurden mehrere Stabilitäts- und Performance-Verbesserungen vorgenommen.",
+      "changes": [
+        "Sicherheit: Behebung von Privilege-Escalation in `pihole -up` durch Git-Ausführung als Root in benutzergesteuerten Pfaden (GHSA-w7rx-qw93-3qff, CVSS 7.3)",
+        "Sicherheit: Behebung von Befehlsausführung durch manipulierte Teleporter-Datenbanken (GHSA-f93f-5q2v-8j5p, CVSS 7.2)",
+        "Sicherheit: Vollständige Behebung der unvollständigen `files.gravity`-Korrektur aus v6.6 (GHSA-vr2p-4hp8-g79m, CVSS 7.2)",
+        "Sicherheit: Behebung von unkontrolliertem `git reset --hard` und `chmod` in `pihole -r` und `-up` (GHSA-v533-5hm8-mf45, CVSS 6.7)",
+        "Sicherheit: Behebung von Root-Lesezugriff auf konfigurierte Log-Pfade in `pihole -d` (GHSA-x2mh-9q5v-9x64, CVSS 5.0)",
+        "Sicherheit: Behebung von Capability-Exposition gegenüber lokalen Benutzern im SysV-Init-Skript (GHSA-83v3-2gr8-2982, CVSS 4.4)",
+        "Verbesserung: Verhinderte gleichzeitige Ausführungen von `pihole -g` und Backup-Restore-Fixes",
+        "Verbesserung: Beibehaltung von Listenänderungen während der Gravity-Ausführung",
+        "Verbesserung: Korrekte Blockierungsstatus-Abfrage bei zeitgesteuerten Deaktivierungen",
+        "Verbesserung: Unterstützung für Log-Dateipfade mit Leerzeichen in `pihole tail`",
+        "Verbesserung: Performance-Optimierungen in `updatecheck.sh`, Domain-Listing und Debug-Log-Auflösung"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "confirmed",
+      "eventTypes": [
+        "security",
+        "breaking_changes",
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "breaking_changes",
+          "quote": "On SysV installs (no systemd or OpenRC), FTL is no longer started if a capability it needs cannot be granted. The service names the missing ones."
+        },
+        {
+          "field": "ftl_requirement",
+          "quote": "Use this release with FTL v6.9.1."
+        }
+      ]
+    },
     {
       "id": "home-assistant-140",
       "appId": "home-assistant",
@@ -3379,35 +3424,6 @@
         {
           "field": "release_notes",
           "quote": "Improve mdraid consistency checks (fixes false positives)"
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-79",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.37.1",
-      "publishedAt": "2026-07-29T13:40:10Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.1",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.37.1: Fehlerbehebungen bei Einladungen und Alpine-Images",
-      "summaryDe": "Die Version 1.37.1 von Vaultwarden behebt Probleme mit Einladungen und adressiert ein Kompilierungsproblem bei Alpine-basierten Images. Nutzer, die lokale Workarounds angewendet haben, sollten diese zurücksetzen.",
-      "changes": [
-        "Einladungs-URLs senden nun immer initOrganization und orgUserHasExistingUser.",
-        "Kompilierungsprobleme mit OpenSSL in Alpine-basierten Images wurden behoben."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "This patch release resolves the issues with invites."
         }
       ]
     }
