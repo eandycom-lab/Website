@@ -1,7 +1,53 @@
 {
-  "generatedAt": "2026-12-20T20:34:46.020Z",
+  "generatedAt": "2026-12-21T12:57:16.995Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "vaultwarden-142",
+      "appId": "vaultwarden",
+      "appSlug": "vaultwarden",
+      "appName": "Vaultwarden",
+      "domainCategory": "Sicherheit",
+      "version": "1.38.0",
+      "publishedAt": "2026-12-20T21:12:48Z",
+      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0",
+      "revision": 1,
+      "titleDe": "Vaultwarden 1.38.0 – V2-Verschlüsselung, Passkey-Login und Sicherheitspatches",
+      "summaryDe": "Vaultwarden 1.38.0 führt die neue V2-Verschlüsselung von Bitwarden ein, ermöglicht Login mit Passkeys und behebt zwei Sicherheitslücken mittlerer Schwere in der Admin-Panel-Rollenverwaltung und Account-Recovery-Anmeldung. Die gebündelte Web Vault wird auf v2026.11.5 aktualisiert, und Clients ab Version 2026.12.0 benötigen dieses Update.",
+      "changes": [
+        "V2-Verschlüsselung mit neuen Algorithmen und Signaturschlüsseln; neue Konten verwenden V2 standardmäßig",
+        "Passkey-Login in der Web Vault und Chrome/Edge/Opera-Erweiterungen mit Vault-Entsperrung durch PRF-fähige Passkeys",
+        "My Items: Organisationsmitglieder erhalten eigene persönliche Sammlungen bei aktivierter Richtlinie",
+        "Sends mit Beschränkung auf spezifische Personen mittels E-Mail-Verifizierungscode und neue Send-Controls-Richtlinie",
+        "Trusted Device Encryption für SSO: Vault-Entsperrung auf vertrauenswürdigen Geräten ohne Master-Passwort",
+        "Experimentelle Custom Roles mit granularen Berechtigungen (Manage Users, Groups, Policies, Account Recovery, Collections, Event Logs, Import/Export, Reports)",
+        "Sicherheitsfix: Admin-Panel-Rollenwechsel (GHSA-mjm7-vhfm-hjp7, CVSS 6.8)",
+        "Sicherheitsfix: Account-Recovery-Anmeldung (GHSA-9f85-5g8x-mrr8, CVSS 5.7)",
+        "Query-Werte in Request-Logs bereinigt",
+        "Blob-verschlüsselte Ciphers und Key-ID-Checks unterstützt",
+        "V2-Registrierung und Schlüsselrotation implementiert",
+        "Passkey-CSS für neue Passkeys-Registerkarte korrigiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "confirmed",
+      "eventTypes": [
+        "security",
+        "breaking_changes",
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "client_compatibility",
+          "quote": "This update is required for clients 2026.12.0+. Accounts created with 1.38.0 and accounts upgraded to V2 encryption can't be used with clients older than 2026.10.1."
+        },
+        {
+          "field": "enforce_single_org",
+          "quote": "`ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` now defaults to `true` to match Bitwarden. Set it to `false` to keep the old behaviour."
+        }
+      ]
+    },
     {
       "id": "pihole-141",
       "appId": "pihole",
@@ -3389,43 +3435,6 @@
         "bugfix"
       ],
       "evidence": []
-    },
-    {
-      "id": "beszel-96",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.18.8",
-      "publishedAt": "2026-08-17T21:31:00Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.18.8",
-      "revision": 1,
-      "titleDe": "Beszel v0.18.8 mit erweiterten Überwachungsfunktionen",
-      "summaryDe": "Die Version v0.18.8 von Beszel bringt zahlreiche Verbesserungen, darunter die Überwachung mehrerer Batterien und die Unterstützung für Intel Arc GPUs. Zudem wurden verschiedene Fehlerbehebungen und Optimierungen vorgenommen, um die Benutzererfahrung zu verbessern.",
-      "changes": [
-        "Hinzufügung der Überwachung mehrerer Batterien",
-        "Unterstützung für die Überwachung von Intel Arc GPUs über `nvtop`",
-        "Verbesserte mdraid-Konsistenzprüfungen zur Vermeidung von Fehlalarmen",
-        "Optimierung der Agentenverbindung nach Neustarts von OPNsense und pfSense",
-        "Einführung einer Umgebungsvariablen zur Handhabung von Verbindungsfehlern"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Add multi-battery monitoring"
-        },
-        {
-          "field": "release_notes",
-          "quote": "Improve mdraid consistency checks (fixes false positives)"
-        }
-      ]
     }
   ]
 }
