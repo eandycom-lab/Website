@@ -1,7 +1,111 @@
 {
-  "generatedAt": "2026-12-21T12:57:16.995Z",
+  "generatedAt": "2026-12-21T23:34:29.004Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "paperless-ngx-144",
+      "appId": "paperless-ngx",
+      "appSlug": "paperless-ngx",
+      "appName": "Paperless-ngx",
+      "domainCategory": "Dokumente",
+      "version": "v3.6.3",
+      "publishedAt": "2026-12-21T19:31:36Z",
+      "sourceUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.3",
+      "revision": 1,
+      "titleDe": "Paperless-ngx 3.6.3 – Bugfixes für Modals, E-Mail-Verarbeitung und Suche",
+      "summaryDe": "Paperless-ngx 3.6.3 behebt mehrere Fehler in der Benutzeroberfläche, insbesondere bei Modal-Dialogen und globalen Hotkeys. Zusätzlich wurden Probleme bei der E-Mail-Verarbeitung (Null-Zeichen in Betreffzeilen, fehlende UIDs) und bei der Suchfunktion mit Trennzeichen korrigiert.",
+      "changes": [
+        "Verhinderung von doppelten Modal-Submits",
+        "Globale Hotkeys werden ignoriert, wenn ein Modal offen ist",
+        "Korrekte Verarbeitung von Notizen-Autoren aus der API",
+        "Templates werden deaktiviert beim Wechsel des Besitzers; Besitzer erforderlich zum Umschalten des aktivierten Status",
+        "Behandlung von Null-Zeichen in E-Mail-Betreffzeilen",
+        "Korrektur von Border-Radius-Überlappungen",
+        "E-Mail-Elemente ohne UID werden übersprungen",
+        "Suchbegriffe mit Trennzeichen erfordern nun alle Teile",
+        "Shortcuts-Menüeintrag hinzugefügt"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "bug_fixes",
+          "quote": "Fix: prevent some modal double-submits"
+        },
+        {
+          "field": "bug_fixes",
+          "quote": "Fix: ignore global hotkeys with an open modal"
+        },
+        {
+          "field": "bug_fixes",
+          "quote": "Fix: handle nul characters in email subjects"
+        },
+        {
+          "field": "bug_fixes",
+          "quote": "Fix: skip fetched mail items without a UID"
+        },
+        {
+          "field": "bug_fixes",
+          "quote": "Fix: require every part of a separator-joined search term"
+        }
+      ]
+    },
+    {
+      "id": "immich-143",
+      "appId": "immich",
+      "appSlug": "immich",
+      "appName": "Immich",
+      "domainCategory": "Fotos",
+      "version": "v4.0.1",
+      "publishedAt": "2026-12-21T18:21:58Z",
+      "sourceUrl": "https://github.com/immich-app/immich/releases/tag/v4.0.1",
+      "revision": 1,
+      "titleDe": "Immich v4.0.1 – Bugfixes für Bildverarbeitung und Plugin-Upgrade",
+      "summaryDe": "Patch-Release mit verschiedenen Bugfixes, insbesondere im Bereich Bildverarbeitung und Plugin-Versionierung. Wichtig: Eine übersehene Breaking Change aus v4 wird nachträglich dokumentiert – VectorChord v0.3 wird nicht mehr unterstützt, Minimum ist nun v0.4.",
+      "changes": [
+        "Plugin-Versionierung funktioniert nun korrekt",
+        "Bildverarbeitung: JPEG-Bilder größer als 8192x8192 können nun gespeichert werden",
+        "Bildverarbeitung: Farbinterpretation in Native Core korrigiert",
+        "Bildverarbeitung: ICC-Profile werden nun in ML-Pipeline angewendet",
+        "Bildverarbeitung: Gamma-Underflow in Native-Komponente behoben",
+        "Bildverarbeitung: Embeddings-Normalisierung bei Halfvec-Konvertierung korrigiert",
+        "Mobile: Backup-Verzögerung wird korrekt an Android Worker übermittelt",
+        "Mobile: Versionswarnungen werden bei Lesefehler ausgeblendet",
+        "Server: Online-Rückgabe von Bibliotheksdateien korrigiert",
+        "Web: Contributor-Zähler in Shared-Album-Optionen angezeigt",
+        "Backups: Futo Backups auf 1.47.0 aktualisiert"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "confirmed",
+      "eventTypes": [
+        "breaking_changes",
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "breaking_changes",
+          "quote": "We no longer support VectorChord `v0.3`, the minimum version is now `v0.4`."
+        },
+        {
+          "field": "breaking_changes",
+          "quote": "chore(server)!: raise vchord minimum by @mertalev"
+        },
+        {
+          "field": "bugfix_plugin",
+          "quote": "fix(server): plugin version upgrade by @jrasm91"
+        },
+        {
+          "field": "bugfix_image_processing",
+          "quote": "fix(server): allow saving jpeg images larger than 8192x8192 by @mertalev"
+        }
+      ]
+    },
     {
       "id": "vaultwarden-142",
       "appId": "vaultwarden",
@@ -245,28 +349,28 @@
       "version": "v4.0.0",
       "publishedAt": "2026-12-18T14:12:14Z",
       "sourceUrl": "https://github.com/immich-app/immich/releases/tag/v4.0.0",
-      "revision": 3,
+      "revision": 4,
       "titleDe": "Immich v4.0.0 – FUTO Backups, Passkeys und PostgreSQL 19",
-      "summaryDe": "Immich v4.0.0 führt FUTO Backups in öffentlicher Beta ein, ergänzt die Authentifizierung um Passkeys und Apprise-Benachrichtigungen über 200+ Services. Die Version bringt erhebliche Breaking Changes mit sich, darunter die Migration auf PostgreSQL 19, verbesserte Bibliotheks-Scanning-Performance (bis zu 14x schneller) und HDR-Vorschaubilder.",
+      "summaryDe": "Immich v4.0.0 führt FUTO Backups in öffentlicher Beta ein, ergänzt die Authentifizierung um Passkeys und Apprise-Benachrichtigungen über 200+ Services. Die Version bringt erhebliche Breaking Changes mit sich, darunter die Migration auf PostgreSQL 19, eine überarbeitete Bildverarbeitung mit HDR-Unterstützung und eine 14x schnellere Bibliotheks-Scanning-Performance.",
       "changes": [
-        "FUTO Backups in öffentlicher Beta integriert (kostenlos bis Mitte/Ende Januar 2025, dann $3/Monat mit 500GB)",
-        "Passkeys-Authentifizierung hinzugefügt (konfigurierbar in Admin-Einstellungen)",
-        "Apprise-Benachrichtigungen für über 200 Services (Signal, ntfy, Discord, Telegram, etc.)",
-        "Alle System-Config-Einstellungen über Umgebungsvariablen (IMMICH_CONFIG_*) konfigurierbar",
-        "HDR-Vorschaubilder für JPEG und JPEG XL aus nativen HDR-, Ultra HDR JPEG- und RAW-Bildern",
-        "Massen-Bearbeitung von Tags im Web-Interface",
-        "Externe Bibliotheks-Scanning 10-14x schneller durch Rust-basierte Implementierung (walkrs)",
-        "PostgreSQL 19 als neue Standardversion mit Migrator-Image",
-        "Strenge Validierung von Geburtsdaten",
-        "Gemeinsame Links erlauben standardmäßig keine Uploads mehr",
-        "Veraltete Elemente entfernt"
+        "FUTO Backups in öffentlicher Beta integriert (kostenlos bis Januar 2026, dann $3/Monat minimum)",
+        "Passkeys-Authentifizierung hinzugefügt",
+        "Apprise-Benachrichtigungen für über 200 Services (Signal, Discord, Telegram, ntfy, etc.)",
+        "Alle Systemkonfigurationen über Umgebungsvariablen (IMMICH_CONFIG_*) setzbar",
+        "HDR-Vorschaubilder für JPEG und JPEG XL aus nativen HDR-, Ultra HDR JPEG- und RAW-Formaten",
+        "Massen-Tag-Bearbeitung im Web-Interface",
+        "PostgreSQL 19 als neue Standardversion mit Migrationstool",
+        "Bis zu 14x schnelleres Library-Scanning durch custom Rust-basierte Datei-Traversierung",
+        "Strikte Geburtsdatum-Validierung",
+        "Geteilte Links erlauben standardmäßig keine Uploads mehr",
+        "Mehrere veraltete Elemente entfernt"
       ],
       "upgradeNotes": [],
       "securityStatus": "not_reported",
       "breakingChangesStatus": "confirmed",
       "eventTypes": [
-        "feature",
         "breaking_changes",
+        "feature",
         "bugfix"
       ],
       "evidence": [
@@ -284,15 +388,7 @@
         },
         {
           "field": "library_scanning",
-          "quote": "When re-scanning a library without any changes, we measured an up to 14x performance increase while also lowering memory requirements significantly"
-        },
-        {
-          "field": "shared_links_breaking_change",
-          "quote": "fix(server): default shared links to not allow uploads by @bo0tzz"
-        },
-        {
-          "field": "birthdate_validation_breaking_change",
-          "quote": "fix!: strict birthdate validation by @danieldietzler"
+          "quote": "we measured an up to 14x performance increase while also lowering memory requirements significantly"
         }
       ]
     },
@@ -3384,57 +3480,6 @@
           "quote": "Agents now verify HTTPS certificates."
         }
       ]
-    },
-    {
-      "id": "vaultwarden-52",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.37.2",
-      "publishedAt": "2026-08-22T12:29:13Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.2",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.37.2: Unterstützung für neue Clients und diverse Fehlerbehebungen",
-      "summaryDe": "Dieses Update ist erforderlich, um die Unterstützung für Clients der Version 2026.8.0 und höher zu gewährleisten. Es wurden mehrere Fehlerbehebungen und Verbesserungen vorgenommen.",
-      "changes": [
-        "Behebung der Debian-Cross-Linking-Problematik mit xx-cargo.",
-        "Fehlerbehebung bei Playwright-Tests.",
-        "Verschiedene kleinere Fehlerbehebungen und Updates.",
-        "Einschluss der Benutzer-E-Mail in den Protokollen erfolgreicher Anmeldungen.",
-        "Überprüfung der Berechtigungen für das Sendmail-Executable."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix",
-        "feature"
-      ],
-      "evidence": []
-    },
-    {
-      "id": "uptime-kuma-42",
-      "appId": "uptime-kuma",
-      "appSlug": "uptime-kuma",
-      "appName": "Uptime Kuma",
-      "domainCategory": "Monitoring",
-      "version": "2.5.3",
-      "publishedAt": "2026-08-22T09:20:48Z",
-      "sourceUrl": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.3",
-      "revision": 1,
-      "titleDe": "Uptime Kuma Version 2.5.3",
-      "summaryDe": "Die Version 2.5.3 von Uptime Kuma wurde veröffentlicht und enthält Bugfixes.",
-      "changes": [
-        "#7754 fix: release with wrong version number"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "bugfix"
-      ],
-      "evidence": []
     }
   ]
 }
