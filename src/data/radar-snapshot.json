@@ -1,7 +1,53 @@
 {
-  "generatedAt": "2026-12-21T23:34:29.004Z",
+  "generatedAt": "2026-12-25T12:11:28.761Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "ollama-145",
+      "appId": "ollama",
+      "appSlug": "ollama",
+      "appName": "Ollama",
+      "domainCategory": "Local AI",
+      "version": "v0.40.26",
+      "publishedAt": "2026-12-24T04:43:37Z",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "revision": 2,
+      "titleDe": "Ollama v0.40.26 – Verbesserte Tool-Aufrufe und schnellere Responses",
+      "summaryDe": "Ollama v0.40.26 erhöht die Zuverlässigkeit von Tool-Aufrufen mit Muse Glimmer 1.0 und 1.5 sowie die Streaming-Geschwindigkeit langer Responses über die OpenAI-kompatible API. Zusätzlich wurden Fehler bei leeren Tool-Argumenten behoben und die macOS-Installation stabilisiert.",
+      "changes": [
+        "Zuverlässigere Tool-Aufrufe mit Muse Glimmer 1.0 und 1.5",
+        "Schnellere Responses in Claude Code auf dem MLX-Runner durch Prompt-Cache-Beibehaltung bei Client-Edits",
+        "Schnelleres Streaming langer Responses über die OpenAI-kompatible Responses API",
+        "/v1/chat/completions gibt keinen Fehler mehr zurück, wenn ein früherer Tool-Aufruf leere Argumente hat",
+        "Fehler im macOS-Installationsskript behoben, das Ollama auf einigen Systemen nicht starten konnte",
+        "Verbesserte Dokumentation zur Cloud-Model-Authentifizierung"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "changes",
+          "quote": "More reliable tool calling with Muse Glimmer 1.0 and 1.5"
+        },
+        {
+          "field": "changes",
+          "quote": "Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back"
+        },
+        {
+          "field": "changes",
+          "quote": "Faster streaming of long responses through the OpenAI-compatible Responses API"
+        },
+        {
+          "field": "changes",
+          "quote": "Fixed the macOS install script failing to launch Ollama on some systems"
+        }
+      ]
+    },
     {
       "id": "paperless-ngx-144",
       "appId": "paperless-ngx",
@@ -3439,45 +3485,6 @@
         {
           "field": "release_notes",
           "quote": "Before upgrading from an earlier version, a full backup of the data directory is strongly recommended, as this release includes database changes that prevent rolling back without a full restore."
-        }
-      ]
-    },
-    {
-      "id": "beszel-95",
-      "appId": "beszel",
-      "appSlug": "beszel",
-      "appName": "Beszel",
-      "domainCategory": "Monitoring",
-      "version": "v0.19.0",
-      "publishedAt": "2026-09-03T15:34:30Z",
-      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.19.0",
-      "revision": 1,
-      "titleDe": "Beszel v0.19.0: Verbesserte Überwachung und Sicherheitsupdates",
-      "summaryDe": "Die Version v0.19.0 von Beszel bringt bedeutende Verbesserungen in der Überwachung von Systemressourcen und Sicherheitsupdates. Eine wichtige Änderung ist die Überprüfung von HTTPS-Zertifikaten durch Agenten, was potenziell zu Verbindungsproblemen führen kann, wenn selbstsignierte Zertifikate verwendet werden.",
-      "changes": [
-        "Überwachung von ZFS-Pools und -Datasets hinzugefügt",
-        "Container-Gesundheitswarnungen mit Protokollauszügen in Benachrichtigungen hinzugefügt",
-        "Warnungen für fehlgeschlagene systemd-Dienste hinzugefügt",
-        "Warnungen für CPU-I/O-Warte- und Steal-Zeiten hinzugefügt",
-        "Kumulative Disk-Lese- und Schreibgesamtheiten zum Disk-I/O-Blatt hinzugefügt",
-        "Griechische und usbekische Übersetzungen hinzugefügt",
-        "Benutzerdefinierte Root-Disk-Namen hinzugefügt und Festplatten alphabetisch sortiert",
-        "Verbesserte Sicherheit von Warnungen durch Durchsetzung der Systembesitzrechte",
-        "Verbesserte ATA SMART-Warnungen für kritische Attribute",
-        "Verschiedene Fehlerbehebungen, einschließlich Hub-Abstürze und falsche Berichterstattung von RAID-Arrays"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "confirmed",
-      "eventTypes": [
-        "breaking_changes",
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "potential breaking change",
-          "quote": "Agents now verify HTTPS certificates."
         }
       ]
     }
