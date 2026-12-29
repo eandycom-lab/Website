@@ -1,7 +1,67 @@
 {
-  "generatedAt": "2026-12-25T12:11:28.761Z",
+  "generatedAt": "2026-12-29T01:04:54.328Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "home-assistant-146",
+      "appId": "home-assistant",
+      "appSlug": "home-assistant",
+      "appName": "Home Assistant Core",
+      "domainCategory": "Home Automation",
+      "version": "2026.12.4",
+      "publishedAt": "2026-12-28T19:50:05Z",
+      "sourceUrl": "https://github.com/home-assistant/core/releases/tag/2026.12.4",
+      "revision": 1,
+      "titleDe": "Home Assistant Core 2026.12.4 – Bugfixes für Hue, IMAP, MQTT und weitere Integrationen",
+      "summaryDe": "Diese Wartungsversion behebt zahlreiche Fehler in verschiedenen Integrationen, insbesondere bei Philips Hue (Verbindungshandling, Sensoren), IMAP (Login-Wiederholung, Verbindungen) und MQTT (Farbmodi). Mehrere Abhängigkeiten wurden aktualisiert und Stabilitätsprobleme in Open Router, Electrolux und anderen Geräteintegrationen gelöst.",
+      "changes": [
+        "Hue: Fortschrittsaufgabe für Linkbutton-Bestätigung hinzugefügt",
+        "Hue: Verbindung beim Entladen der Integration geschlossen",
+        "Hue: Fehlender Pending-Discovery-Status für Zigbee-Konnektivitätssensor hinzugefügt",
+        "IMAP: Verbindungen nach Fehlern und Konfigurationsprüfungen geschlossen",
+        "IMAP: Abgelehnte Logins vor Reauthentifizierung wiederholt",
+        "MQTT: JSON-Light mit Farbmodi über UI behoben",
+        "Midea: CA-Kühlschrank-Feuchtigkeitssensor repariert",
+        "Electrolux: ZeroDivisionError bei festen Temperaturprogrammen behoben",
+        "Open Router: Event-Loop-Blockierung behoben",
+        "Music Assistant: Gerätenamen-Synchronisierung beim Umbenennen auf dem Server",
+        "Huawei LTE: Setup-Wiederholung bei Timeout hinzugefügt",
+        "SmartThings: Farblichter ohne Level-Komponente konfigurierbar"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "bugfix",
+        "feature"
+      ],
+      "evidence": [
+        {
+          "field": "changes",
+          "quote": "Use a progress task to wait for the Hue link button press"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix event loop blocking in Open Router"
+        },
+        {
+          "field": "changes",
+          "quote": "Close the Hue bridge connection when the integration is unloaded"
+        },
+        {
+          "field": "changes",
+          "quote": "Close IMAP connections after failures and config checks"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix MQTT JSON light with color modes set up via the UI"
+        },
+        {
+          "field": "changes",
+          "quote": "Fix Electrolux number ZeroDivisionError for fixed temperature programs"
+        }
+      ]
+    },
     {
       "id": "ollama-145",
       "appId": "ollama",
@@ -3454,39 +3514,6 @@
         "bugfix"
       ],
       "evidence": []
-    },
-    {
-      "id": "jellyfin-85",
-      "appId": "jellyfin",
-      "appSlug": "jellyfin",
-      "appName": "Jellyfin",
-      "domainCategory": "Medien",
-      "version": "v12.0",
-      "publishedAt": "2026-09-08T01:38:39Z",
-      "sourceUrl": "https://github.com/jellyfin/jellyfin/releases/tag/v12.0",
-      "revision": 1,
-      "titleDe": "Jellyfin v12.0: Umfassende Verbesserungen und Datenbankänderungen",
-      "summaryDe": "Die Version 12.0 von Jellyfin bringt bedeutende Änderungen an der Datenbankstruktur und zahlreiche neue Funktionen. Ein vollständiges Backup vor dem Upgrade wird dringend empfohlen, da die Änderungen ein Zurückrollen ohne vollständige Wiederherstellung verhindern.",
-      "changes": [
-        "Leistungsverbesserungen durch vollständige Pfadüberprüfungen auf alle Bibliothekselemente.",
-        "Unterstützung für mehrere Versionen von Episoden und neue Filter für Audio- und Untertitelsprache.",
-        "Entfernung veralteter API-Routen und Legacy-Routenpräfixe.",
-        "Neues Datenbankdesign für Playlists und Sammlungen mit relationalen Tabellen.",
-        "Verbesserte Unterstützung für Live-TV und Metadatenanbieter."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "confirmed",
-      "eventTypes": [
-        "breaking_changes",
-        "feature"
-      ],
-      "evidence": [
-        {
-          "field": "release_notes",
-          "quote": "Before upgrading from an earlier version, a full backup of the data directory is strongly recommended, as this release includes database changes that prevent rolling back without a full restore."
-        }
-      ]
     }
   ]
 }
