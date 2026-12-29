@@ -1,7 +1,71 @@
 {
-  "generatedAt": "2026-12-29T01:04:54.328Z",
+  "generatedAt": "2026-12-29T22:42:37.261Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "beszel-147",
+      "appId": "beszel",
+      "appSlug": "beszel",
+      "appName": "Beszel",
+      "domainCategory": "Monitoring",
+      "version": "v0.22.0",
+      "publishedAt": "2026-12-29T17:03:23Z",
+      "sourceUrl": "https://github.com/henrygd/beszel/releases/tag/v0.22.0",
+      "revision": 1,
+      "titleDe": "Beszel v0.22.0 – Proxmox-Überwachung, MCP-Server und umfangreiche UI-Verbesserungen",
+      "summaryDe": "Beszel v0.22.0 erweitert die Überwachungsfunktionen um Proxmox VE Gast-Monitoring, einen optionalen MCP-Server mit Read-Only-Tools sowie System-Tags und Docker-Stack-Filterung. Die Release behebt zahlreiche Bugs in der Datenerfassung, Authentifizierung und Benutzeroberfläche und verbessert die Performance bei längerfristigen Chart-Aufzeichnungen.",
+      "changes": [
+        "Opt-in MCP-Server mit Read-Only-Monitoring-Tools hinzugefügt",
+        "Proxmox VE Gast-Überwachung mit Charts für VMs und LXC-Container sowie Gast-Tabelle (aktivierbar mit PROXMOX_TOKEN)",
+        "System-Tags hinzugefügt",
+        "Filterung und Gruppierung von Containern nach Docker Stack oder Compose-Projekt",
+        "Opt-in Reporting gestoppter, beendeter und pausierter Docker-Container mit DOCKER_STOPPED_CONTAINERS=true",
+        "Warnung für ausstehende Paket-Updates (normale Updates, Sicherheitsupdates oder beide)",
+        "Disk-I/O-Chart und Disk Read/Write-Spalten für Container",
+        "Inode-Nutzungs-Charts und Warnungen",
+        "Warnung für System-Neustarts",
+        "API-Keys-Einstellungsseite",
+        "Speicheranzeige in binären Einheiten (MiB, GiB), Speicher und Netzwerk in dezimalen Einheiten (MB, GB)",
+        "Akzeptierte Status-Codes für HTTP-Monitore"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "not_reported",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "feature",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "major_features",
+          "quote": "Add an opt-in MCP server with read-only monitoring tools (#2816, #2875, #3031)"
+        },
+        {
+          "field": "major_features",
+          "quote": "Add Proxmox VE guest monitoring, with charts for running VMs and LXC containers and a guests table, enabled with `PROXMOX_TOKEN` (#539)"
+        },
+        {
+          "field": "major_features",
+          "quote": "Add tags for systems (#87)"
+        },
+        {
+          "field": "unit_changes",
+          "quote": "Show memory in binary units (MiB, GiB) and storage and network in decimal units (MB, GB). Only the display changes, but bandwidth alert thresholds now use decimal units too, so they trigger at about 5% less traffic."
+        },
+        {
+          "field": "security_updates",
+          "quote": "Update Go dependencies, and npm build dependencies with security alerts (#3105)"
+        },
+        {
+          "field": "bugfix_security",
+          "quote": "Fix non-admin users being able to create systems shared with other users (#2938)"
+        },
+        {
+          "field": "bugfix_security",
+          "quote": "Fix container logs and info being accessible by ID for containers hidden with `EXCLUDE_CONTAINERS` (#3063)"
+        }
+      ]
+    },
     {
       "id": "home-assistant-146",
       "appId": "home-assistant",
@@ -3480,40 +3544,6 @@
           "quote": "fix(security): rate limit prelogin and auth request endpoints"
         }
       ]
-    },
-    {
-      "id": "uptime-kuma-41",
-      "appId": "uptime-kuma",
-      "appSlug": "uptime-kuma",
-      "appName": "Uptime Kuma",
-      "domainCategory": "Monitoring",
-      "version": "2.5.4",
-      "publishedAt": "2026-09-11T10:09:10Z",
-      "sourceUrl": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.4",
-      "revision": 1,
-      "titleDe": "Uptime Kuma Version 2.5.4",
-      "summaryDe": "Die Version 2.5.4 von Uptime Kuma bringt neue Funktionen, Verbesserungen und Bugfixes mit sich, sowie wichtige Sicherheitsupdates.",
-      "changes": [
-        "Neuer Notification Provider: Signalgrid",
-        "Neuer Notification Provider: Notify!",
-        "Neuer Notification Provider: Amoot SMS",
-        "SFTP Monitor Typ mit Passwort- und privatem Schlüssel-Authentifizierung hinzugefügt",
-        "Verbesserung: Passwort-Anzeige-Option auf der Anmeldeseite",
-        "Bugfix: Browser-Kontext immer schließen",
-        "Bugfix: iOS PWA-Icon hat schwarzen Hintergrund",
-        "Bugfix: Ping-Timeout-Obergrenzen im Monitor-Formular korrigiert",
-        "Bugfix: move afterCreate zur initialen MariaDB-Pool-Konfiguration",
-        "Bugfix: Akzeptierte Statuscodes im benutzerdefinierten Bereich bei Tag-Erstellung verworfen",
-        "Sicherheitsfix: jsonata auf Version 2.2.2 aktualisiert"
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "unknown",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "feature",
-        "bugfix"
-      ],
-      "evidence": []
     }
   ]
 }
