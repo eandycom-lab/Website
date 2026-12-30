@@ -1,7 +1,46 @@
 {
-  "generatedAt": "2026-12-29T22:42:37.261Z",
+  "generatedAt": "2026-12-30T22:46:37.587Z",
   "isPreviewSample": false,
   "items": [
+    {
+      "id": "uptime-kuma-148",
+      "appId": "uptime-kuma",
+      "appSlug": "uptime-kuma",
+      "appName": "Uptime Kuma",
+      "domainCategory": "Monitoring",
+      "version": "2.5.14",
+      "publishedAt": "2026-12-30T16:05:10Z",
+      "sourceUrl": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.14",
+      "revision": 1,
+      "titleDe": "Uptime Kuma 2.5.14 – Sicherheitsfix für Root-Escape und Abhängigkeitsaktualisierungen",
+      "summaryDe": "Uptime Kuma 2.5.14 behebt ein kritisches Sicherheitsproblem mit Root-Escape in rootlosen Docker-Umgebungen und aktualisiert mehrere Abhängigkeiten. Zusätzlich wird ein Upsert-Bug aus der 2.5.X-Serie behoben.",
+      "changes": [
+        "Sicherheitsfix: Root-Escape-Schwachstelle in rootlosen Docker-Umgebungen behoben",
+        "Abhängigkeitsaktualisierungen durchgeführt (#8421, #8364, #8343, #8309)",
+        "Backport des Upsert-Fixes aus #8030 (#8366)"
+      ],
+      "upgradeNotes": [],
+      "securityStatus": "confirmed",
+      "breakingChangesStatus": "not_reported",
+      "eventTypes": [
+        "security",
+        "bugfix"
+      ],
+      "evidence": [
+        {
+          "field": "security_fixes",
+          "quote": "Fix upstream issue - root escape (details: https://wakefield.co/research/glibc-local-privilege-escalation)"
+        },
+        {
+          "field": "security_fixes",
+          "quote": "#8421 #8364 #8343 #8309 chore: Update dependencies"
+        },
+        {
+          "field": "bug_fixes",
+          "quote": "#8366 fix(2.5.X): Backport upsert fix from #8030"
+        }
+      ]
+    },
     {
       "id": "beszel-147",
       "appId": "beszel",
@@ -3504,44 +3543,6 @@
         {
           "field": "release_notes",
           "quote": "As always, please ensure you take a full backup before upgrading!"
-        }
-      ]
-    },
-    {
-      "id": "vaultwarden-51",
-      "appId": "vaultwarden",
-      "appSlug": "vaultwarden",
-      "appName": "Vaultwarden",
-      "domainCategory": "Sicherheit",
-      "version": "1.37.3",
-      "publishedAt": "2026-09-13T15:03:37Z",
-      "sourceUrl": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.3",
-      "revision": 1,
-      "titleDe": "Vaultwarden 1.37.3: Verbesserungen und Sicherheitsfixes",
-      "summaryDe": "Die Version 1.37.3 von Vaultwarden bringt mehrere Verbesserungen und Sicherheitsfixes mit sich, darunter die Behebung von Problemen beim Passwortwechsel und der Unterstützung für die Rücksetzung der Zwei-Faktor-Authentifizierung durch Administratoren. Zudem wurden neue Funktionen wie die Unterstützung für Multi-Client-Passwortverwaltung hinzugefügt.",
-      "changes": [
-        "Behebung des Problems beim Passwortwechsel mit dem neuen Web-Vault.",
-        "Ignorieren der automatischen Anmeldung zur Passwortzurücksetzung, wenn die E-Mail deaktiviert ist.",
-        "Unterstützung für die Rücksetzung der Zwei-Faktor-Authentifizierung durch Administratoren.",
-        "Einführung des Feature-Flags für die Multi-Client-Passwortverwaltung.",
-        "Sicherheitsfixes zur Einschränkung von Anfragen an die Prelogin- und Authentifizierungsendpunkte."
-      ],
-      "upgradeNotes": [],
-      "securityStatus": "confirmed",
-      "breakingChangesStatus": "unknown",
-      "eventTypes": [
-        "security",
-        "feature",
-        "bugfix"
-      ],
-      "evidence": [
-        {
-          "field": "quote",
-          "quote": "fix(security): revoke 2FA remember tokens when credentials or 2FA change"
-        },
-        {
-          "field": "quote",
-          "quote": "fix(security): rate limit prelogin and auth request endpoints"
         }
       ]
     }
